@@ -27,7 +27,7 @@
 
             <!-- Desktop Nav -->
             <nav class="hidden md:flex items-center gap-6">
-                <a href="{{ route('courses.index') }}" class="text-gray-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400 transition">Courses</a>
+                <a href="{{ route('courses') }}" class="text-gray-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400 transition">Explore</a>
                 <a href="#features" class="text-gray-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400 transition">Why UpSkill</a>
                 <a href="#" class="text-gray-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400 transition">Blog</a>
                 @guest
@@ -101,7 +101,7 @@
         x-cloak
         class="absolute top-full left-0 w-full bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-t border-white/20 dark:border-gray-700/50 shadow-md md:hidden">
         <div class="px-4 py-6 space-y-3">
-            <a href="{{ route('courses.index') }}" @click="navOpen = false" class="block py-2 text-gray-700 dark:text-gray-200 rounded hover:bg-teal-50 dark:hover:bg-teal-800/40 transition">Courses</a>
+            <a href="{{ route('courses') }}" @click="navOpen = false" class="block py-2 text-gray-700 dark:text-gray-200 rounded hover:bg-teal-50 dark:hover:bg-teal-800/40 transition">Explore</a>
             <a href="#features" @click="navOpen = false" class="block py-2 text-gray-700 dark:text-gray-200 rounded hover:bg-teal-50 dark:hover:bg-teal-800/40 transition">Why UpSkill</a>
             <a href="#" @click="navOpen = false" class="block py-2 text-gray-700 dark:text-gray-200 rounded hover:bg-teal-50 dark:hover:bg-teal-800/40 transition">Blog</a>
             @guest

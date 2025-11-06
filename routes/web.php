@@ -5,6 +5,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CourseController;
 
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
 Route::middleware('guest')->group(function () {
     // Signup
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
@@ -19,8 +21,10 @@ Route::get('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::prefix('tutorials')->group(function () {
+    // All tutorials list
+    Route::get('/', [CourseController::class, 'index'])->name('courses');
 
-Route::prefix('courses')->name('courses.')->group(function () {
-    Route::get('/', [CourseController::class, 'index'])->name('index');
+    // Single tutorial page (by slug)
+    Route::get('/{slug}', [CourseController::class, 'show'])->name('courses.show');
 });

@@ -11,4 +11,9 @@ class CourseController extends Controller
     {
         return view('course.courses');
     }
+
+    public function show($slug)
+    {
+        return view('course.details');
+    }
 }
