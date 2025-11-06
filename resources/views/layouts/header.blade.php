@@ -4,7 +4,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between py-3">
             <!-- Logo -->
-            <a href="#" class="flex items-center gap-3">
+            <a href="/" class="flex items-center gap-3">
                 <img
                     alt="Logo"
                     width="150"
@@ -18,11 +18,47 @@
                 <a href="#courses" class="text-gray-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400 transition">Courses</a>
                 <a href="#features" class="text-gray-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400 transition">Why UpSkill</a>
                 <a href="#" class="text-gray-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400 transition">Blog</a>
-                <button
-                    @click="showSignup = true"
+                @guest
+                <a href="{{ route('login') }}"
                     class="ml-3 inline-flex items-center px-4 py-2 rounded-xl text-sm font-medium text-white bg-teal-600 hover:bg-teal-700 shadow-md transition">
-                    Sign up — free
-                </button>
+                    Sign In
+                </a>
+                @endguest
+                @auth
+                <div class="relative" x-data="{ open: false }">
+                    <!-- Avatar Button -->
+                    <button
+                        @click="open = !open"
+                        class="flex items-center justify-center w-10 h-10 rounded-full bg-teal-600 text-white font-semibold hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 transition">
+                        {{ strtoupper(substr(Auth::user()->username, 0, 1)) }}
+                    </button>
+
+                    <!-- Dropdown -->
+                    <div
+                        x-show="open"
+                        @click.away="open = false"
+                        x-transition
+                        class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg overflow-hidden z-50">
+                        <div class="px-4 py-2 border-b border-gray-100 dark:border-gray-700">
+                            <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
+                                {{ Auth::user()->email }}
+                            </p>
+                        </div>
+
+                        <a href="/" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-teal-50 dark:hover:bg-gray-700 transition">
+                            Dashboard
+                        </a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-teal-50 dark:hover:bg-gray-700 transition">
+                            Profile
+                        </a>
+                        <a href="{{ route('logout') }}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-teal-50 dark:hover:bg-gray-700 transition">
+                            Logout
+                        </a>
+
+                    </div>
+                </div>
+                @endauth
+
             </nav>
 
             <!-- Mobile Button -->
@@ -56,11 +92,20 @@
             <a href="#courses" @click="navOpen = false" class="block py-2 text-gray-700 dark:text-gray-200 rounded hover:bg-teal-50 dark:hover:bg-teal-800/40 transition">Courses</a>
             <a href="#features" @click="navOpen = false" class="block py-2 text-gray-700 dark:text-gray-200 rounded hover:bg-teal-50 dark:hover:bg-teal-800/40 transition">Why UpSkill</a>
             <a href="#" @click="navOpen = false" class="block py-2 text-gray-700 dark:text-gray-200 rounded hover:bg-teal-50 dark:hover:bg-teal-800/40 transition">Blog</a>
-            <button
-                @click="showSignup = true; navOpen = false"
+            @guest
+            <a href="{{ route('login') }}"
                 class="w-full mt-3 inline-flex items-center justify-center px-4 py-2 rounded-xl text-white bg-teal-600 hover:bg-teal-700 shadow-md transition">
-                Sign up — free
-            </button>
+                Sign In
+            </a>
+            @endguest
+            @auth
+            <div class="border-t border-gray-200 dark:border-gray-700 pt-4 mt-4">
+                <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Signed in as <strong>{{ Auth::user()->username }}</strong></p>
+                <a href="/" class="block py-2 text-gray-700 dark:text-gray-200 hover:bg-teal-50 dark:hover:bg-teal-800/40 transition">Dashboard</a>
+                <a href="#" class="block py-2 text-gray-700 dark:text-gray-200 hover:bg-teal-50 dark:hover:bg-teal-800/40 transition">Profile</a>
+                <a href="{{ route('logout') }}" class="block py-2 text-gray-700 dark:text-gray-200 hover:bg-teal-50 dark:hover:bg-teal-800/40 transition">Logout</a>
+            </div>
+            @endauth
         </div>
     </div>
 </header>
