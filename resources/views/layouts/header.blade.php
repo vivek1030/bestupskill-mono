@@ -3,6 +3,18 @@
     class="fixed top-0 left-0 z-50 w-full bg-white/70 backdrop-blur-md border-b border-white/20 shadow-sm transition-all duration-300 supports-[backdrop-filter]:bg-white/60 dark:bg-gray-900/70 dark:border-gray-700/50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between py-3">
+
+         <button 
+          @click="sidebarOpen = !sidebarOpen" 
+          class="md:hidden p-2 rounded-md hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-600"
+          aria-label="Toggle sidebar"
+          :aria-expanded="sidebarOpen.toString()"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        
             <!-- Logo -->
             <a href="/" class="flex items-center gap-3">
                 <img
@@ -15,13 +27,13 @@
 
             <!-- Desktop Nav -->
             <nav class="hidden md:flex items-center gap-6">
-                <a href="#courses" class="text-gray-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400 transition">Courses</a>
+                <a href="{{ route('courses.index') }}" class="text-gray-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400 transition">Courses</a>
                 <a href="#features" class="text-gray-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400 transition">Why UpSkill</a>
                 <a href="#" class="text-gray-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400 transition">Blog</a>
                 @guest
                 <a href="{{ route('login') }}"
                     class="ml-3 inline-flex items-center px-4 py-2 rounded-xl text-sm font-medium text-white bg-teal-600 hover:bg-teal-700 shadow-md transition">
-                    Sign In
+                    Get started
                 </a>
                 @endguest
                 @auth
@@ -89,13 +101,13 @@
         x-cloak
         class="absolute top-full left-0 w-full bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-t border-white/20 dark:border-gray-700/50 shadow-md md:hidden">
         <div class="px-4 py-6 space-y-3">
-            <a href="#courses" @click="navOpen = false" class="block py-2 text-gray-700 dark:text-gray-200 rounded hover:bg-teal-50 dark:hover:bg-teal-800/40 transition">Courses</a>
+            <a href="{{ route('courses.index') }}" @click="navOpen = false" class="block py-2 text-gray-700 dark:text-gray-200 rounded hover:bg-teal-50 dark:hover:bg-teal-800/40 transition">Courses</a>
             <a href="#features" @click="navOpen = false" class="block py-2 text-gray-700 dark:text-gray-200 rounded hover:bg-teal-50 dark:hover:bg-teal-800/40 transition">Why UpSkill</a>
             <a href="#" @click="navOpen = false" class="block py-2 text-gray-700 dark:text-gray-200 rounded hover:bg-teal-50 dark:hover:bg-teal-800/40 transition">Blog</a>
             @guest
             <a href="{{ route('login') }}"
                 class="w-full mt-3 inline-flex items-center justify-center px-4 py-2 rounded-xl text-white bg-teal-600 hover:bg-teal-700 shadow-md transition">
-                Sign In
+                Get started
             </a>
             @endguest
             @auth
