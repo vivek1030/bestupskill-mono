@@ -5,20 +5,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'MyApp')</title>
-    @vite('resources/css/app.css')
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="antialiased enable-motion underline-links">
+<body class="antialiased text-gray-800 bg-gray-50">
+    <div x-data="{ navOpen: false, showSignup: false }" class="min-h-screen flex flex-col">
 
-    @include('layouts.header')
+        @include('layouts.header')
 
-    <main class="flex-grow">
-        @yield('content')
-    </main>
+        <main class="flex-1 pt-20">
+            @yield('content')
+        </main>
 
-    @include('layouts.footer')
+        @include('layouts.footer')
 
-    @stack('scripts')
+        @stack('scripts')
+        
+    </div>
 </body>
 
 </html>
