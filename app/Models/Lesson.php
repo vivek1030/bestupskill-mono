@@ -11,11 +11,17 @@ class Lesson extends Model
 
     protected $table = 'lessons';
 
+    public const COURSE_ID   = 'course_id';
+    public const TITLE       = 'title';
+    public const DESCRIPTION = 'description';
+    public const ORDER       = 'order';
+    public const ADDED_BY    = 'added_by';
+
     protected $fillable = [
-        'course_id',
-        'title',
-        'description',
-        'order',
-        'added_by',
+        self::COURSE_ID,
+        self::TITLE,
+        self::DESCRIPTION,
+        self::ORDER,
+        self::ADDED_BY,
     ];
 }
