@@ -19,7 +19,10 @@
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
         @foreach ($lessons as $lesson)
-        <a href="/topic/ }}"
+        <a href="{{ route('courses.lesson', [
+        'course' => $course->getTitleSlug(),
+        'lesson' => $lesson->title    ]
+        ) }}"
             class="group relative flex flex-col justify-between p-8 bg-white rounded-3xl shadow-lg border border-gray-200 hover:ring-4 hover:ring-indigo-400 transition transform hover:-translate-y-1 hover:scale-105">
             <h3 class="text-2xl font-semibold text-indigo-700 mb-5 group-hover:text-indigo-900 transition">{{ $lesson->title }}</h3>
             <span class="text-gray-500 font-medium flex items-center gap-1 group-hover:text-indigo-600">

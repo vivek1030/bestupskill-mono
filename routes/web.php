@@ -20,5 +20,7 @@ Route::get('/logout', [AuthController::class, 'logout'])
 
 Route::prefix('tutorials')->group(function () {
     Route::get('/', [CourseController::class, 'index'])->name('courses');
-    Route::get('/{slug}', [CourseController::class, 'show'])->name('courses.show');
+    Route::get('/{slug}', [CourseController::class, 'showDetails'])->name('courses.show');
 });
+
+Route::get('/doc/{course}/{lesson}', [CourseController::class, 'showDoc'])->name('courses.lesson');

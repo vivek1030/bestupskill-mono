@@ -1,352 +1,160 @@
 @extends('layouts.app')
 
 @section('content')
-<div x-data="{ sidebarOpen: false }" class="flex max-w-7xl mx-auto relative pt-16">
-
-  <!-- Sidebar Backdrop (mobile only) -->
+<div class="relative flex min-h-screen bg-gray-50 dark:bg-gray-950">
+  <!-- Mobile overlay -->
   <div
     x-show="sidebarOpen"
     x-cloak
+    x-transition:enter="transition-opacity duration-300"
+    x-transition:enter-start="opacity-0"
+    x-transition:enter-end="opacity-100"
+    x-transition:leave="transition-opacity duration-300"
+    x-transition:leave-start="opacity-100"
+    x-transition:leave-end="opacity-0"
     @click="sidebarOpen = false"
-    class="fixed inset-0 bg-black/30 z-40 md:hidden"
-    aria-hidden="true">
-  </div>
+    class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm z-40 md:hidden"></div>
 
-  <!-- SIDEBAR -->
+  <!-- Sidebar -->
   <aside
-    class="fixed md:sticky top-16 left-0 z-50 md:z-0 w-64 h-[calc(100vh-4rem)] bg-white border-r border-gray-200 overflow-y-auto transform transition-transform duration-300 ease-in-out
-           md:translate-x-0"
-    :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-    @keydown.escape.window="sidebarOpen = false"
-    tabindex="-1"
-    aria-label="Sidebar navigation">
-    <nav class="p-6 space-y-6 text-sm">
+    x-cloak
+    class="fixed md:sticky top-0 left-0 z-50 md:z-30 w-80 h-screen bg-white dark:bg-gray-900 border-r border-gray-200/80 dark:border-gray-800 shadow-lg md:shadow-none overflow-y-auto transform transition-all duration-300 ease-out md:translate-x-0"
+    :class="{ 'translate-x-0 shadow-xl': sidebarOpen, '-translate-x-full': !sidebarOpen }"
+    @keydown.escape.window="sidebarOpen = false">
+    <div class="sticky top-0 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 px-6 py-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
+          Course Content
+        </h2>
+        <button
+          @click="sidebarOpen = false"
+          class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+          <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+        {{ count($lessonMap) }} sections • {{ array_sum(array_map(fn($map) => count($map['topics']), $lessonMap)) }} topics
+      </p>
+    </div>
 
-      <!-- Getting Started -->
-      <div x-data="{ open: true }">
+    <nav class="p-6 space-y-4">
+      @foreach ($lessonMap as $index => $map)
+      <div
+        x-data="{ open: {{ $map['lessonTitle'] == $currentLesson ? 'true' : 'false' }}, isCurrent: {{ $map['lessonTitle'] == $currentLesson ? 'true' : 'false' }} }"
+        class="border-l-2 transition-colors"
+        :class="isCurrent ? 'border-indigo-500' : 'border-transparent'">
         <button
           @click="open = !open"
-          class="w-full flex justify-between items-center text-xs font-semibold text-gray-500 uppercase tracking-wide hover:text-gray-700 focus:outline-none">
-          <span>Getting started</span>
-          <svg class="w-4 h-4 transition-transform duration-200" :class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          class="w-full flex items-center justify-between p-3 rounded-xl transition-all duration-200 hover:bg-gray-50 dark:hover:bg-gray-800/50 group"
+          :class="isCurrent ? 'bg-indigo-50 dark:bg-indigo-900/20' : ''">
+          <div class="flex items-center space-x-3">
+            <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-800 group-hover:bg-white dark:group-hover:bg-gray-700 transition-colors">
+              <span class="text-sm font-medium text-gray-600 dark:text-gray-300">{{ $index + 1 }}</span>
+            </div>
+            <span class="text-left text-sm font-semibold text-gray-700 dark:text-gray-200 leading-tight">
+              {{ $map['lessonTitle'] }}
+            </span>
+          </div>
+          <svg
+            class="w-4 h-4 text-gray-400 transition-transform duration-200 flex-shrink-0"
+            :class="open ? 'rotate-180' : ''"
+            fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
-        <ul x-show="open" x-collapse x-cloak class="mt-3 space-y-2">
-          <li><a href="#" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 font-medium text-indigo-700">Quickstart</a></li>
-          <li><a href="#" class="block px-3 py-2 rounded-lg hover:bg-gray-100">Explore SDKs</a></li>
-        </ul>
-      </div>
 
-      <!-- Guides -->
-      <div x-data="{ open: false }">
-        <button
-          @click="open = !open"
-          class="w-full flex justify-between items-center text-xs font-semibold text-gray-500 uppercase tracking-wide hover:text-gray-700 focus:outline-none">
-          <span>Guides</span>
-          <svg class="w-4 h-4 transition-transform duration-200" :class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-        <ul x-show="open" x-collapse x-cloak class="mt-3 space-y-2">
-          <li><a href="#" class="block px-3 py-2 rounded-lg hover:bg-gray-100">Authentication</a></li>
-          <li><a href="#" class="block px-3 py-2 rounded-lg hover:bg-gray-100">Pagination</a></li>
-          <li><a href="#" class="block px-3 py-2 rounded-lg hover:bg-gray-100">Errors</a></li>
-          <li><a href="#" class="block px-3 py-2 rounded-lg hover:bg-gray-100">Webhooks</a></li>
-        </ul>
+        <div
+          x-show="open"
+          x-collapse
+          x-cloak
+          class="mt-2 space-y-1 pl-4 ml-4 border-l border-gray-200 dark:border-gray-700">
+          @foreach ($map['topics'] as $topicItem)
+          <a
+            href="{{ route('courses.lesson', ['course' => $courseSlug, 'lesson' => $map['lessonTitle']]) . '?topic=' . $topicItem['topicId'] }}"
+            class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm transition-all duration-200 group relative overflow-hidden"
+            :class="{{ $topicItem['topicId'] == ($topic->id ?? null) ?
+                                    '\'bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/25\'' :
+                                    '\'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200\'' }}">
+            <div class="flex-shrink-0 w-2 h-2 rounded-full bg-current opacity-60"></div>
+            <span class="font-medium flex-1">{{ $topicItem['topicTitle'] }}</span>
+            @if($topicItem['topicId'] == ($topic->id ?? null))
+            <div class="flex-shrink-0 w-2 h-2 rounded-full bg-white animate-pulse"></div>
+            @endif
+          </a>
+          @endforeach
+        </div>
       </div>
-
-      <!-- Resources -->
-      <div x-data="{ open: false }">
-        <button
-          @click="open = !open"
-          class="w-full flex justify-between items-center text-xs font-semibold text-gray-500 uppercase tracking-wide hover:text-gray-700 focus:outline-none">
-          <span>Resources</span>
-          <svg class="w-4 h-4 transition-transform duration-200" :class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-        <ul x-show="open" x-collapse x-cloak class="mt-3 space-y-2">
-          <li><a href="#" class="block px-3 py-2 rounded-lg hover:bg-gray-100">Contacts</a></li>
-          <li><a href="#" class="block px-3 py-2 rounded-lg hover:bg-gray-100">Conversations</a></li>
-          <li><a href="#" class="block px-3 py-2 rounded-lg hover:bg-gray-100">Messages</a></li>
-          <li><a href="#" class="block px-3 py-2 rounded-lg hover:bg-gray-100">Groups</a></li>
-        </ul>
-      </div>
-
+      @endforeach
     </nav>
   </aside>
 
-  <!-- MAIN CONTENT -->
-  <main class="flex-1 max-w-4xl mx-auto px-6 py-10 prose prose-indigo prose-lg min-h-screen">
-    <h1>Welcome to Protocol API</h1>
-    <p class="mb-6 text-lg text-gray-600">
-      Use the Protocol API to access contacts, conversations, group messages, and more — seamlessly integrating your product into the workflows of devoted Protocol users.
-    </p>
+  <!-- Main Content -->
+  <main class="flex-1 min-w-0">
+    <header class="sticky top-0 z-20 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+      <div class="flex items-center justify-between px-6 py-4 max-w-6xl mx-auto">
+        <button
+          @click="sidebarOpen = true"
+          class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+          <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
 
-    <h2>Getting started</h2>
-    <p>Create a new application in your developer settings, then read about how to make requests using our HTTP APIs or SDKs.</p>
+        <div class="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
+          <a href="{{ route('courses') }}" class="hover:text-gray-900 dark:hover:text-gray-200 transition-colors">
+            Courses
+          </a>
+          <span>/</span>
+          <span class="text-gray-900 dark:text-gray-200 font-medium">{{ $courseSlug }}</span>
+          <span>/</span>
+          <span class="text-gray-900 dark:text-gray-200 font-medium">{{ $currentLesson }}</span>
+        </div>
 
-    <h3>Quickstart</h3>
-    <p>Follow these steps to begin integrating with the Protocol API.</p>
+        <div class="flex items-center space-x-3">
+          <div
+            x-show="isLoading"
+            x-cloak
+            class="flex items-center space-x-2 text-sm text-gray-500">
+            <div class="w-4 h-4 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+            <span>Loading...</span>
+          </div>
+        </div>
+      </div>
+    </header>
 
-    <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm font-mono">
-# Get your API key and install the SDK
-    </pre>
+    <div class="max-w-4xl mx-auto px-6 py-8">
+      <template x-if="isLoading">
+        <div class="space-y-4 animate-pulse">
+          <div class="h-8 bg-gray-200 dark:bg-gray-700 rounded w-3/4"></div>
+          <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded"></div>
+          <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-5/6"></div>
+          <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-4/6"></div>
+        </div>
+      </template>
 
-    <h2>Guides</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Authentication</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Pagination</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Errors</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Webhooks</a></li>
-    </ul>
+      <article
+        class="prose prose-lg prose-neutral dark:prose-invert max-w-none prose-headings:font-semibold prose-headings:text-gray-900 dark:prose-headings:text-gray-100 prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-code:bg-gray-100 dark:prose-code:bg-gray-800 prose-pre:bg-gray-900 dark:prose-pre:bg-gray-800 hover:prose-a:text-indigo-700 dark:hover:prose-a:text-indigo-300">
+        {!! Str::markdown($topic->content ?? '## Select a topic to begin learning') !!}
+      </article>
 
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
-    <h2>Resources</h2>
-    <ul class="list-disc pl-5 space-y-1">
-      <li><a href="#" class="text-indigo-600 hover:underline">Contacts</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Conversations</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Messages</a></li>
-      <li><a href="#" class="text-indigo-600 hover:underline">Groups</a></li>
-    </ul>
+      @empty($topic->content)
+      <div class="text-center py-12">
+        <div class="w-24 h-24 mx-auto mb-4 text-gray-300 dark:text-gray-600">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100 mb-2">
+          No content available
+        </h3>
+        <p class="text-gray-500 dark:text-gray-400 max-w-md mx-auto">
+          Select a topic from the sidebar to start learning. The content will appear here.
+        </p>
+      </div>
+      @endempty
+    </div>
   </main>
 </div>
 @endsection

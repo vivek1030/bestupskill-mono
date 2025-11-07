@@ -62,7 +62,14 @@ class CourseController extends Controller
         ]);
     }
 
-    public function show($slug)
+    /**
+     * Method showDetails
+     *
+     * @param $slug $slug [explicite description]
+     *
+     * @return void
+     */
+    public function showDetails($slug)
     {
         $title = Str::title(str_replace('-', ' ', $slug));
         $courseDetails = $this->courseRepo->getCourseByTitle($title);
@@ -73,6 +80,50 @@ class CourseController extends Controller
         return view('course.details', [
             'course' => $courseDetails,
             'lessons' => $lessons
+        ]);
+    }
+
+    /**
+     * Method showDoc
+     *
+     * @param Request $request [explicite description]
+     * @param $courseSlug $courseSlug [explicite description]
+     * @param $lessonTitle $lessonTitle [explicite description]
+     *
+     * @return void
+     */
+    public function showDoc(Request $request, $courseSlug, $lessonTitle)
+    {
+        $courseTitle  = Str::title(str_replace('-', ' ', $courseSlug));
+        $courseDetails = $this->courseRepo->getCourseByTitle($courseTitle);
+        if (!$courseDetails) {
+            abort(404, 'Course not found');
+        }
+
+        $allLessonMap = $this->courseRepo->getLessonsWithTopicsMap($courseDetails->id);
+
+        $topicId = $request->query('topic', null);
+        if (empty($topicId)) {
+            $lesson = collect($allLessonMap)
+                ->first(fn($l) => $l['lessonTitle'] === $lessonTitle);
+
+            $topicId = $lesson['topics'][0]['topicId'] ?? null;
+            if (empty($topicId)) {
+                abort(404, 'Course not found');
+            }
+        }
+
+        $topic =  $this->courseRepo->getTopicById($topicId);
+
+        if (!$topic) {
+            abort(404, 'Course not found');
+        }
+
+        return view('course.reference', [
+            'topic' => $topic,
+            'currentLesson' => $lessonTitle,
+            'courseSlug' => $courseSlug,
+            'lessonMap' => $allLessonMap
         ]);
     }
 }

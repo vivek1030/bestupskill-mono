@@ -5,16 +5,22 @@ namespace App\Repositories;
 use Illuminate\Support\Str;
 use App\Models\Course;
 use App\Models\Lesson;
+use App\Models\Topic;
 
+/**
+ * CourseRepository
+ */
 class CourseRepository
 {
     protected $course;
     protected $lesson;
+    protected $topic;
 
-    public function __construct(Course $course, Lesson $lesson)
+    public function __construct(Course $course, Lesson $lesson, Topic $topic)
     {
         $this->course = $course;
         $this->lesson = $lesson;
+        $this->topic = $topic;
     }
 
     /**
@@ -90,16 +96,100 @@ class CourseRepository
     }
 
     /**
-     * Get all lessons for a specific course
+     * Get all lessons by course ID with optional selected columns
      *
      * @param int $courseId
+     * @param array $columns
      * @return \Illuminate\Database\Eloquent\Collection
      */
-    public function getLessonsByCourseId(int $courseId)
+    public function getLessonsByCourseId(int $courseId, array $columns = ['*'])
     {
         return $this->lesson
             ->where(Lesson::COURSE_ID, $courseId)
-            ->orderBy(Lesson::ORDER)
-            ->get();
+            ->orderBy(Lesson::ORDER) // optional ordering
+            ->get($columns);
+    }
+
+    /**
+     * Method getLessonByCourseIdAndTitle
+     *
+     * @param int $courseId [explicite description]
+     * @param string $title [explicite description]
+     *
+     * @return void
+     */
+    public function getLessonByCourseIdAndTitle(int $courseId, string $title)
+    {
+        return $this->lesson
+            ->where(Lesson::COURSE_ID, $courseId)
+            ->whereRaw('LOWER(title) = ?', [Str::lower($title)])
+            ->first();
+    }
+
+    /**
+     * Get a single topic by its ID
+     *
+     * @param int $topicId
+     * @param array $columns
+     * @return Topic|null
+     */
+    public function getTopicById(int $topicId, array $columns = ['*'])
+    {
+        return $this->topic
+            ->select($columns)
+            ->where(Topic::ID, $topicId)
+            ->first();
+    }
+
+    /**
+     * Get all topics for specific lessons
+     *
+     * @param array $lessonIds
+     * @param array $columns
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    public function getTopicsByLessonIds(array $lessonIds, array $columns = ['*'])
+    {
+        return $this->topic
+            ->whereIn(Topic::LESSON_ID, $lessonIds)
+            ->orderBy(Topic::ORDER)
+            ->get($columns);
+    }
+
+    /**
+     * Method getLessonsWithTopicsMap
+     *
+     * @param int $courseId [explicite description]
+     *
+     * @return void
+     */
+    public function getLessonsWithTopicsMap(int $courseId)
+    {
+        // Fetch lessons with only required columns
+        $lessons = $this->getLessonsByCourseId($courseId, [Lesson::ID, Lesson::TITLE]);
+        if ($lessons->isEmpty()) {
+            return [];
+        }
+
+        $lessonIds = $lessons->pluck(Lesson::ID)->toArray();
+
+        // Fetch topics for all lessons at once
+        $topicsCollection = $this->getTopicsByLessonIds($lessonIds, [Topic::ID, Topic::LESSON_ID, Topic::TITLE]);
+
+        // Group topics by lesson_id
+        $topicsByLesson = $topicsCollection
+            ->groupBy(Topic::LESSON_ID)
+            ->map(fn($topics) => $topics->map(fn($topic) => [
+                'topicId'    => $topic->id,
+                'topicTitle' => $topic->title,
+            ])->toArray())
+            ->toArray();
+
+        // Map lessons with their topics
+        return $lessons->map(fn($lesson) => [
+            'lessonId'    => $lesson->id,
+            'lessonTitle' => $lesson->title,
+            'topics'      => $topicsByLesson[$lesson->id] ?? [],
+        ])->toArray();
     }
 }

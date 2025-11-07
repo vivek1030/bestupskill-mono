@@ -11,6 +11,7 @@ class Lesson extends Model
 
     protected $table = 'lessons';
 
+    public const ID          = 'id';
     public const COURSE_ID   = 'course_id';
     public const TITLE       = 'title';
     public const DESCRIPTION = 'description';
@@ -18,6 +19,7 @@ class Lesson extends Model
     public const ADDED_BY    = 'added_by';
 
     protected $fillable = [
+        self::ID,
         self::COURSE_ID,
         self::TITLE,
         self::DESCRIPTION,
