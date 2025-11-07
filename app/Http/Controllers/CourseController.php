@@ -65,7 +65,7 @@ class CourseController extends Controller
     /**
      * Method showDetails
      *
-     * @param $slug $slug [explicite description]
+     * @param  $slug [explicite description]
      *
      * @return void
      */
@@ -87,7 +87,7 @@ class CourseController extends Controller
      * Method showDoc
      *
      * @param Request $request [explicite description]
-     * @param $courseSlug $courseSlug [explicite description]
+     * @param  $courseSlug
      * @param $lessonTitle $lessonTitle [explicite description]
      *
      * @return void
