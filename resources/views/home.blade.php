@@ -101,22 +101,23 @@
             <div class="grid grid-cols-2 gap-4 relative z-10">
                 @php
                 $techStacks = [
-                'JS' => ['title' => 'JavaScript Projects', 'color' => 'from-yellow-400 to-yellow-600'],
-                'PY' => ['title' => 'Python Projects', 'color' => 'from-blue-500 to-indigo-600'],
-                'GO' => ['title' => 'Go Projects', 'color' => 'from-cyan-500 to-blue-600'],
-                'RS' => ['title' => 'Rust Projects', 'color' => 'from-orange-500 to-red-600']
+                'JS' => ['title' => 'JavaScript', 'color' => 'from-yellow-400 to-yellow-600'],
+                'PY' => ['title' => 'Python', 'color' => 'from-blue-500 to-indigo-600'],
+                'GO' => ['title' => 'Go', 'color' => 'from-cyan-500 to-blue-600'],
+                'RS' => ['title' => 'Rust', 'color' => 'from-orange-500 to-red-600']
                 ];
                 @endphp
 
                 @foreach ($techStacks as $abbr => $stack)
-                <article class="p-5 rounded-2xl bg-white/90 backdrop-blur-sm border border-white/30 shadow-md hover:shadow-xl hover:bg-white transition-all duration-300 transform hover:-translate-y-1 animate-float" style="animation-delay: {{ $loop->index * 0.5 }}s">
+                <article
+                    class="p-5 rounded-2xl bg-white/90 backdrop-blur-sm border border-white/30 shadow-md hover:shadow-xl hover:bg-white transition-all duration-300 transform hover:-translate-y-1 animate-float">
                     <div class="flex items-center gap-4">
-                        <div class="flex items-center justify-center w-14 h-14 text-lg font-bold text-white rounded-xl bg-gradient-to-br {{ $stack['color'] }} shadow">
+                        <div class="flex items-center justify-center w-14 h-14 font-bold text-white rounded-xl bg-gradient-to-br {{ $stack['color'] }} shadow">
                             {{ $abbr }}
                         </div>
                         <div>
                             <h3 class="font-semibold text-gray-900">{{ $stack['title'] }}</h3>
-                            <p class="mt-1 text-sm text-gray-600">Real projects to add to your GitHub</p>
+                            <p class="mt-1 text-sm text-gray-600">Master the essentials and level up your skills</p>
                         </div>
                     </div>
                 </article>
@@ -145,54 +146,62 @@
         $features = [
         [
         'icon' => '
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
         ',
-        'title' => 'Project-Based Learning',
-        'desc' => 'Every course gives you hands-on projects to show your skills.',
+        'title' => 'Real‑World Coding Skills',
+        'desc' => 'Master tools, languages & frameworks used in modern tech careers.',
         'color' => 'text-purple-500'
         ],
         [
         'icon' => '
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
         ',
-        'title' => 'Free & Open',
-        'desc' => 'Access everything with no cost or sign-up barrier.',
+        'title' => 'Free Access Forever',
+        'desc' => 'Explore full courses at no cost — absolutely free, anytime.',
         'color' => 'text-green-500'
         ],
         [
         'icon' => '
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M13 10V3L4 14h7v7l9-11h-7z"></path>
         ',
-        'title' => 'Compact Lessons',
-        'desc' => 'Learn faster with short, focused lessons.',
+        'title' => 'Focused Learning Paths',
+        'desc' => 'Structured tutorials that help you quickly gain key competencies.',
         'color' => 'text-orange-500'
         ],
         [
         'icon' => '
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0V6a2 2 0 012 2v6a2 2 0 01-2 2H8a2 2 0 01-2-2V8a2 2 0 012-2V6"></path>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0V6a2 2 0 012 2v6a2 2 0 01-2 2H8a2 2 0 01-2-2V8a2 2 0 012-2V6"></path>
         ',
-        'title' => 'Career Focused',
-        'desc' => 'Skills that matter in today\'s job market.',
+        'title' => 'Career‑Ready Outcomes',
+        'desc' => 'Focus on skills that matter and open doors in tech roles.',
         'color' => 'text-blue-500'
         ],
         [
         'icon' => '
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M3 7h2m4 0h12M5 11h14M5 15h10"></path>
         ',
-        'title' => 'Real GitHub Projects',
-        'desc' => 'Build portfolio pieces that impress recruiters.',
+        'title' => 'Hands-On Projects',
+        'desc' => 'Build real applications that showcase your abilities to employers.',
         'color' => 'text-indigo-500'
         ],
         [
         'icon' => '
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 12c2 0 4-1 4-3s-2-3-4-3-4 1-4 3 2 3 4 3zM12 14c-4 0-8 2-8 4v2h16v-2c0-2-4-4-8-4z"></path>
         ',
-        'title' => 'Community Support',
-        'desc' => 'Learn with peers and get help when you need it.',
+        'title' => 'Flexible Learning',
+        'desc' => 'Learn at your own pace from anywhere, with zero pressure.',
         'color' => 'text-teal-500'
         ]
         ];
         @endphp
+
+
 
         <div class="grid grid-cols-1 gap-8 mt-12 md:grid-cols-2 lg:grid-cols-3">
             @foreach ($features as $feature)
@@ -230,15 +239,25 @@
 
         <div class="flex flex-col sm:flex-row justify-between items-center mb-10">
             <div class="flex items-center gap-4 mb-4 sm:mb-0">
-                <button class="px-4 py-2 text-sm font-medium text-teal-600 bg-teal-50 rounded-lg dark:text-teal-400 dark:bg-teal-900/30 transition-all">
+                <a href="{{ route('home').'#courses' }}"
+                    class="px-4 py-2 text-sm font-medium rounded-lg transition-all
+       {{ is_null($currentCategory) 
+           ? 'text-teal-600 bg-teal-50 dark:text-teal-400 dark:bg-teal-900/30' 
+           : 'text-gray-600 hover:text-teal-600 dark:text-gray-400 dark:hover:text-teal-400' }}
+       cursor-pointer">
                     All Courses
-                </button>
-                <button class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-teal-600 dark:text-gray-400 dark:hover:text-teal-400 transition-all">
-                    Beginner
-                </button>
-                <button class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-teal-600 dark:text-gray-400 dark:hover:text-teal-400 transition-all">
-                    Advanced
-                </button>
+                </a>
+
+                @foreach ($category as $cat)
+                <a href="{{ route('home') . '?cat=' . $cat.'#courses' }}"
+                    class="px-4 py-2 text-sm font-medium rounded-lg transition-all cursor-pointer
+           {{ $currentCategory === $cat
+               ? 'text-teal-600 bg-teal-50 dark:text-teal-400 dark:bg-teal-900/30'
+               : 'text-gray-600 hover:text-teal-600 dark:text-gray-400 dark:hover:text-teal-400' }}">
+                    {{ $cat }}
+                </a>
+                @endforeach
+
             </div>
             <a href="{{ route('courses') }}"
                 class="group text-sm font-medium text-teal-600 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300 transition-all flex items-center gap-1">
@@ -254,47 +273,6 @@
             <article class="group flex flex-col justify-between p-6 rounded-2xl bg-white/80 dark:bg-gray-800/70 border border-gray-200/50 dark:border-gray-700/50 shadow-sm hover:shadow-lg hover:-translate-y-2 transition-all duration-300">
                 <div>
                     <div class="flex items-center justify-between mb-4">
-                        <div class="flex items-center gap-2">
-                            @php
-                            $languageIcons = [
-                            'JavaScript' => '
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14v6"></path>
-                            ',
-                            'Python' => '
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                            ',
-                            'Go' => '
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-                            ',
-                            'Rust' => '
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                            ',
-                            'TypeScript' => '
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                            ',
-                            'Java' => '
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                            '
-                            ];
-                            $icon = $languageIcons[$course->language] ?? '
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-                            ';
-                            $color = [
-                            'JavaScript' => 'text-yellow-500',
-                            'Python' => 'text-blue-500',
-                            'Go' => 'text-cyan-500',
-                            'Rust' => 'text-orange-500',
-                            'TypeScript' => 'text-blue-600',
-                            'Java' => 'text-red-500'
-                            ][$course->language] ?? 'text-teal-500';
-                            @endphp
-                            <svg class="w-5 h-5 {{ $color }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                {!! $icon !!}
-                            </svg>
-                            <span class="text-xs font-medium text-gray-500 dark:text-gray-400">{{ $course->language }}</span>
-                        </div>
                         <span class="px-2 py-1 text-xs font-medium text-teal-700 border border-teal-200 bg-teal-50 rounded-full dark:text-teal-400 dark:border-teal-600/40 dark:bg-teal-900/30">
                             {{ $course->is_paid == 0 ? 'Free' : 'Paid' }}
                         </span>
@@ -310,13 +288,12 @@
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                             </svg>
-                            <span>{{ $course->duration ?? 'Self-paced' }}</span>
+                            <span>Self-paced</span>
                         </div>
                         <div class="flex items-center gap-1">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                             </svg>
-                            <span>{{ $course->projects_count ?? '5' }} projects</span>
                         </div>
                     </div>
                 </div>

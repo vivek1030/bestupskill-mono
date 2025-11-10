@@ -46,18 +46,25 @@ class CourseRepository
 
         return $query->active()->offset($offset)->limit($limit)->get();
     }
-
+    
     /**
-     * Get all unique categories
+     * Method getAllCategories
      *
-     * @return \Illuminate\Support\Collection
+     * @param $limit $limit [explicite description]
+     *
+     * @return void
      */
-    public function getAllCategories()
+    public function getAllCategories($limit = null)
     {
-        return $this->course
+        $query = $this->course
             ->distinct()
-            ->orderBy(Course::CATEGORY)
-            ->pluck(Course::CATEGORY);
+            ->orderBy(Course::CATEGORY);
+
+        if ($limit) {
+            $query->limit($limit);
+        }
+
+        return $query->pluck(Course::CATEGORY);
     }
 
     /**

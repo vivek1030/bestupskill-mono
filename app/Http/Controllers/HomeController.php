@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
 use App\Repositories\CourseRepository;
+use App\Models\Course;
+
 
 /**
  * HomeController
@@ -23,16 +26,30 @@ class HomeController extends Controller
         $this->courseRepo = $courseRepo;
     }
 
+
     /**
      * Method index
      *
+     * @param Request $request [explicite description]
+     *
      * @return void
      */
-    public function index()
+    public function index(Request $request)
     {
-        $courses = $this->courseRepo->getCourse(6);
+        $category = $this->courseRepo->getAllCategories(2);
+        $categorySlug = $request->query('cat', null);
+        $filters = [];
+
+        if (!empty($categorySlug)) {
+            $filters[Course::CATEGORY] = $categorySlug;
+        }
+
+        $courses = $this->courseRepo->getCourse(6, 1, $filters);
+
         return view('home', [
-            'courses' => $courses
+            'courses' => $courses,
+            'category' => $category,
+            'currentCategory' => $categorySlug
         ]);
     }
 

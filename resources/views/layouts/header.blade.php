@@ -38,7 +38,7 @@
                     <!-- Avatar Button -->
                     <button
                         @click="open = !open"
-                        class="flex items-center justify-center w-10 h-10 rounded-full bg-teal-600 text-white font-semibold hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 transition">
+                        class="flex items-center justify-center w-10 h-10 rounded-full bg-teal-600 text-white font-semibold hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 transition cursor-pointer">
                         {{ strtoupper(substr(Auth::user()->username, 0, 1)) }}
                     </button>
 
