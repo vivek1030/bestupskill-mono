@@ -17,7 +17,7 @@ class PintCommand extends Command
 
         // If no paths are provided, use default Laravel directories
         if (empty($paths)) {
-            $paths = ['app', 'routes', 'database', 'tests'];
+            $paths = ['app', 'routes', 'database', 'tests', 'config'];
         }
 
         // Determine correct Pint executable for OS
