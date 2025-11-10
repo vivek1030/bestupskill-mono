@@ -1,5 +1,8 @@
 @extends('layouts.app')
 
+@section('title', $topic->title . ' | ' . $currentLesson . ' Tutorial | BestUpSkill')
+@section('meta_description', 'Learn ' . $topic->title . ' in our ' . $currentLesson . ' tutorial series. Step-by-step coding lessons, free projects, and practice examples on BestUpSkill.')
+
 @section('content')
 <div class="relative flex min-h-screen bg-gray-50 dark:bg-gray-950">
   <!-- Mobile overlay -->

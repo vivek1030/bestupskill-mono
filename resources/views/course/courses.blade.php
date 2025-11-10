@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@section('title', 'Free Tutorials – Learn JavaScript, Python, Go, and More | BestUpSkill')
+
+@section('meta_description', 'Explore free, project-based coding tutorials in JavaScript, Python, Go, Rust, TypeScript, and more. Learn by building real projects — perfect for beginners and developers.')
+
 @section('content')
 
 <section class="relative bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-600 text-white text-center py-24 overflow-hidden">

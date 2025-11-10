@@ -1,5 +1,8 @@
 @extends('layouts.app')
 
+@section('title', 'Sign Up | BestUpSkill')
+@section('meta_description', 'Create your free BestUpSkill account to start learning coding, web development, and real-world tech skills at your own pace.')
+
 @section('content')
 
 <!-- ✅ Global Success / Error / Validation Messages -->

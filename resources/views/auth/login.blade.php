@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+
+@section('title', 'Login | BestUpSkill')
+@section('meta_description', 'Login to your BestUpSkill account to access free coding tutorials, track your learning progress, and save your favorite lessons.')
+
 @section('content')
 
 <div class="max-w-md mx-auto mt-10">

@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@section('title', $course->title . ' Tutorial | BestUpSkill')
+
+@section('meta_description', $course->description)
+
 @section('content')
 <section class="relative overflow-hidden text-center mb-28 max-w-5xl mx-auto px-6 py-28 rounded-3xl shadow-2xl bg-gradient-to-r from-indigo-600 via-purple-700 to-pink-600 animate-gradient-x">
     <h1 class="text-6xl font-extrabold mb-6 tracking-tight text-white drop-shadow-lg">{{ $course->title }}</h1>

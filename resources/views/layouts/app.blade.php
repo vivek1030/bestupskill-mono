@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'MyApp')</title>
+    <meta name="description" content="@yield('meta_description', 'Learn real-world tech skills for free at BestUpSkill.')">
+    <link rel="canonical" href="{{ url()->current() }}">
+
+    <meta name="robots" content="index, follow">
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 

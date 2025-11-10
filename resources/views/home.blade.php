@@ -1,5 +1,8 @@
 @extends('layouts.app')
 
+@section('title', 'BestUpSkill – Free Project-Based Coding Courses in JavaScript, Python, Go, Rust & More')
+
+@section('meta_description', 'BestUpSkill helps you master real-world tech skills through 100% free, project-based courses in JavaScript, Python, Java, Go, Rust, and TypeScript. Learn by building real projects and grow your developer career.')
 @section('content')
 <section class="relative py-16 overflow-hidden text-white bg-gradient-to-br from-teal-700 via-teal-600 to-teal-500">
     <svg class="absolute top-0 right-0 w-80 h-80 opacity-30 pointer-events-none" viewBox="0 0 200 200" aria-hidden="true">
