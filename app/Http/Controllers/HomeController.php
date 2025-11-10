@@ -2,8 +2,26 @@
 
 namespace App\Http\Controllers;
 
+use App\Repositories\CourseRepository;
+
+/**
+ * HomeController
+ */
 class HomeController extends Controller
 {
+    protected $courseRepo;
+
+    /**
+     * Method __construct
+     *
+     * @param CourseRepository $courseRepo [explicite description]
+     *
+     * @return void
+     */
+    public function __construct(CourseRepository $courseRepo)
+    {
+        $this->courseRepo = $courseRepo;
+    }
 
     /**
      * Method index
@@ -12,7 +30,10 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return view('home');
+        $courses = $this->courseRepo->getCourse(6);
+        return view('home', [
+            'courses' => $courses
+        ]);
     }
 
     /**
@@ -34,7 +55,7 @@ class HomeController extends Controller
     {
         return view('terms');
     }
-    
+
     /**
      * Method privacyPage
      *
