@@ -1,6 +1,5 @@
 @extends('layouts.app')
 
-
 @section('title', 'Login | BestUpSkill')
 @section('meta_description', 'Login to your BestUpSkill account to access free coding tutorials, track your learning progress, and save your favorite lessons.')
 
@@ -77,7 +76,27 @@
         Login
     </button>
 
-    <p class="mt-4 text-center text-sm text-gray-600 dark:text-gray-400">
+    <!-- OR divider -->
+    <div class="flex items-center my-6">
+        <div class="flex-grow border-t border-gray-300 dark:border-gray-700"></div>
+        <span class="mx-3 text-sm text-gray-500 dark:text-gray-400">or</span>
+        <div class="flex-grow border-t border-gray-300 dark:border-gray-700"></div>
+    </div>
+
+    <!-- 🔐 Google Sign-in (Inline SVG) -->
+    <a href="{{ route('google.redirect') }}"
+        class="flex items-center justify-center gap-3 w-full py-2.5 border border-gray-300 dark:border-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+        <svg class="w-5 h-5" viewBox="0 0 533.5 544.3" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#4285F4" d="M533.5 278.4c0-17.4-1.6-34.1-4.7-50.4H272v95.4h147.6c-6.4 34.9-25.3 64.4-54.2 84.3v69h87.7c51.3-47.3 80.4-117.1 80.4-198.3z" />
+            <path fill="#34A853" d="M272 544.3c73.4 0 135.2-24.3 180.3-66.5l-87.7-69c-24.3 16.3-55.4 25.9-92.6 25.9-71 0-131.2-47.9-152.7-112.2H28.7v70.4c45.3 89.4 137.6 151.4 243.3 151.4z" />
+            <path fill="#FBBC05" d="M119.3 322.5c-10.9-32.7-10.9-67.9 0-100.6V151.5H28.7c-39.5 78.9-39.5 172.4 0 251.3l90.6-70.3z" />
+            <path fill="#EA4335" d="M272 107.7c39.9-.6 78.3 13.9 107.6 40.9l80.3-80.3C405.9 24.2 344.6 0 272 0 166.3 0 74 62 28.7 151.5l90.6 70.4C140.8 155.6 201 107.7 272 107.7z" />
+        </svg>
+
+        <span class="text-gray-700 dark:text-gray-200 font-medium">Continue with Google</span>
+    </a>
+
+    <p class="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
         Don’t have an account?
         <a href="{{ route('register') }}" class="text-teal-600 hover:underline dark:text-teal-400">Sign up</a>
     </p>

@@ -7,12 +7,16 @@ use App\Http\Controllers\CourseController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::middleware('guest')->group(function () {
+Route::middleware('guest')->prefix('auth')->group(function () {
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register']);
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
+
+    Route::get('/google/redirect', [AuthController::class, 'googleOauthRedirect'])->name('google.redirect');
+    Route::get('/google/callback', [AuthController::class, 'googleOauthCallback'])->name('google.callback');
 });
+
 
 Route::get('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
