@@ -13,13 +13,19 @@ class Topic extends Model
     protected $table = 'topics';
 
     // Column constants
-    public const ID   = 'id';
-    public const LESSON_ID   = 'lesson_id';
-    public const TITLE       = 'title';
+    public const ID = 'id';
+
+    public const LESSON_ID = 'lesson_id';
+
+    public const TITLE = 'title';
+
     public const DESCRIPTION = 'description';
-    public const CONTENT     = 'content';
-    public const ORDER       = 'order';
-    public const ADDED_BY    = 'added_by';
+
+    public const CONTENT = 'content';
+
+    public const ORDER = 'order';
+
+    public const ADDED_BY = 'added_by';
 
     protected $fillable = [
         self::ID,
@@ -33,8 +39,6 @@ class Topic extends Model
 
     /**
      * Generate a URL-friendly slug from the topic title
-     *
-     * @return string
      */
     public function getSlug(): string
     {

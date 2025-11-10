@@ -1,9 +1,9 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\HomeController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -16,7 +16,6 @@ Route::middleware('guest')->prefix('auth')->group(function () {
     Route::get('/google/redirect', [AuthController::class, 'googleOauthRedirect'])->name('google.redirect');
     Route::get('/google/callback', [AuthController::class, 'googleOauthCallback'])->name('google.callback');
 });
-
 
 Route::get('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')

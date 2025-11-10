@@ -2,10 +2,10 @@
 
 namespace App\Repositories;
 
-use Illuminate\Support\Str;
 use App\Models\Course;
 use App\Models\Lesson;
 use App\Models\Topic;
+use Illuminate\Support\Str;
 
 /**
  * CourseRepository
@@ -13,7 +13,9 @@ use App\Models\Topic;
 class CourseRepository
 {
     protected $course;
+
     protected $lesson;
+
     protected $topic;
 
     public function __construct(Course $course, Lesson $lesson, Topic $topic)
@@ -26,9 +28,9 @@ class CourseRepository
     /**
      * Get courses with optional pagination and conditions
      *
-     * @param int $limit  Number of courses per page
-     * @param int $page   Page number (for offset calculation)
-     * @param array $conditions  Optional where conditions ['column' => 'value']
+     * @param  int  $limit  Number of courses per page
+     * @param  int  $page  Page number (for offset calculation)
+     * @param  array  $conditions  Optional where conditions ['column' => 'value']
      * @return \Illuminate\Database\Eloquent\Collection
      */
     public function getCourse(int $limit = 100, int $page = 1, array $conditions = [])
@@ -38,7 +40,7 @@ class CourseRepository
         $query = $this->course->latest();
 
         // Apply conditions
-        if (!empty($conditions)) {
+        if (! empty($conditions)) {
             foreach ($conditions as $column => $value) {
                 $query->where($column, $value);
             }
@@ -46,12 +48,11 @@ class CourseRepository
 
         return $query->active()->offset($offset)->limit($limit)->get();
     }
-    
+
     /**
      * Method getAllCategories
      *
-     * @param $limit $limit [explicite description]
-     *
+     * @param  $limit  $limit [explicite description]
      * @return void
      */
     public function getAllCategories($limit = null)
@@ -70,9 +71,6 @@ class CourseRepository
     /**
      * Search courses by title using LIKE
      *
-     * @param string $title
-     * @param int $limit
-     * @param int $page
      * @return \Illuminate\Database\Eloquent\Collection
      */
     public function searchByTitle(string $title, int $limit = 100, int $page = 1)
@@ -80,7 +78,7 @@ class CourseRepository
         $offset = ($page - 1) * $limit;
 
         return $this->course
-            ->where(Course::TITLE, 'LIKE', '%' . $title . '%')
+            ->where(Course::TITLE, 'LIKE', '%'.$title.'%')
             ->active()
             ->latest()
             ->offset($offset)
@@ -91,7 +89,6 @@ class CourseRepository
     /**
      * Get a single course by exact title
      *
-     * @param string $title
      * @return Course|null
      */
     public function getCourseByTitle(string $title)
@@ -105,8 +102,6 @@ class CourseRepository
     /**
      * Get all lessons by course ID with optional selected columns
      *
-     * @param int $courseId
-     * @param array $columns
      * @return \Illuminate\Database\Eloquent\Collection
      */
     public function getLessonsByCourseId(int $courseId, array $columns = ['*'])
@@ -120,9 +115,8 @@ class CourseRepository
     /**
      * Method getLessonByCourseIdAndTitle
      *
-     * @param int $courseId [explicite description]
-     * @param string $title [explicite description]
-     *
+     * @param  int  $courseId  [explicite description]
+     * @param  string  $title  [explicite description]
      * @return void
      */
     public function getLessonByCourseIdAndTitle(int $courseId, string $title)
@@ -136,8 +130,6 @@ class CourseRepository
     /**
      * Get a single topic by its ID
      *
-     * @param int $topicId
-     * @param array $columns
      * @return Topic|null
      */
     public function getTopicById(int $topicId, array $columns = ['*'])
@@ -151,8 +143,6 @@ class CourseRepository
     /**
      * Get all topics for specific lessons
      *
-     * @param array $lessonIds
-     * @param array $columns
      * @return \Illuminate\Database\Eloquent\Collection
      */
     public function getTopicsByLessonIds(array $lessonIds, array $columns = ['*'])
@@ -166,8 +156,7 @@ class CourseRepository
     /**
      * Method getLessonsWithTopicsMap
      *
-     * @param int $courseId [explicite description]
-     *
+     * @param  int  $courseId  [explicite description]
      * @return void
      */
     public function getLessonsWithTopicsMap(int $courseId)
@@ -186,17 +175,17 @@ class CourseRepository
         // Group topics by lesson_id
         $topicsByLesson = $topicsCollection
             ->groupBy(Topic::LESSON_ID)
-            ->map(fn($topics) => $topics->map(fn($topic) => [
-                'topicId'    => $topic->id,
+            ->map(fn ($topics) => $topics->map(fn ($topic) => [
+                'topicId' => $topic->id,
                 'topicTitle' => $topic->title,
             ])->toArray())
             ->toArray();
 
         // Map lessons with their topics
-        return $lessons->map(fn($lesson) => [
-            'lessonId'    => $lesson->id,
+        return $lessons->map(fn ($lesson) => [
+            'lessonId' => $lesson->id,
             'lessonTitle' => $lesson->title,
-            'topics'      => $topicsByLesson[$lesson->id] ?? [],
+            'topics' => $topicsByLesson[$lesson->id] ?? [],
         ])->toArray();
     }
 }

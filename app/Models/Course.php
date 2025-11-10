@@ -13,11 +13,17 @@ class Course extends Model
     protected $table = 'courses';
 
     public const TITLE = 'title';
+
     public const DESCRIPTION = 'description';
+
     public const CATEGORY = 'category';
+
     public const DIFFICULTY_LEVEL = 'difficulty_level';
+
     public const IS_PAID = 'is_paid';
+
     public const IS_ACTIVE = 'is_active';
+
     public const ADDED_BY = 'added_by';
 
     // Fillable fields
@@ -35,11 +41,14 @@ class Course extends Model
      * Course statuses
      */
     public const STATUS_ACTIVE = 1;
+
     public const STATUS_INACTIVE = 0;
 
     // Difficulty levels
     public const LEVEL_BEGINNER = 1;
+
     public const LEVEL_INTERMEDIATE = 2;
+
     public const LEVEL_HARD = 3;
 
     public const DIFFICULTY_LEVELS = [
@@ -50,8 +59,6 @@ class Course extends Model
 
     /**
      * Get difficulty label
-     *
-     * @return string
      */
     public function getDifficultyLevel(): string
     {
@@ -60,8 +67,6 @@ class Course extends Model
 
     /**
      * Get title as slug
-     *
-     * @return string
      */
     public function getTitleSlug(): string
     {
@@ -70,8 +75,6 @@ class Course extends Model
 
     /**
      * Get category as slug
-     *
-     * @return string
      */
     public function getCategorySlug(): string
     {

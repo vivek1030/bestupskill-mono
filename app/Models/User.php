@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
+use App\Enums\RoleEnum;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use App\Enums\RoleEnum;
 
 class User extends Authenticatable
 {
@@ -13,14 +13,22 @@ class User extends Authenticatable
 
     protected $table = 'users';
 
-    public const ID         = 'id';
-    public const USERNAME   = 'username';
-    public const EMAIL      = 'email';
-    public const PASSWORD   = 'password';
-    public const ROLE       = 'role';
-    public const IS_ACTIVE  = 'is_active';
-    public const PROVIDER   = 'provider';
+    public const ID = 'id';
+
+    public const USERNAME = 'username';
+
+    public const EMAIL = 'email';
+
+    public const PASSWORD = 'password';
+
+    public const ROLE = 'role';
+
+    public const IS_ACTIVE = 'is_active';
+
+    public const PROVIDER = 'provider';
+
     public const CREATED_AT = 'created_at';
+
     public const UPDATED_AT = 'updated_at';
 
     protected $fillable = [
@@ -34,17 +42,17 @@ class User extends Authenticatable
 
     // Hide sensitive attributes
     protected $hidden = [
-        self::PASSWORD
+        self::PASSWORD,
     ];
 
     public function setPasswordAttribute($value)
     {
-        if (!empty($value)) {
+        if (! empty($value)) {
             $this->attributes[self::PASSWORD] = bcrypt($value);
         }
     }
 
     protected $casts = [
-        self::ROLE => RoleEnum::class
+        self::ROLE => RoleEnum::class,
     ];
 }

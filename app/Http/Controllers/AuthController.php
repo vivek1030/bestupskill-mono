@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Laravel\Socialite\Facades\Socialite;
-use Illuminate\Support\Str;
-
-use App\Models\User;
 
 class AuthController extends Controller
 {
@@ -25,8 +24,7 @@ class AuthController extends Controller
     /**
      * Method register
      *
-     * @param Request $request [explicite description]
-     *
+     * @param  Request  $request  [explicite description]
      * @return void
      */
     public function register(Request $request)
@@ -72,8 +70,7 @@ class AuthController extends Controller
     /**
      * Method login
      *
-     * @param Request $request [explicite description]
-     *
+     * @param  Request  $request  [explicite description]
      * @return void
      */
     public function login(Request $request)
@@ -87,6 +84,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
+
             return redirect()->intended('/');
         }
 
@@ -98,8 +96,7 @@ class AuthController extends Controller
     /**
      * Method logout
      *
-     * @param Request $request [explicite description]
-     *
+     * @param  Request  $request  [explicite description]
      * @return void
      */
     public function logout(Request $request)
@@ -107,6 +104,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect('/');
     }
 
@@ -135,7 +133,7 @@ class AuthController extends Controller
                 [
                     USER::USERNAME => $googleUser->getEmail(),
                     USER::PASSWORD => bcrypt(Str::random(32)),
-                    USER::PROVIDER => 'GOOGLE'
+                    USER::PROVIDER => 'GOOGLE',
                 ]
             );
 

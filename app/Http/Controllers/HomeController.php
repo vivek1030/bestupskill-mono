@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Repositories\CourseRepository;
 use App\Models\Course;
-
+use App\Repositories\CourseRepository;
+use Illuminate\Http\Request;
 
 /**
  * HomeController
@@ -17,8 +16,7 @@ class HomeController extends Controller
     /**
      * Method __construct
      *
-     * @param CourseRepository $courseRepo [explicite description]
-     *
+     * @param  CourseRepository  $courseRepo  [explicite description]
      * @return void
      */
     public function __construct(CourseRepository $courseRepo)
@@ -26,12 +24,10 @@ class HomeController extends Controller
         $this->courseRepo = $courseRepo;
     }
 
-
     /**
      * Method index
      *
-     * @param Request $request [explicite description]
-     *
+     * @param  Request  $request  [explicite description]
      * @return void
      */
     public function index(Request $request)
@@ -40,7 +36,7 @@ class HomeController extends Controller
         $categorySlug = $request->query('cat', null);
         $filters = [];
 
-        if (!empty($categorySlug)) {
+        if (! empty($categorySlug)) {
             $filters[Course::CATEGORY] = $categorySlug;
         }
 
@@ -49,7 +45,7 @@ class HomeController extends Controller
         return view('home', [
             'courses' => $courses,
             'category' => $category,
-            'currentCategory' => $categorySlug
+            'currentCategory' => $categorySlug,
         ]);
     }
 

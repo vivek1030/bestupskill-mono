@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Repositories\CourseRepository;
-use Illuminate\Support\Str;
 use App\Models\Course;
+use App\Repositories\CourseRepository;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 /**
  * CourseController
@@ -17,8 +17,7 @@ class CourseController extends Controller
     /**
      * Method __construct
      *
-     * @param CourseRepository $courseRepo [explicite description]
-     *
+     * @param  CourseRepository  $courseRepo  [explicite description]
      * @return void
      */
     public function __construct(CourseRepository $courseRepo)
@@ -58,45 +57,43 @@ class CourseController extends Controller
         return view('course.courses', [
             'courses' => $courses,
             'categories' => $categories,
-            'activeTab' => $activeTab
+            'activeTab' => $activeTab,
         ]);
     }
 
     /**
      * Method showDetails
      *
-     * @param  $slug [explicite description]
-     *
+     * @param  $slug  [explicite description]
      * @return void
      */
     public function showDetails($slug)
     {
         $title = Str::title(str_replace('-', ' ', $slug));
         $courseDetails = $this->courseRepo->getCourseByTitle($title);
-        if (!$courseDetails) {
+        if (! $courseDetails) {
             abort(404, 'Course not found');
         }
         $lessons = $this->courseRepo->getLessonsByCourseId($courseDetails->id);
+
         return view('course.details', [
             'course' => $courseDetails,
-            'lessons' => $lessons
+            'lessons' => $lessons,
         ]);
     }
 
     /**
      * Method showDoc
      *
-     * @param Request $request [explicite description]
-     * @param  $courseSlug
-     * @param $lessonTitle $lessonTitle [explicite description]
-     *
+     * @param  Request  $request  [explicite description]
+     * @param  $lessonTitle  $lessonTitle [explicite description]
      * @return void
      */
     public function showDoc(Request $request, $courseSlug, $lessonTitle)
     {
-        $courseTitle  = Str::title(str_replace('-', ' ', $courseSlug));
+        $courseTitle = Str::title(str_replace('-', ' ', $courseSlug));
         $courseDetails = $this->courseRepo->getCourseByTitle($courseTitle);
-        if (!$courseDetails) {
+        if (! $courseDetails) {
             abort(404, 'Course not found');
         }
 
@@ -105,7 +102,7 @@ class CourseController extends Controller
         $topicId = $request->query('topic', null);
         if (empty($topicId)) {
             $lesson = collect($allLessonMap)
-                ->first(fn($l) => $l['lessonTitle'] === $lessonTitle);
+                ->first(fn ($l) => $l['lessonTitle'] === $lessonTitle);
 
             $topicId = $lesson['topics'][0]['topicId'] ?? null;
             if (empty($topicId)) {
@@ -113,9 +110,9 @@ class CourseController extends Controller
             }
         }
 
-        $topic =  $this->courseRepo->getTopicById($topicId);
+        $topic = $this->courseRepo->getTopicById($topicId);
 
-        if (!$topic) {
+        if (! $topic) {
             abort(404, 'Course not found');
         }
 
@@ -123,7 +120,7 @@ class CourseController extends Controller
             'topic' => $topic,
             'currentLesson' => $lessonTitle,
             'courseSlug' => $courseSlug,
-            'lessonMap' => $allLessonMap
+            'lessonMap' => $allLessonMap,
         ]);
     }
 }

@@ -40,6 +40,7 @@ enum RoleEnum: int
         foreach (self::cases() as $case) {
             $array[$case->value] = $case->label();
         }
+
         return $array;
     }
 
@@ -48,7 +49,7 @@ enum RoleEnum: int
      */
     public static function fromValue(int $value): ?self
     {
-        return collect(self::cases())->first(fn($case) => $case->value === $value);
+        return collect(self::cases())->first(fn ($case) => $case->value === $value);
     }
 
     /**
