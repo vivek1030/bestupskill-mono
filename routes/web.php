@@ -24,3 +24,7 @@ Route::prefix('tutorials')->group(function () {
 });
 
 Route::get('/doc/{course}/{lesson}', [CourseController::class, 'showDoc'])->name('courses.lesson');
+
+Route::get('/about', [HomeController::class, 'aboutPage'])->name('page.about');
+Route::get('/terms', [HomeController::class, 'termsPage'])->name('page.terms');
+Route::get('/privacy', [HomeController::class, 'privacyPage'])->name('page.privacy');

@@ -19,9 +19,9 @@
 
         <!-- Navigation Links -->
         <div class="flex flex-col md:items-center gap-2">
-            <a href="#" class="text-sm text-gray-600 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400 transition">About</a>
-            <a href="#" class="text-sm text-gray-600 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400 transition">Terms</a>
-            <a href="#" class="text-sm text-gray-600 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400 transition">Privacy</a>
+            <a href="{{ route('page.about') }}" class="text-sm text-gray-600 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400 transition">About</a>
+            <a href="{{ route('page.terms') }}" class="text-sm text-gray-600 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400 transition">Terms</a>
+            <a href="{{ route('page.privacy') }}" class="text-sm text-gray-600 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400 transition">Privacy</a>
         </div>
 
         <!-- Social Icons -->
