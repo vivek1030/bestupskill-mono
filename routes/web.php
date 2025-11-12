@@ -3,9 +3,13 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/about', [HomeController::class, 'aboutPage'])->name('page.about');
+Route::get('/terms', [HomeController::class, 'termsPage'])->name('page.terms');
+Route::get('/privacy', [HomeController::class, 'privacyPage'])->name('page.privacy');
 
 Route::middleware('guest')->prefix('auth')->group(function () {
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
@@ -28,6 +32,7 @@ Route::prefix('tutorials')->group(function () {
 
 Route::get('/doc/{course}/{lesson}', [CourseController::class, 'showDoc'])->name('courses.lesson');
 
-Route::get('/about', [HomeController::class, 'aboutPage'])->name('page.about');
-Route::get('/terms', [HomeController::class, 'termsPage'])->name('page.terms');
-Route::get('/privacy', [HomeController::class, 'privacyPage'])->name('page.privacy');
+Route::prefix('profile')->middleware('auth')->group(function () {
+    Route::get('/', [ProfileController::class, 'dashboard'])->name('user.dashboard');
+    Route::get('/edit', [ProfileController::class, 'editProfile'])->name('user.profile');
+});

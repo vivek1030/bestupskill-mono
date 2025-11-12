@@ -54,10 +54,10 @@
                             </p>
                         </div>
 
-                        <a href="/" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-teal-50 dark:hover:bg-gray-700 transition">
+                        <a href="{{ route('user.dashboard') }}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-teal-50 dark:hover:bg-gray-700 transition">
                             Dashboard
                         </a>
-                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-teal-50 dark:hover:bg-gray-700 transition">
+                        <a href="{{ route('user.profile') }}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-teal-50 dark:hover:bg-gray-700 transition">
                             Profile
                         </a>
                         <a href="{{ route('logout') }}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-teal-50 dark:hover:bg-gray-700 transition">
@@ -108,8 +108,8 @@
             @auth
             <div class="border-t border-gray-200 dark:border-gray-700 pt-4 mt-4">
                 <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Signed in as <strong>{{ Auth::user()->username }}</strong></p>
-                <a href="/" class="block py-2 text-gray-700 dark:text-gray-200 hover:bg-teal-50 dark:hover:bg-teal-800/40 transition">Dashboard</a>
-                <a href="#" class="block py-2 text-gray-700 dark:text-gray-200 hover:bg-teal-50 dark:hover:bg-teal-800/40 transition">Profile</a>
+                <a href="{{ route('user.dashboard') }}" class="block py-2 text-gray-700 dark:text-gray-200 hover:bg-teal-50 dark:hover:bg-teal-800/40 transition">Dashboard</a>
+                <a href="{{ route('user.profile') }}" class="block py-2 text-gray-700 dark:text-gray-200 hover:bg-teal-50 dark:hover:bg-teal-800/40 transition">Profile</a>
                 <a href="{{ route('logout') }}" class="block py-2 text-gray-700 dark:text-gray-200 hover:bg-teal-50 dark:hover:bg-teal-800/40 transition">Logout</a>
             </div>
             @endauth
