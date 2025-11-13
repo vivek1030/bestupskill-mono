@@ -52,6 +52,12 @@ class ProfileController extends Controller
         ]);
     }
 
+    /**
+     * Method updateProfile
+     *
+     * @param  Request  $request  [explicite description]
+     * @return void
+     */
     public function updateProfile(Request $request)
     {
         // ✅ Validation rules

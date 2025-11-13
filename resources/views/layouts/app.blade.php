@@ -18,7 +18,7 @@
 
         @include('layouts.header')
 
-        <main class="flex-1 pt-20">
+        <main class="flex-1 pt-16">
             @yield('content')
         </main>
 

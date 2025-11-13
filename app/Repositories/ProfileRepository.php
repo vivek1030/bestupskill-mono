@@ -6,28 +6,58 @@ use App\Models\UserAddress;
 use App\Models\UserProfile;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * ProfileRepository
+ */
 class ProfileRepository
 {
     protected $profile;
 
     protected $address;
 
+    /**
+     * Method __construct
+     *
+     * @param  UserProfile  $userProfile  [explicite description]
+     * @param  UserAddress  $userAddress  [explicite description]
+     * @return void
+     */
     public function __construct(UserProfile $userProfile, UserAddress $userAddress)
     {
         $this->profile = $userProfile;
         $this->address = $userAddress;
     }
 
+    /**
+     * Method getUserProfileByUserId
+     *
+     * @param  $userId  $userId [explicite description]
+     * @return void
+     */
     public function getUserProfileByUserId($userId)
     {
         return $this->profile->where(UserProfile::USER_ID, $userId)->first();
     }
 
+    /**
+     * Method getUserAddressesByUserId
+     *
+     * @param  $userId  $userId [explicite description]
+     * @return void
+     */
     public function getUserAddressesByUserId($userId)
     {
         return $this->address->where(UserAddress::USER_ID, $userId)->first();
     }
 
+    /**
+     * Method updateOrCreateProfile
+     *
+     * @param  $userId  $userId [explicite description]
+     * @param  $profileData  $profileData [explicite description]
+     * @param  $addressData  $addressData [explicite description]
+     * @return void
+     */
     public function updateOrCreateProfile($userId, $profileData, $addressData)
     {
         DB::beginTransaction();
