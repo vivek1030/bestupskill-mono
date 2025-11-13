@@ -8,13 +8,13 @@ class ProfileController extends Controller
 {
     public function dashboard()
     {
-        $user = Auth::user();
-
         return view('profile.dashboard');
     }
 
     public function editProfile()
     {
+        $user = Auth::user();
+
         return view('profile.edit');
     }
 }

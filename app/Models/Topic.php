@@ -12,7 +12,6 @@ class Topic extends Model
 
     protected $table = 'topics';
 
-    // Column constants
     public const ID = 'id';
 
     public const LESSON_ID = 'lesson_id';
