@@ -35,4 +35,5 @@ Route::get('/doc/{course}/{lesson}', [CourseController::class, 'showDoc'])->name
 Route::prefix('profile')->middleware('auth')->group(function () {
     Route::get('/', [ProfileController::class, 'dashboard'])->name('user.dashboard');
     Route::get('/edit', [ProfileController::class, 'editProfile'])->name('user.profile');
+    Route::post('/edit', [ProfileController::class, 'updateProfile'])->name('user.update');
 });
