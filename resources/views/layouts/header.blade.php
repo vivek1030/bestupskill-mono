@@ -33,7 +33,7 @@
                     <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-teal-600 to-teal-500 rounded-full transition-all duration-300 group-hover:w-3/4"></span>
                 </a>
 
-                <a href="#"
+                <a href="{{ route('page.playground')}}"
                     class="relative px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400 rounded-lg hover:bg-teal-50/50 dark:hover:bg-teal-900/10 transition-all duration-200 inline-flex items-center gap-2 group">
                     <svg class="w-4 h-4 transition-transform duration-300 group-hover:rotate-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
@@ -175,7 +175,7 @@
                 <span class="font-medium">Explore</span>
             </a>
 
-            <a href="#"
+            <a href="{{ route('page.playground')}}"
                 @click="navOpen = false"
                 class="flex items-center gap-3 px-4 py-3.5 text-gray-700 dark:text-gray-200 rounded-xl hover:bg-gradient-to-r hover:from-teal-50 hover:to-teal-100/50 dark:hover:from-teal-900/20 dark:hover:to-teal-800/10 transition-all duration-150 group relative">
                 <div class="w-9 h-9 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 group-hover:bg-teal-100 dark:group-hover:bg-teal-900/30 transition-colors duration-150">

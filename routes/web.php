@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CodeController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
@@ -10,6 +11,9 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', [HomeController::class, 'aboutPage'])->name('page.about');
 Route::get('/terms', [HomeController::class, 'termsPage'])->name('page.terms');
 Route::get('/privacy', [HomeController::class, 'privacyPage'])->name('page.privacy');
+
+Route::get('/playground', [CodeController::class, 'showCodingLanguage'])->name('page.playground');
+Route::get('/playground/{slug}', [CodeController::class, 'showBySlug'])->name('page.code');
 
 Route::middleware('guest')->prefix('auth')->group(function () {
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
