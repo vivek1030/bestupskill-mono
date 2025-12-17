@@ -123,4 +123,8 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    'external_api' => [
+        'code_executer_base' => env('CODE_EXECUTER_BASE_URL', ''),
+    ],
+
 ];
