@@ -229,7 +229,7 @@
         showGutter: true,
         useWorker: true // Enable syntax checking worker
     });
-    
+
     // Set initial value based on language
     DOM.editor.setValue("<?= $current_language['sample_code']; ?>", -1);
 
@@ -244,7 +244,7 @@
                 const tab = btn.dataset.tab;
                 document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-                
+
                 DOM.editorTab.classList.toggle('hidden', tab !== 'editor');
                 DOM.outputTab.classList.toggle('hidden', tab !== 'output');
             });
@@ -341,7 +341,7 @@
 
         // Switch to output tab
         document.querySelector('.tab-btn[data-tab="output"]').click();
-        
+
         DOM.loading.classList.remove('hidden');
         DOM.output.classList.add('hidden');
 

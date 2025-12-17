@@ -4,13 +4,32 @@ namespace App\Http\Controllers;
 
 use App\Models\MasterProgrammingLanguage;
 
+/**
+ * CodeController
+ */
 class CodeController extends Controller
-{
+{    
+    /**
+     * Method showCodingLanguage
+     *
+     * @return void
+     */
     public function showCodingLanguage()
     {
-        return view('playground.list');
-    }
+        $languages = MasterProgrammingLanguage::select('name', 'language', 'version')->get()->toArray();
 
+        return view('playground.list', [
+            'languages' => $languages,
+        ]);
+    }
+    
+    /**
+     * Method showBySlug
+     *
+     * @param $slug $slug [explicite description]
+     *
+     * @return void
+     */
     public function showBySlug($slug)
     {
         $languages = MasterProgrammingLanguage::select('name', 'language', 'sample_code', 'version')->get()->toArray();
