@@ -20,12 +20,14 @@ class MasterProgrammingLanguageSeeder extends Seeder
         $languages = $this->getCodeListExternal();
         if (! empty($languages)) {
             foreach ($languages as $language) {
-                MasterProgrammingLanguage::create([
-                    'name' => $language['language'],
-                    'language' => $language['language'],
-                    'sample_code' => '',
-                    'version' => $language['version'],
-                ]);
+                MasterProgrammingLanguage::updateOrCreate(
+                    ['language' => $language['language']],
+                    [
+                        'name' => $language['language'],
+                        'sample_code' => '',
+                        'version' => $language['version'],
+                    ]
+                );
             }
         }
     }

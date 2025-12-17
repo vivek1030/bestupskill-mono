@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('master_programming_language', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('language');
+            $table->string('language')->unique();
             $table->text('sample_code')->nullable();
             $table->string('version')->nullable();
             $table->timestamps();
