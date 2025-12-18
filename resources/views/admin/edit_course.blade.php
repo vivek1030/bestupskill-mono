@@ -118,13 +118,14 @@
                     </div>
 
                     <div x-show="showAddForm" x-cloak x-transition class="p-4 bg-gray-50 border-b border-gray-200">
-                        <form action="#" method="POST" class="space-y-3">
+                        <form action="{{ route('admin.lesson.create', $course->id) }}" method="POST" class="space-y-3">
                             @csrf
+                            @method('PUT')
                             <div class="grid grid-cols-4 gap-2">
-                                <input type="number" name="order" placeholder="No." class="col-span-1 px-3 py-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-green-500">
-                                <input type="text" name="title" placeholder="Title *" class="col-span-3 px-3 py-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-green-500">
+                                <input type="number" name="order" placeholder="No." class="col-span-1 px-3 py-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-green-500" required>
+                                <input type="text" name="title" placeholder="Title *" class="col-span-3 px-3 py-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-green-500" required>
                             </div>
-                            <textarea name="description" placeholder="Short Description" class="w-full px-3 py-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-green-500"></textarea>
+                            <textarea name="description" placeholder="Short Description" class="w-full px-3 py-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-green-500" required></textarea>
                             <div class="flex space-x-2">
                                 <button type="submit" class="flex-1 bg-green-600 text-white py-2 rounded-lg text-xs font-bold uppercase tracking-wider">Save Lesson</button>
                                 <button type="button" @click="showAddForm = false" class="px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs font-bold text-gray-600">CANCEL</button>
@@ -169,22 +170,23 @@
                     <h3 class="font-bold text-gray-800">Edit Lesson</h3>
                     <button @click="showEditModal = false" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
                 </div>
-                <form action="#" method="POST" class="p-6 space-y-4">
+                <form action="{{ route('admin.lesson.update') }}" method="POST" class="p-6 space-y-4">
                     @csrf
                     @method('PUT')
                     <div class="grid grid-cols-4 gap-4">
+                        <input type="hidden" name="id" x-model="selectedLesson.id">
                         <div class="col-span-1">
                             <label class="text-[10px] font-bold text-gray-400 uppercase tracking-widest block mb-1">Order</label>
-                            <input type="number" x-model="selectedLesson.order" name="order" class="w-full border border-gray-300 p-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                            <input type="number" x-model="selectedLesson.order" name="order" class="w-full border border-gray-300 p-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500" required>
                         </div>
                         <div class="col-span-3">
                             <label class="text-[10px] font-bold text-gray-400 uppercase tracking-widest block mb-1">Lesson Title</label>
-                            <input type="text" x-model="selectedLesson.title" name="title" class="w-full border border-gray-300 p-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                            <input type="text" x-model="selectedLesson.title" name="title" class="w-full border border-gray-300 p-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500" required>
                         </div>
                     </div>
                     <div>
                         <label class="text-[10px] font-bold text-gray-400 uppercase tracking-widest block mb-1">Description</label>
-                        <textarea x-model="selectedLesson.description" name="description" rows="3" class="w-full border border-gray-300 p-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        <textarea x-model="selectedLesson.description" name="description" rows="3" class="w-full border border-gray-300 p-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500" required></textarea>
                     </div>
                     <div class="pt-4 flex justify-end space-x-3">
                         <button type="button" @click="showEditModal = false" class="px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700">Cancel</button>

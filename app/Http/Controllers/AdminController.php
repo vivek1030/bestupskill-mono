@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\Lesson;
 use App\Repositories\CourseRepository;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AdminController extends Controller
 {
@@ -119,5 +121,55 @@ class AdminController extends Controller
         );
 
         return redirect()->back()->with('success', 'Course updated successfully');
+    }
+
+    /**
+     * Method createLesson
+     *
+     * @param  $courseId  $courseId [explicite description]
+     * @param  Request  $request  [explicite description]
+     * @return void
+     */
+    public function createLesson($courseId, Request $request)
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'order' => 'required|integer',
+        ]);
+
+        Lesson::create([
+            Lesson::COURSE_ID => $courseId,
+            Lesson::TITLE => $request->title,
+            Lesson::DESCRIPTION => $request->description,
+            Lesson::ORDER => $request->order,
+            Lesson::ADDED_BY => Auth::user()->id,
+        ]);
+
+        return redirect()->back()->with('success', 'Lesson updated successfully');
+    }
+
+    /**
+     * Method lessonUpdate
+     *
+     * @param  Request  $request  [explicite description]
+     * @return void
+     */
+    public function lessonUpdate(Request $request)
+    {
+        $request->validate([
+            'id' => 'required',
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'order' => 'required|integer',
+        ]);
+
+        Lesson::where(Lesson::ID, $request->id)->update([
+            Lesson::TITLE => $request->title,
+            Lesson::DESCRIPTION => $request->description,
+            Lesson::ORDER => $request->order,
+        ]);
+
+        return redirect()->back()->with('success', 'Lesson updated successfully');
     }
 }
