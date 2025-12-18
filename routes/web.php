@@ -43,7 +43,9 @@ Route::prefix('profile')->middleware('auth')->group(function () {
     Route::post('/edit', [ProfileController::class, 'updateProfile'])->name('user.update');
 });
 
-Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
+Route::prefix('admin')->middleware(['admin'])->group(function () {
     Route::get('/', [AdminController::class, 'dashboard'])->name('admin.dashboard');
     Route::get('/courses', [AdminController::class, 'courseDetails'])->name('admin.courses.list');
+    Route::get('/courses/{id}', [AdminController::class, 'courseEdit'])->name('admin.courses.edit');
+    Route::put('/courses/{id}', [AdminController::class, 'courseUpdate'])->name('admin.courses.update');
 });

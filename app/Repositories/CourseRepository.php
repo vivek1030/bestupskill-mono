@@ -55,6 +55,17 @@ class CourseRepository
     }
 
     /**
+     * Method getCourseById
+     *
+     * @param  int  $id  [explicite description]
+     * @return void
+     */
+    public function getCourseById(int $id)
+    {
+        return $this->course->find($id);
+    }
+
+    /**
      * Method getAllCategories
      *
      * @param  $limit  $limit [explicite description]
