@@ -2,15 +2,60 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Course;
+use App\Repositories\CourseRepository;
+use Illuminate\Http\Request;
+
 class AdminController extends Controller
 {
+    protected $courseRepo;
+
+    public function __construct(CourseRepository $courseRepo)
+    {
+        $this->courseRepo = $courseRepo;
+    }
+
     public function dashboard()
     {
         return view('admin.dashboard');
     }
 
-    public function courseDetails()
+    public function courseDetails(Request $request)
     {
-        return view('admin.courselist');
+        $pageSize = (int) $request->query('pageSize', 10);
+        $page = (int) $request->query('page', 1);
+
+        $condition = [];
+        $totalRecords = 0;
+
+        $categories = $this->courseRepo->getAllCategories();
+
+        if ($request->has('search') && ! empty($request->search)) {
+            $courses = $this->courseRepo->searchByTitle($request->search);
+        } else {
+            if ($request->has('category') && ! empty($request->category)) {
+                $condition[Course::CATEGORY] = $request->category;
+            }
+            if ($request->has('status') && $request->status !== null) {
+                $condition[Course::IS_ACTIVE] = $request->status;
+            }
+            $courses = $this->courseRepo->getCourse($pageSize, $page, $condition, false);
+            $totalRecords = Course::where($condition)->count();
+        }
+
+        $totalPages = $totalRecords > 0 ? (int) ceil($totalRecords / $pageSize) : 1;
+        $start = ($page - 1) * $pageSize + 1;
+        $end = min($page * $pageSize, $totalRecords);
+
+        return view('admin.courselist', [
+            'courses' => $courses->toArray(),
+            'categories' => $categories,
+            'totalRecords' => $totalRecords,
+            'pageSize' => $pageSize,
+            'page' => $page,
+            'totalPages' => $totalPages,
+            'start' => $start,
+            'end' => $end,
+        ]);
     }
 }
