@@ -95,8 +95,29 @@ class AdminController extends Controller
         ]);
     }
 
+    /**
+     * Method courseUpdate
+     *
+     * @param  $id  $id [explicite description]
+     * @param  Request  $request  [explicite description]
+     * @return void
+     */
     public function courseUpdate($id, Request $request)
     {
-        return $request->all();
+        $data = [
+            Course::TITLE => $request->title,
+            Course::DESCRIPTION => $request->description,
+            Course::CATEGORY => $request->category,
+            Course::DIFFICULTY_LEVEL => $request->difficulty_level,
+            Course::IS_ACTIVE => $request->has('is_active') ? 1 : 0,
+            Course::IS_PAID => $request->has('is_paid') ? 1 : 0,
+        ];
+
+        Course::updateOrCreate(
+            [Course::ID => $id],
+            $data
+        );
+
+        return redirect()->back()->with('success', 'Course updated successfully');
     }
 }

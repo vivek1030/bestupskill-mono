@@ -45,12 +45,33 @@
 
                         <div class="mb-6">
                             <label class="block text-sm font-medium text-gray-700 mb-2">Course Title *</label>
-                            <input type="text" name="title" value="{{ old('title', $course->title) }}" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                            <input type="text" name="title" value="{{ old('title', $course->title) }}"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition" required>
                         </div>
 
                         <div class="mb-6">
                             <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
-                            <textarea name="description" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">{{ old('description', $course->description) }}</textarea>
+                            <textarea name="description" rows="4"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition" required>{{ old('description', $course->description) }}</textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                                <input type="text" name="category" value="{{ old('category', $course->category) }}"
+                                    placeholder="e.g. Web Development"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Difficulty Level</label>
+                                <select name="difficulty_level"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition bg-white appearance-none">
+                                    <option value="1" {{ old('difficulty_level', $course->difficulty_level) == 1 ? 'selected' : '' }}>Beginner</option>
+                                    <option value="2" {{ old('difficulty_level', $course->difficulty_level) == 2 ? 'selected' : '' }}>Intermediate</option>
+                                    <option value="3" {{ old('difficulty_level', $course->difficulty_level) == 3 ? 'selected' : '' }}>Advanced</option>
+                                </select>
+                            </div>
                         </div>
 
                         <div class="mb-8 bg-gray-50 rounded-lg p-4">
@@ -60,14 +81,15 @@
                                     <span class="text-sm font-medium text-gray-900">Paid Course</span>
                                     <label class="relative inline-flex items-center cursor-pointer">
                                         <input type="checkbox" name="is_paid" value="1" {{ $course->is_paid ? 'checked' : '' }} class="sr-only peer">
-                                        <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-blue-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                                        <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-focus:ring-2 peer-focus:ring-blue-300 peer-checked:bg-blue-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
                                     </label>
                                 </div>
+
                                 <div class="flex items-center justify-between bg-white p-3 rounded-md border border-gray-200">
                                     <span class="text-sm font-medium text-gray-900">Active Course</span>
                                     <label class="relative inline-flex items-center cursor-pointer">
                                         <input type="checkbox" name="is_active" value="1" {{ $course->is_active ? 'checked' : '' }} class="sr-only peer">
-                                        <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-green-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                                        <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-focus:ring-2 peer-focus:ring-green-300 peer-checked:bg-green-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
                                     </label>
                                 </div>
                             </div>
