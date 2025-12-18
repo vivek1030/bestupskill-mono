@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CodeController;
 use App\Http\Controllers\CourseController;
@@ -40,4 +41,9 @@ Route::prefix('profile')->middleware('auth')->group(function () {
     Route::get('/', [ProfileController::class, 'dashboard'])->name('user.dashboard');
     Route::get('/edit', [ProfileController::class, 'editProfile'])->name('user.profile');
     Route::post('/edit', [ProfileController::class, 'updateProfile'])->name('user.update');
+});
+
+Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
+    Route::get('/', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+    Route::get('/courses', [AdminController::class, 'courseDetails'])->name('admin.courses.list');
 });

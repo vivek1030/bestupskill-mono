@@ -8,7 +8,7 @@ use App\Models\MasterProgrammingLanguage;
  * CodeController
  */
 class CodeController extends Controller
-{    
+{
     /**
      * Method showCodingLanguage
      *
@@ -22,12 +22,11 @@ class CodeController extends Controller
             'languages' => $languages,
         ]);
     }
-    
+
     /**
      * Method showBySlug
      *
-     * @param $slug $slug [explicite description]
-     *
+     * @param  $slug  $slug [explicite description]
      * @return void
      */
     public function showBySlug($slug)
