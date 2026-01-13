@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminCourseController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CodeController;
 use App\Http\Controllers\CourseController;
@@ -44,18 +44,20 @@ Route::prefix('profile')->middleware('auth')->group(function () {
 });
 
 Route::prefix('admin')->middleware(['admin'])->group(function () {
-    Route::get('/', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+    Route::get('/', [AdminCourseController::class, 'dashboard'])->name('admin.dashboard');
 
-    Route::get('/courses', [AdminController::class, 'courseDetails'])->name('admin.courses.list');
-    Route::get('/courses/{id}', [AdminController::class, 'courseEdit'])->name('admin.courses.edit');
-    Route::put('/courses/{id}', [AdminController::class, 'courseUpdate'])->name('admin.courses.update');
+    Route::prefix('courses')->group(function () {
+        Route::get('/', [AdminCourseController::class, 'courseDetails'])->name('admin.courses.list');
+        Route::get('/{id}', [AdminCourseController::class, 'courseEdit'])->name('admin.courses.edit');
+        Route::put('/{id}', [AdminCourseController::class, 'courseUpdate'])->name('admin.courses.update');
 
-    Route::put('/courses/lesson/{courseId}/add', [AdminController::class, 'createLesson'])->name('admin.lesson.create');
-    Route::put('/courses/lesson/edit', [AdminController::class, 'lessonUpdate'])->name('admin.lesson.update');
-    Route::get('/courses/lesson/{id}', [AdminController::class, 'lessonDetails'])->name('admin.lesson.details');
-    Route::delete('/courses/lesson/{id}', [AdminController::class, 'lessonDelete'])->name('admin.lesson.delete');
+        Route::put('/lesson/{courseId}/add', [AdminCourseController::class, 'createLesson'])->name('admin.lesson.create');
+        Route::put('/lesson/edit', [AdminCourseController::class, 'lessonUpdate'])->name('admin.lesson.update');
+        Route::get('/lesson/{id}', [AdminCourseController::class, 'lessonDetails'])->name('admin.lesson.details');
+        Route::delete('/lesson/{id}', [AdminCourseController::class, 'lessonDelete'])->name('admin.lesson.delete');
 
-    Route::post('/courses/topic', [AdminController::class, 'createTopic'])->name('admin.topic.create');
-    Route::put('/courses/topic/{id}', [AdminController::class, 'topicUpdate'])->name('admin.topic.update');
-    Route::delete('/courses/topic/{id}', [AdminController::class, 'topicDelete'])->name('admin.topic.delete');
+        Route::post('/topic', [AdminCourseController::class, 'createTopic'])->name('admin.topic.create');
+        Route::put('/topic/{id}', [AdminCourseController::class, 'topicUpdate'])->name('admin.topic.update');
+        Route::delete('/topic/{id}', [AdminCourseController::class, 'topicDelete'])->name('admin.topic.delete');
+    });
 });
