@@ -84,7 +84,14 @@ class AdminCourseController extends Controller
             'end' => $end,
         ]);
     }
-
+    
+    /**
+     * Method courseEdit
+     *
+     * @param $id $id [explicite description]
+     *
+     * @return void
+     */
     public function courseEdit($id)
     {
         $course = $this->courseRepo->getCourseById($id);
