@@ -139,7 +139,11 @@
                             <div class="flex items-center space-x-3 overflow-hidden">
                                 <span class="flex-shrink-0 text-xs font-bold text-blue-600 bg-blue-50 w-6 h-6 flex items-center justify-center rounded">{{ $lesson['order'] }}</span>
                                 <div class="overflow-hidden">
-                                    <p class="text-sm font-medium text-gray-800 truncate">{{ $lesson['title'] }}</p>
+                                    <a href="{{ route('admin.lesson.details', $lesson['id']) }}" target="_blank">
+                                        <p class="text-sm font-medium text-gray-800 truncate">
+                                            {{ $lesson['title'] }}
+                                        </p>
+                                    </a>
                                     <p class="text-xs text-gray-400 truncate">{{ $lesson['description'] }}</p>
                                 </div>
                             </div>
@@ -209,7 +213,7 @@
                 <p class="text-sm text-gray-500 mt-2">Are you sure you want to delete this lesson? This action cannot be undone.</p>
                 <div class="mt-8 flex space-x-3">
                     <button @click="showDeleteModal = false" class="flex-1 py-2.5 bg-gray-100 rounded-lg font-bold text-gray-600 text-sm hover:bg-gray-200 transition">KEEP IT</button>
-                    <form action="#" method="POST" class="flex-1">
+                    <form :action="`{{ route('admin.lesson.delete', ':id') }}`.replace(':id', lessonToDelete)" method="POST" class="flex-1">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="w-full py-2.5 bg-red-600 rounded-lg font-bold text-white text-sm shadow-md hover:bg-red-700 transition">DELETE</button>

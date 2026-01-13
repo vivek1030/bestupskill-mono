@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use App\Models\Lesson;
+use App\Models\Topic;
 use App\Repositories\CourseRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class AdminController extends Controller
 {
@@ -98,6 +100,49 @@ class AdminController extends Controller
     }
 
     /**
+     * Method lessonDetails
+     *
+     * @param  $id  $id [explicite description]
+     * @return void
+     */
+    public function lessonDetails($id)
+    {
+        $lesson = Lesson::find($id);
+        $topics = $this->courseRepo->getTopicsByLessonIds([$id], [
+            Topic::ID,
+            Topic::TITLE,
+            Topic::DESCRIPTION,
+            Topic::CONTENT,
+            Topic::ORDER,
+        ]);
+
+        return view('admin.edit_lesson', [
+            'lesson' => $lesson,
+            'topics' => $topics,
+        ]);
+    }
+
+    /**
+     * Method lessonDelete
+     *
+     * @param  $id  $id [explicite description]
+     * @return void
+     */
+    public function lessonDelete($id)
+    {
+        try {
+            DB::transaction(function () use ($id) {
+                Topic::where(Topic::LESSON_ID, $id)->delete();
+                Lesson::where(Lesson::ID, $id)->delete();
+            });
+
+            return back()->with('success', 'Lesson deleted successfully.');
+        } catch (\Throwable $e) {
+            return back()->with('error', 'Failed to delete lesson: '.$e->getMessage());
+        }
+    }
+
+    /**
      * Method courseUpdate
      *
      * @param  $id  $id [explicite description]
@@ -171,5 +216,74 @@ class AdminController extends Controller
         ]);
 
         return redirect()->back()->with('success', 'Lesson updated successfully');
+    }
+
+    /**
+     * Method createTopic
+     *
+     * @param  Request  $request  [explicite description]
+     * @return void
+     */
+    public function createTopic(Request $request)
+    {
+        $request->validate([
+            'lesson_id' => 'required|integer',
+            'title' => 'required|string|max:255',
+            'order' => 'required|integer',
+            'description' => 'required|string',
+            'content' => 'required|string',
+        ]);
+
+        Topic::create([
+            Topic::LESSON_ID => $request->lesson_id,
+            Topic::TITLE => $request->title,
+            Topic::DESCRIPTION => $request->description,
+            Topic::CONTENT => $request->content,
+            Topic::ORDER => $request->order,
+            Topic::ADDED_BY => Auth::user()->id,
+        ]);
+
+        return redirect()->back()->with('success', 'Topic updated successfully');
+    }
+
+    /**
+     * Method topicUpdate
+     *
+     * @param  $id  $id [explicite description]
+     * @param  Request  $request  [explicite description]
+     * @return void
+     */
+    public function topicUpdate($id, Request $request)
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'order' => 'required|integer',
+            'description' => 'required|string',
+            'content' => 'required|string',
+        ]);
+
+        $topic = Topic::findOrFail($id);
+
+        $topic->update([
+            Topic::TITLE => $request->title,
+            Topic::DESCRIPTION => $request->description,
+            Topic::CONTENT => $request->content,
+            Topic::ORDER => $request->order,
+        ]);
+
+        return redirect()->back()->with('success', 'Topic updated successfully');
+    }
+
+    /**
+     * Method topicDelete
+     *
+     * @param  $id  $id [explicite description]
+     * @return void
+     */
+    public function topicDelete($id)
+    {
+        Topic::where(Topic::ID, $id)->delete();
+
+        return redirect()->back()->with('success', 'Topic deleted successfully');
     }
 }
