@@ -48,8 +48,10 @@ Route::prefix('admin')->middleware(['admin'])->group(function () {
 
     Route::prefix('courses')->group(function () {
         Route::get('/', [AdminCourseController::class, 'courseDetails'])->name('admin.courses.list');
-        Route::get('/{id}', [AdminCourseController::class, 'courseEdit'])->name('admin.courses.edit');
-        Route::put('/{id}', [AdminCourseController::class, 'courseUpdate'])->name('admin.courses.update');
+        Route::post('/add', [AdminCourseController::class, 'createCourse'])->name('admin.courses.create');
+        Route::get('/edit/{id}', [AdminCourseController::class, 'courseEdit'])->name('admin.courses.edit');
+        Route::put('/edit/{id}', [AdminCourseController::class, 'courseUpdate'])->name('admin.courses.update');
+        Route::delete('/{id}', [AdminCourseController::class, 'courseDelete'])->name('admin.courses.delete');
 
         Route::put('/lesson/{courseId}/add', [AdminCourseController::class, 'createLesson'])->name('admin.lesson.create');
         Route::put('/lesson/edit', [AdminCourseController::class, 'lessonUpdate'])->name('admin.lesson.update');

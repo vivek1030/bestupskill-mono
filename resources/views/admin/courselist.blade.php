@@ -1,19 +1,179 @@
 @extends('admin.master')
 
 @section('admin_page_content')
-<div class="container mx-auto px-4 py-6">
+<div class="container mx-auto px-4 py-6" x-data="{ openModal: false }">
     <div class="flex justify-between items-center mb-8">
         <div>
             <h1 class="text-3xl font-bold text-gray-800">Course Management</h1>
             <p class="text-gray-600 mt-2">Manage and monitor all courses in the system</p>
         </div>
         <div>
-            <a href="#" class="px-4 py-2.5 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg font-medium hover:from-blue-700 hover:to-blue-800 transition-all duration-200 shadow-md hover:shadow-lg flex items-center gap-2">
+            <button
+                @click="openModal = true"
+                class="px-4 py-2.5 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg font-medium hover:from-blue-700 hover:to-blue-800 transition-all duration-200 shadow-md flex items-center gap-2">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                 </svg>
                 Add New Course
-            </a>
+            </button>
+        </div>
+    </div>
+
+    <!-- Create course popup  -->
+    <div
+        x-show="openModal"
+        class="fixed inset-0 z-50 overflow-y-auto"
+        style="display: none;"
+        x-cloak>
+
+        <!-- Backdrop with blur -->
+        <div
+            x-show="openModal"
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="transition ease-in duration-200"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0"
+            class="fixed inset-0 bg-gradient-to-br from-gray-900/70 to-gray-800/70 backdrop-blur-md"></div>
+
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div
+                @click.away="openModal = false"
+                x-show="openModal"
+                x-transition:enter="transition ease-out duration-300"
+                x-transition:enter-start="opacity-0 translate-y-4 scale-95"
+                x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                x-transition:leave="transition ease-in duration-200"
+                x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                x-transition:leave-end="opacity-0 translate-y-4 scale-95"
+                class="relative bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-2xl shadow-gray-900/30 max-w-md w-full overflow-hidden border border-gray-200/50">
+
+                <!-- Header with accent bar -->
+                <div class="border-b border-gray-200/60 bg-gradient-to-r from-blue-50 to-white">
+                    <div class="flex justify-between items-center p-6 pb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
+                                Create New Course
+                            </h3>
+                            <p class="text-sm text-gray-500 mt-1">Fill in the details to create your course</p>
+                        </div>
+                        <button
+                            @click="openModal = false"
+                            class="p-2 hover:bg-gray-100 rounded-xl transition-all duration-200 group">
+                            <svg class="w-5 h-5 text-gray-400 group-hover:text-gray-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Form content -->
+                <div class="p-6">
+                    <form action="{{ route('admin.courses.create') }}" method="POST" class="space-y-6">
+                        @csrf
+                        <!-- Course Title -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-gray-800">
+                                Course Title
+                                <span class="text-red-500">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                name="title"
+                                required
+                                placeholder="e.g., Advanced Laravel Mastery"
+                                class="w-full px-4 py-3 bg-white border border-gray-300/80 rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 outline-none transition-all duration-200 placeholder:text-gray-400 hover:border-gray-400">
+                        </div>
+
+                        <!-- Category -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-gray-800">
+                                Category
+                                <span class="text-red-500">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                name="category"
+                                required
+                                placeholder="e.g., Web Development"
+                                class="w-full px-4 py-3 bg-white border border-gray-300/80 rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 outline-none transition-all duration-200 placeholder:text-gray-400 hover:border-gray-400">
+                        </div>
+
+                        <!-- Description -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-gray-800">
+                                Description
+                            </label>
+                            <textarea
+                                name="description"
+                                rows="3"
+                                placeholder="Provide a comprehensive overview of what students will learn..."
+                                class="w-full px-4 py-3 bg-white border border-gray-300/80 rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 outline-none transition-all duration-200 placeholder:text-gray-400 hover:border-gray-400 resize-none"></textarea>
+                        </div>
+
+                        <!-- Grid Layout for Difficulty & Type -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-800">
+                                    Difficulty
+                                </label>
+                                <div class="relative">
+                                    <select
+                                        name="difficulty"
+                                        class="w-full px-4 py-3 bg-white border border-gray-300/80 rounded-xl appearance-none outline-none transition-all duration-200 hover:border-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 cursor-pointer">
+                                        <option value="1">Beginner</option>
+                                        <option value="2">Intermediate</option>
+                                        <option value="3">Advanced</option>
+                                    </select>
+                                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-gray-800">
+                                    Course Type
+                                </label>
+                                <div class="relative">
+                                    <select
+                                        name="is_paid"
+                                        class="w-full px-4 py-3 bg-white border border-gray-300/80 rounded-xl appearance-none outline-none transition-all duration-200 hover:border-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 cursor-pointer">
+                                        <option value="0">Free</option>
+                                        <option value="1">Paid</option>
+                                    </select>
+                                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex justify-end gap-3 pt-6 border-t border-gray-200/60">
+                            <button
+                                type="button"
+                                @click="openModal = false"
+                                class="px-5 py-3 text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100/80 rounded-xl transition-all duration-200">
+                                Cancel
+                            </button>
+                            <button
+                                type="submit"
+                                class="px-5 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white text-sm font-semibold rounded-xl hover:from-blue-700 hover:to-blue-800 shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0">
+                                Create Course
+                                <svg class="w-4 h-4 inline-block ml-2 -mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -141,11 +301,23 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
                                     </svg>
                                 </a>
-                                <button class="text-red-600 hover:text-red-900 transition-colors p-2 rounded-lg hover:bg-red-50">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                                    </svg>
-                                </button>
+                                <form
+                                    x-data
+                                    @submit.prevent="
+                                if (confirm('Do you really want to delete this topic?')) {
+                                    $el.submit()
+                                }
+                            "
+                                    action="{{ route('admin.courses.delete', $course->id) }}"
+                                    method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="text-red-600 hover:text-red-900 transition-colors p-2 rounded-lg hover:bg-red-50" type="submit">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                        </svg>
+                                    </button>
+                                </form>
                             </div>
                         </td>
                     </tr>

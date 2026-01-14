@@ -84,12 +84,40 @@ class AdminCourseController extends Controller
             'end' => $end,
         ]);
     }
-    
+
+    /**
+     * Method createCourse
+     *
+     * @param  Request  $request  [explicite description]
+     * @return void
+     */
+    public function createCourse(Request $request)
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'category' => 'required|string|max:255',
+            'description' => 'required|string',
+            'difficulty' => 'required|integer|in:1,2,3',
+            'is_paid' => 'required|boolean',
+        ]);
+
+        Course::create([
+            Course::TITLE => $request->title,
+            Course::CATEGORY => $request->category,
+            Course::DESCRIPTION => $request->description,
+            Course::DIFFICULTY_LEVEL => $request->difficulty,
+            Course::IS_PAID => $request->is_paid,
+            Course::IS_ACTIVE => Course::STATUS_INACTIVE,
+            Course::ADDED_BY => Auth::user()->id,
+        ]);
+
+        return redirect()->back()->with('success', 'Course created successfully');
+    }
+
     /**
      * Method courseEdit
      *
-     * @param $id $id [explicite description]
-     *
+     * @param  $id  $id [explicite description]
      * @return void
      */
     public function courseEdit($id)
@@ -104,6 +132,33 @@ class AdminCourseController extends Controller
             'course' => $course,
             'lessons' => $lessons,
         ]);
+    }
+
+    /**
+     * Method courseDelete
+     *
+     * @param  $id  $id [explicite description]
+     * @return void
+     */
+    public function courseDelete($id)
+    {
+        try {
+            DB::transaction(function () use ($id) {
+                $lessons = Lesson::where(Lesson::COURSE_ID, $id)->get();
+                if ($lessons->isNotEmpty()) {
+                    foreach ($lessons as $lesson) {
+                        Topic::where(Topic::LESSON_ID, $lesson->id)->delete();
+                    }
+                    // Delete all lessons
+                    Lesson::where(Lesson::COURSE_ID, $id)->delete();
+                }
+                Course::where(Course::ID, $id)->delete();
+            });
+
+            return back()->with('success', 'Course deleted successfully.');
+        } catch (\Throwable $e) {
+            return back()->with('error', 'Failed to delete course: '.$e->getMessage());
+        }
     }
 
     /**
@@ -122,6 +177,10 @@ class AdminCourseController extends Controller
             Topic::CONTENT,
             Topic::ORDER,
         ]);
+
+        if (empty($lesson)) {
+            abort(404);
+        }
 
         return view('admin.edit_lesson', [
             'lesson' => $lesson,
