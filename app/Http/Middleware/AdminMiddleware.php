@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\RoleEnum;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -20,7 +21,7 @@ class AdminMiddleware
             return redirect('/login');
         }
 
-        if (Auth::user()->role != 2) { // assuming 2 = admin
+        if (Auth::user()->role != RoleEnum::ADMIN) { // assuming 2 = admin
             abort(403, 'Unauthorized'); // or redirect to home
         }
 

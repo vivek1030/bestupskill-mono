@@ -33,7 +33,7 @@ class CourseRepository
      * @param  array  $conditions  Optional where conditions ['column' => 'value']
      * @return \Illuminate\Database\Eloquent\Collection
      */
-    public function getCourse(int $limit = 100, int $page = 1, array $conditions = [])
+    public function getCourse(int $limit = 100, int $page = 1, array $conditions = [], bool $onlyActive = true)
     {
         $offset = ($page - 1) * $limit;
 
@@ -46,7 +46,23 @@ class CourseRepository
             }
         }
 
-        return $query->active()->offset($offset)->limit($limit)->get();
+        // Apply active filter if requested
+        if ($onlyActive) {
+            $query->active();
+        }
+
+        return $query->offset($offset)->limit($limit)->get();
+    }
+
+    /**
+     * Method getCourseById
+     *
+     * @param  int  $id  [explicite description]
+     * @return void
+     */
+    public function getCourseById(int $id)
+    {
+        return $this->course->find($id);
     }
 
     /**

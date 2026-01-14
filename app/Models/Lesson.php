@@ -24,7 +24,6 @@ class Lesson extends Model
     public const ADDED_BY = 'added_by';
 
     protected $fillable = [
-        self::ID,
         self::COURSE_ID,
         self::TITLE,
         self::DESCRIPTION,

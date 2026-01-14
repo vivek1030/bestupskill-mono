@@ -3,7 +3,6 @@
     class="fixed top-0 left-0 z-50 w-full bg-white/90 backdrop-blur-xl border-b border-gray-200/60 shadow-sm transition-all duration-300 supports-[backdrop-filter]:bg-white/75 dark:bg-gray-900/90 dark:border-gray-700/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16">
-
             @if (Route::currentRouteName() === 'courses.lesson')
             <button
                 @click="sidebarOpen = !sidebarOpen"
@@ -33,7 +32,7 @@
                     <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-teal-600 to-teal-500 rounded-full transition-all duration-300 group-hover:w-3/4"></span>
                 </a>
 
-                <a href="#"
+                <a href="{{ route('page.playground')}}"
                     class="relative px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400 rounded-lg hover:bg-teal-50/50 dark:hover:bg-teal-900/10 transition-all duration-200 inline-flex items-center gap-2 group">
                     <svg class="w-4 h-4 transition-transform duration-300 group-hover:rotate-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
@@ -58,6 +57,14 @@
                 @endguest
 
                 @auth
+                @if(auth()->user()->role->value == 2)
+                <a href="{{ route('admin.dashboard') }}"
+                    class="relative px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400 rounded-lg hover:bg-teal-50/50 dark:hover:bg-teal-900/10 transition-all duration-200 group">
+                    <span class="relative z-10">Admin Panel</span>
+                    <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-teal-600 to-teal-500 rounded-full transition-all duration-300 group-hover:w-3/4"></span>
+                </a>
+                @endif
+
                 <div class="relative ml-2" x-data="{ open: false }">
                     <!-- Avatar Button -->
                     <button
@@ -175,7 +182,7 @@
                 <span class="font-medium">Explore</span>
             </a>
 
-            <a href="#"
+            <a href="{{ route('page.playground')}}"
                 @click="navOpen = false"
                 class="flex items-center gap-3 px-4 py-3.5 text-gray-700 dark:text-gray-200 rounded-xl hover:bg-gradient-to-r hover:from-teal-50 hover:to-teal-100/50 dark:hover:from-teal-900/20 dark:hover:to-teal-800/10 transition-all duration-150 group relative">
                 <div class="w-9 h-9 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 group-hover:bg-teal-100 dark:group-hover:bg-teal-900/30 transition-colors duration-150">
@@ -201,6 +208,20 @@
             @endguest
 
             @auth
+
+            @if(auth()->user()->role->value == 2)
+            <a href="{{ route('admin.dashboard') }}"
+                @click="navOpen = false"
+                class="flex items-center gap-3 px-4 py-3.5 text-gray-700 dark:text-gray-200 rounded-xl hover:bg-gradient-to-r hover:from-teal-50 hover:to-teal-100/50 dark:hover:from-teal-900/20 dark:hover:to-teal-800/10 transition-all duration-150 group">
+                <div class="w-9 h-9 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 group-hover:bg-teal-100 dark:group-hover:bg-teal-900/30 transition-colors duration-150">
+                    <svg class="w-5 h-5 text-gray-500 dark:text-gray-400 group-hover:text-teal-600 dark:group-hover:text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+                <span class="font-medium">Admin Panel</span>
+            </a>
+            @endif
+
             <div class="border-t border-gray-200 dark:border-gray-700 pt-4 mt-4">
                 <div class="px-4 py-3 mb-3 bg-gradient-to-br from-gray-50 to-gray-100/50 dark:from-gray-800/50 dark:to-gray-800 rounded-xl border border-gray-200/50 dark:border-gray-700/50">
                     <div class="flex items-center gap-3">

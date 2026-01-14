@@ -12,6 +12,8 @@ class Course extends Model
 
     protected $table = 'courses';
 
+    public const ID = 'id';
+
     public const TITLE = 'title';
 
     public const DESCRIPTION = 'description';
