@@ -1,61 +1,104 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🐳 Dockerized Laravel Setup Guide
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Follow these steps to initialize the environment and get the application running using Docker Compose.
 
-## About Laravel
+## 📋 Prerequisites
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+* Ensure **Docker** and **Docker Compose** are installed.
+* Ensure you have a local copy of the project.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🚀 Installation Steps
 
-## Learning Laravel
+### 1. Spin Up Containers
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Start the Docker environment in detached mode.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+```bash
+docker compose up -d
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```
 
-## Laravel Sponsors
+### 2. Environment Configuration
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Create your environment file and configure the database.
 
-### Premium Partners
+```bash
+cp .env.example .env
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```
 
-## Contributing
+> [!IMPORTANT]
+> **Edit `.env`:** Update the following variables to connect to the PostgreSQL service:
+> ```env
+> DB_CONNECTION=pgsql
+> DB_HOST=postgres
+> DB_PORT=5432
+> DB_DATABASE=dbname
+> DB_USERNAME=username
+> DB_PASSWORD=password
+> 
+> ```
+> 
+> 
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Install Dependencies & Build
 
-## Code of Conduct
+Install the backend and frontend packages.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+# Install PHP dependencies
+docker exec -it laravel_app composer install
 
-## Security Vulnerabilities
+# Install and compile frontend assets
+docker exec -it laravel_app npm install
+docker exec -it laravel_app npm run build
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```
 
-## License
+### 4. Restart Environment
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Restart the containers to ensure all environment changes and volumes are correctly mapped.
+
+```bash
+docker compose down
+docker compose up -d
+
+```
+
+### 5. Application Initialization
+
+Generate the secure application key and migrate the database.
+
+```bash
+# Generate unique app key
+docker exec -it laravel_app php artisan key:generate
+
+# Run database migrations
+docker exec -it laravel_app php artisan migrate
+
+```
+
+### 6. Set Permissions
+
+Apply the necessary permissions for the web server to access the storage and cache.
+
+```bash
+docker exec -it laravel_app chown -R www-data:www-data storage bootstrap/cache
+docker exec -it laravel_app chmod -R 775 storage bootstrap/cache
+
+```
+
+---
+
+## 🛠 Useful Commands
+
+| Action | Command |
+| --- | --- |
+| **Stop Services** | `docker compose down` |
+| **Start Services** | `docker compose up -d` |
+| **Check Logs** | `docker compose logs -f` |
+| **Shell Access** | `docker exec -it laravel_app bash` |
+
+---
