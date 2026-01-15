@@ -1,0 +1,36 @@
+# VCS
+.git
+.gitignore
+
+# Node
+node_modules
+npm-debug.log
+yarn-error.log
+postgres_data
+
+# PHP
+vendor
+
+# Environment files
+.env
+.env.*
+
+# Logs & cache
+storage/logs
+storage/framework/cache
+storage/framework/sessions
+storage/framework/views
+
+# IDE / OS
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.yml
+Dockerfile
+
+# Tests & misc
+tests
+coverage
