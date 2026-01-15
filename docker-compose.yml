@@ -1,18 +1,56 @@
 version: "3.9"
 
+networks:
+  traefik-net:
+
 services:
+  reverse-proxy:
+    image: traefik:v3.6.1
+    container_name: traefik
+    restart: unless-stopped
+    command:      
+      - "--api.insecure=true"  # Dashboard (dev only)
+      - "--providers.docker=true"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.websecure.address=:443"
+      - "--certificatesresolvers.myresolver.acme.httpChallenge.entryPoint=web"
+      - "--certificatesresolvers.myresolver.acme.email=getviveknishant@gmail.com"
+      - "--certificatesresolvers.myresolver.acme.storage=/etc/traefik/acme.json"
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"  # Dashboard
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./traefik/acme.json:/etc/traefik/acme.json
+    networks:
+      - traefik-net
+    labels:
+      # Redirect all HTTP to HTTPS
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
+      - "traefik.http.routers.http-catchall.rule=HostRegexp(`{host:.+}`)"
+      - "traefik.http.routers.http-catchall.entrypoints=web"
+      - "traefik.http.routers.http-catchall.middlewares=redirect-to-https"
+
   app:
     build:
       context: .
       dockerfile: Dockerfile
     container_name: laravel_app
     restart: unless-stopped
-    ports:
-      - "8000:80"
+    networks:
+      - traefik-net
     volumes:
       - .:/var/www/html
     depends_on:
       - postgres
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.app.rule=Host(`bestupskill.com`) || Host(`www.bestupskill.com`)"
+      - "traefik.http.routers.app.entrypoints=websecure"
+      - "traefik.http.routers.app.tls.certresolver=myresolver"
+      # Only redirect HTTP on the HTTP router, not websecure
+      - "traefik.http.services.app.loadbalancer.server.port=80"
 
   postgres:
     image: postgres:15
@@ -23,4 +61,9 @@ services:
       POSTGRES_USER: bestupskill
       POSTGRES_PASSWORD: KYxhs60A2
     volumes:
-      - ./postgres_data:/var/lib/postgresql/data   # Host folder bind mount
+      - ./postgres_data:/var/lib/postgresql/data
+    networks:
+      - traefik-net
+    # Internal only; remove public port unless needed
+    # ports:
+    #   - "5432:5432"
