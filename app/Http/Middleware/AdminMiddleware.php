@@ -18,7 +18,7 @@ class AdminMiddleware
     public function handle(Request $request, Closure $next): Response
     {
         if (! Auth::check()) {
-            return redirect('/login');
+            return redirect('/auth/login');
         }
 
         if (Auth::user()->role != RoleEnum::ADMIN) { // assuming 2 = admin

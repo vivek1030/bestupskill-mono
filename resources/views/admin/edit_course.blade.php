@@ -24,6 +24,22 @@
                 <h1 class="text-3xl font-bold text-gray-900">Edit Course</h1>
                 <p class="mt-2 text-sm text-gray-600">Update course details and manage lessons</p>
             </div>
+            <a href="{{ route('admin.courses.smart', $course->id) }}" target="_blank"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold
+                        text-white bg-indigo-600 hover:bg-indigo-700
+                        focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2
+                        transition">
+
+                <!-- Plus Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 4v16m8-8H4" />
+                </svg>
+
+                Smart Course Update
+            </a>
+
             <a href="{{ route('admin.courses.list') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
