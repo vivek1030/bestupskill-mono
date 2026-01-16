@@ -9,6 +9,8 @@
     <link rel="canonical" href="{{ url()->current() }}">
 
     <meta name="robots" content="index, follow">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3870900347915448"
+        crossorigin="anonymous"></script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
