@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminCourseController;
+use App\Http\Controllers\AdminSmartCourseController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CodeController;
 use App\Http\Controllers\CourseController;
@@ -61,5 +62,9 @@ Route::prefix('admin')->middleware(['admin'])->group(function () {
         Route::post('/topic', [AdminCourseController::class, 'createTopic'])->name('admin.topic.create');
         Route::put('/topic/{id}', [AdminCourseController::class, 'topicUpdate'])->name('admin.topic.update');
         Route::delete('/topic/{id}', [AdminCourseController::class, 'topicDelete'])->name('admin.topic.delete');
+
+        Route::get('/smart/{id}', [AdminSmartCourseController::class, 'smartCourseDetails'])->name('admin.courses.smart');
+        Route::put('/smart/{id}', [AdminSmartCourseController::class, 'createSmartTopics'])->name('admin.courses.smarttopic');
+
     });
 });
