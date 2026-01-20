@@ -17,7 +17,7 @@
             <!-- Logo -->
             <a href="/" class="flex items-center gap-2 group">
                 <img
-                    alt="Logo"
+                    alt="BestUpSkill Logo"
                     width="150"
                     height="40"
                     class="h-9 w-auto max-w-[160px] transition-all duration-300 group-hover:scale-105 group-hover:drop-shadow-md"

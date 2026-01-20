@@ -176,6 +176,51 @@
 
 @endsection
 
+@push('scripts')
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "BreadcrumbList",
+  "itemListElement": [{
+    "@@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "{{ route('home') }}"
+  }, {
+    "@@type": "ListItem",
+    "position": 2,
+    "name": "Courses",
+    "item": "{{ route('courses') }}"
+  }, {
+    "@@type": "ListItem",
+    "position": 3,
+    "name": "{{ $course->title }}",
+    "item": "{{ url()->current() }}"
+  }]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "Course",
+  "name": "{{ $course->title }}",
+  "description": "{{ $course->description }}",
+  "provider": {
+    "@@type": "Organization",
+    "name": "BestUpSkill",
+    "sameAs": "{{ route('home') }}"
+  },
+  "isAccessibleForFree": true,
+  "hasCourseInstance": {
+    "@@type": "CourseInstance",
+    "courseMode": "online",
+    "courseWorkload": "Self-paced"
+  }
+}
+</script>
+@endpush
+
 @push('styles')
 <style>
     @keyframes gradient-x {

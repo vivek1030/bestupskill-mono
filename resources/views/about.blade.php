@@ -47,3 +47,20 @@
     </div>
 </section>
 @endsection
+
+@push('scripts')
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "AboutPage",
+  "name": "About BestUpSkill",
+  "description": "Learn more about BestUpSkill — our mission to make real-world tech education free and accessible for everyone.",
+  "mainEntity": {
+    "@@type": "Organization",
+    "name": "BestUpSkill",
+    "logo": "{{ asset('img/logo.png') }}",
+    "url": "{{ route('home') }}"
+  }
+}
+</script>
+@endpush
