@@ -90,6 +90,38 @@ docker exec -it laravel_app chmod -R 775 storage bootstrap/cache
 
 ```
 
+# PostgreSQL Backup & Restore (Docker)
+
+This project uses PostgreSQL running inside a Docker container.
+
+## Database Details
+
+*   **Container name:** `postgres`
+*   **Database name:** `tutor`
+*   **Username:** `bestupskill`
+
+- - -
+
+## 📦 Backup Database
+
+Create a backup in **custom format** (`.backup`):
+
+```
+docker exec -t postgres pg_dump -U bestupskill -F c tutor > tutor.backup
+```
+
+- - -
+
+## ♻️ Restore Database
+
+Restore the database from the backup file:
+
+```
+docker exec -i postgres pg_restore -U bestupskill -d tutor < tutor.backup
+```
+
+- - -
+
 ---
 
 ## 🛠 Useful Commands
