@@ -41,10 +41,16 @@ class CodeController extends Controller
         }
 
         $currentLanguage = $filtered[0];
+        $langName = $currentLanguage['name']; // Assuming 'name' holds the display name like "Java", "Python"
+
+        $pageTitle = "Online {$langName} Compiler - Run {$langName} Code Online | BestUpSkill";
+        $pageDescription = "Free online {$langName} compiler and playground. Write, run, and test {$langName} code instantly in your browser with our powerful online editor.";
 
         return view('playground.code', [
             'current_language' => $currentLanguage,
             'languages' => json_encode($languages),
+            'pageTitle' => $pageTitle,
+            'pageDescription' => $pageDescription,
         ]);
     }
 }

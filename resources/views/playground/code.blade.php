@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Tutorial | BestUpSkill')
+@section('title', $pageTitle ?? 'Online Code Playground | BestUpSkill')
 
-@section('meta_description', 'BestUpSkill Code Playground - Practice coding in multiple languages')
+@section('meta_description', $pageDescription ?? 'BestUpSkill Code Playground - Practice coding in multiple languages')
 
 @section('content')
 
@@ -18,8 +18,10 @@
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-xl sm:text-2xl font-bold text-gray-900">Code Playground</h1>
-                    <p class="text-gray-600 text-xs sm:text-sm">Write, run and test instantly</p>
+                    <h1 class="text-xl sm:text-2xl font-bold text-gray-900">
+                        {{ $current_language['name'] }} Playground
+                    </h1>
+                    <p class="text-gray-600 text-xs sm:text-sm">Write, run and test {{ $current_language['name'] }} code instantly</p>
                 </div>
             </div>
 
@@ -187,6 +189,24 @@
         color: #374151;
     }
 </style>
+
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "WebApplication",
+  "name": "Online {{ $current_language['name'] }} Compiler",
+  "url": "{{ url()->current() }}",
+  "description": "Free online {{ $current_language['name'] }} compiler and playground. Write, run, and test code instantly.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": "Code compilation, Syntax highlighting, Multiple themes, Instant execution"
+}
+</script>
 
 @endsection
 

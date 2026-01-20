@@ -349,4 +349,16 @@
     </div>
 </section>
 
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "Organization",
+  "name": "BestUpSkill",
+  "url": "{{ route('home') }}",
+  "logo": "{{ asset('img/logo.png') }}",
+  "description": "BestUpSkill provides free, project-based coding courses to help you master real-world tech skills.",
+  "sameAs": []
+}
+</script>
+
 @endsection

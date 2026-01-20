@@ -8,6 +8,20 @@
     <meta name="description" content="@yield('meta_description', 'Learn real-world tech skills for free at BestUpSkill.')">
     <link rel="canonical" href="{{ url()->current() }}">
 
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:title" content="@yield('title', 'BestUpSkill - Learn Tech Skills')">
+    <meta property="og:description" content="@yield('meta_description', 'Learn real-world tech skills for free at BestUpSkill.')">
+    <meta property="og:image" content="@yield('og_image', asset('img/logo.png'))">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="{{ url()->current() }}">
+    <meta property="twitter:title" content="@yield('title', 'BestUpSkill - Learn Tech Skills')">
+    <meta property="twitter:description" content="@yield('meta_description', 'Learn real-world tech skills for free at BestUpSkill.')">
+    <meta property="twitter:image" content="@yield('og_image', asset('img/logo.png'))">
+
     <meta name="robots" content="index, follow">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3870900347915448"
         crossorigin="anonymous"></script>
