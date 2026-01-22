@@ -1,13 +1,16 @@
 <?php
 
-use App\Http\Controllers\AdminCourseController;
-use App\Http\Controllers\AdminSmartCourseController;
+use App\Http\Controllers\Admin\AdminCourseController;
+use App\Http\Controllers\Admin\AdminPostController;
+use App\Http\Controllers\Admin\AdminSmartCourseController;
+use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\ProgrammingLanguageController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CodeController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\ProgrammingLanguageController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -32,7 +35,7 @@ Route::get('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-Route::post('/newsletter/subscribe', [\App\Http\Controllers\NewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
+Route::post('/newsletter/subscribe', [NewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
 
 Route::get('/blog', [App\Http\Controllers\BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [App\Http\Controllers\BlogController::class, 'show'])->name('blog.show');
@@ -81,18 +84,18 @@ Route::prefix('admin')->middleware(['admin'])->group(function () {
     });
 
     Route::prefix('posts')->group(function () {
-        Route::get('/', [\App\Http\Controllers\AdminPostController::class, 'index'])->name('admin.posts.index');
-        Route::get('/create', [\App\Http\Controllers\AdminPostController::class, 'create'])->name('admin.posts.create');
-        Route::post('/', [\App\Http\Controllers\AdminPostController::class, 'store'])->name('admin.posts.store');
-        Route::get('/{id}/edit', [\App\Http\Controllers\AdminPostController::class, 'edit'])->name('admin.posts.edit');
-        Route::put('/{id}', [\App\Http\Controllers\AdminPostController::class, 'update'])->name('admin.posts.update');
-        Route::patch('/{id}/toggle', [\App\Http\Controllers\AdminPostController::class, 'toggleStatus'])->name('admin.posts.toggle');
-        Route::delete('/{id}', [\App\Http\Controllers\AdminPostController::class, 'destroy'])->name('admin.posts.delete');
+        Route::get('/', [AdminPostController::class, 'index'])->name('admin.posts.index');
+        Route::get('/create', [AdminPostController::class, 'create'])->name('admin.posts.create');
+        Route::post('/', [AdminPostController::class, 'store'])->name('admin.posts.store');
+        Route::get('/{id}/edit', [AdminPostController::class, 'edit'])->name('admin.posts.edit');
+        Route::put('/{id}', [AdminPostController::class, 'update'])->name('admin.posts.update');
+        Route::patch('/{id}/toggle', [AdminPostController::class, 'toggleStatus'])->name('admin.posts.toggle');
+        Route::delete('/{id}', [AdminPostController::class, 'destroy'])->name('admin.posts.delete');
     });
 
     Route::prefix('users')->group(function () {
-        Route::get('/', [\App\Http\Controllers\AdminUserController::class, 'index'])->name('admin.users.index');
-        Route::patch('/{id}/role', [\App\Http\Controllers\AdminUserController::class, 'updateRole'])->name('admin.users.role');
-        Route::patch('/{id}/toggle', [\App\Http\Controllers\AdminUserController::class, 'toggleStatus'])->name('admin.users.toggle');
+        Route::get('/', [AdminUserController::class, 'index'])->name('admin.users.index');
+        Route::patch('/{id}/role', [AdminUserController::class, 'updateRole'])->name('admin.users.role');
+        Route::patch('/{id}/toggle', [AdminUserController::class, 'toggleStatus'])->name('admin.users.toggle');
     });
 });
