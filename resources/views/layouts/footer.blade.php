@@ -36,7 +36,6 @@
             <div class="space-y-6">
                 <a href="/" class="flex items-center gap-2 group">
                     <img src="{{ asset('img/logo.png') }}" alt="BestUpSkill" class="h-8 w-auto">
-                    <span class="text-xl font-black text-gray-900 dark:text-white tracking-tight">BestUpSkill</span>
                 </a>
                 <p class="text-gray-500 dark:text-gray-400 leading-relaxed">
                     Mastering the art of software engineering through high-impact, project-based learning. Building the next generation of world-class developers.
