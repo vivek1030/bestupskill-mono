@@ -2,149 +2,50 @@
 
 @section('profile_page_content')
 
-<!-- Welcome Section -->
-<div class="bg-gradient-to-br from-white via-blue-50/30 to-indigo-50/30 shadow-xl rounded-2xl p-8 mb-6 border border-gray-100">
-    <!-- Header -->
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
-        <div>
-            <h1 class="text-3xl font-bold text-gray-900 mb-2">Welcome back, {{ Auth::user()->username }}! 👋</h1>
-            <p class="text-gray-600">Here's what's happening with your learning today.</p>
-        </div>
-        <button class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg shadow-blue-500/30 transition-all duration-200 hover:scale-105 hover:shadow-xl hover:shadow-blue-500/40">
-            <span>+ New Course</span>
-        </button>
-    </div>
-
-    <!-- Stats Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <!-- Card 1 -->
-        <div class="group relative bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-600 text-white p-6 rounded-2xl shadow-lg shadow-blue-500/40 hover:shadow-2xl hover:shadow-blue-500/50 transition-all duration-300 hover:scale-105 overflow-hidden">
-            <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div>
-            <div class="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full -ml-12 -mb-12"></div>
-            <div class="relative">
-                <p class="text-blue-100 text-sm font-medium mb-2">Courses Completed</p>
-                <p class="text-4xl font-bold mb-4">5</p>
-                <p class="text-blue-100 text-sm font-medium">↑ 2 more than last month</p>
-            </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="group relative bg-gradient-to-br from-emerald-500 via-green-600 to-teal-600 text-white p-6 rounded-2xl shadow-lg shadow-emerald-500/40 hover:shadow-2xl hover:shadow-emerald-500/50 transition-all duration-300 hover:scale-105 overflow-hidden">
-            <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div>
-            <div class="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full -ml-12 -mb-12"></div>
-            <div class="relative">
-                <p class="text-emerald-100 text-sm font-medium mb-2">Active Courses</p>
-                <p class="text-4xl font-bold mb-4">2</p>
-                <p class="text-emerald-100 text-sm font-medium">Continue learning</p>
-            </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="group relative bg-gradient-to-br from-purple-500 via-purple-600 to-indigo-600 text-white p-6 rounded-2xl shadow-lg shadow-purple-500/40 hover:shadow-2xl hover:shadow-purple-500/50 transition-all duration-300 hover:scale-105 overflow-hidden">
-            <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div>
-            <div class="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full -ml-12 -mb-12"></div>
-            <div class="relative">
-                <p class="text-purple-100 text-sm font-medium mb-2">Achievements</p>
-                <p class="text-4xl font-bold mb-4">3</p>
-                <p class="text-purple-100 text-sm font-medium">★ Earned 1 new badge</p>
+<div class="space-y-8">
+    <!-- Welcome Card -->
+    <div class="relative bg-white dark:bg-gray-900 rounded-[2.5rem] p-10 shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-teal-50 dark:bg-teal-900/10 rounded-full -mr-20 -mt-20 blur-3xl opacity-50"></div>
+        <div class="absolute bottom-0 left-0 w-48 h-48 bg-blue-50 dark:bg-blue-900/10 rounded-full -ml-20 -mb-20 blur-3xl opacity-50"></div>
+        
+        <div class="relative z-10">
+            <h1 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white mb-4 tracking-tight leading-tight">
+                Welcome back,<br><span class="text-teal-600">{{ Auth::user()->username }}!</span> 👋
+            </h1>
+            <p class="text-lg text-gray-500 dark:text-gray-400 font-medium max-w-xl mb-10 leading-relaxed">
+                Your personal learning space is ready. Continue your journey and master the skills that matter.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="{{ route('courses') }}" class="inline-flex items-center justify-center gap-2 bg-teal-600 hover:bg-teal-700 text-white px-8 py-4 rounded-2xl font-bold shadow-xl shadow-teal-500/20 transition-all hover:-translate-y-0.5 active:scale-95">
+                    <span>Continue Learning</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </a>
+                <a href="{{ route('blog.index') }}" class="inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-white dark:text-slate-900 text-white px-8 py-4 rounded-2xl font-bold transition-all hover:bg-slate-800 dark:hover:bg-slate-50 hover:-translate-y-0.5 active:scale-95">
+                    <span>Read Articles</span>
+                </a>
             </div>
         </div>
     </div>
 
-    <!-- Progress Section -->
-    <div>
-        <h2 class="text-xl font-bold text-gray-900 mb-5">Your Learning Progress</h2>
-        <div class="bg-white/80 backdrop-blur-sm p-6 rounded-xl border border-gray-200 space-y-6">
-            <!-- Progress Item 1 -->
+    <!-- Quick Quick Info -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white dark:bg-gray-900 p-8 rounded-[2rem] border border-gray-100 dark:border-gray-800 flex items-center gap-6">
+            <div class="w-14 h-14 rounded-2xl bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 flex items-center justify-center">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
             <div>
-                <div class="flex items-center justify-between mb-3">
-                    <span class="font-semibold text-gray-900">Web Development Bootcamp</span>
-                    <span class="text-blue-600 font-bold text-lg">65%</span>
-                </div>
-                <div class="h-3 bg-gray-200 rounded-full overflow-hidden shadow-inner">
-                    <div class="h-full bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full transition-all duration-500 shadow-lg shadow-blue-500/50" style="width: 65%"></div>
-                </div>
+                <p class="text-xs font-black text-slate-400 uppercase tracking-widest mb-1">Knowledge Hub</p>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white leading-tight">Project-Based Learning</h3>
             </div>
-
-            <!-- Progress Item 2 -->
+        </div>
+        <div class="bg-white dark:bg-gray-900 p-8 rounded-[2rem] border border-gray-100 dark:border-gray-800 flex items-center gap-6">
+            <div class="w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
             <div>
-                <div class="flex items-center justify-between mb-3">
-                    <span class="font-semibold text-gray-900">Data Science Fundamentals</span>
-                    <span class="text-purple-600 font-bold text-lg">30%</span>
-                </div>
-                <div class="h-3 bg-gray-200 rounded-full overflow-hidden shadow-inner">
-                    <div class="h-full bg-gradient-to-r from-purple-500 to-pink-600 rounded-full transition-all duration-500 shadow-lg shadow-purple-500/50" style="width: 30%"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Recent Activity and Courses Section -->
-<div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
-    <!-- Recent Activity -->
-    <div class="bg-white shadow-xl rounded-2xl p-6 border border-gray-100">
-        <div class="flex justify-between items-center mb-6">
-            <h2 class="text-xl font-bold text-gray-900">Recent Activity</h2>
-            <a href="#" class="text-blue-600 text-sm font-semibold hover:text-blue-700 transition-colors">View All →</a>
-        </div>
-        <ul class="space-y-4">
-            <li class="group p-4 rounded-xl hover:bg-gray-50 transition-all duration-200 border border-transparent hover:border-gray-200">
-                <div class="flex items-start justify-between gap-2 mb-1">
-                    <span class="font-semibold text-gray-900">Completed "Laravel Basics" course</span>
-                    <span class="text-gray-500 text-xs whitespace-nowrap">2 hours ago</span>
-                </div>
-                <p class="text-gray-600 text-sm">You've successfully completed the Laravel Basics course with 95% score.</p>
-            </li>
-            <li class="group p-4 rounded-xl hover:bg-gray-50 transition-all duration-200 border border-transparent hover:border-gray-200">
-                <div class="flex items-start justify-between gap-2">
-                    <span class="font-semibold text-gray-900">Updated profile picture</span>
-                    <span class="text-gray-500 text-xs whitespace-nowrap">1 day ago</span>
-                </div>
-            </li>
-            <li class="group p-4 rounded-xl hover:bg-gray-50 transition-all duration-200 border border-transparent hover:border-gray-200">
-                <div class="flex items-start justify-between gap-2 mb-1">
-                    <span class="font-semibold text-gray-900">Earned "Beginner Coder" badge</span>
-                    <span class="text-gray-500 text-xs whitespace-nowrap">2 days ago</span>
-                </div>
-                <p class="text-gray-600 text-sm">Congratulations! You've earned the Beginner Coder badge.</p>
-            </li>
-            <li class="group p-4 rounded-xl hover:bg-gray-50 transition-all duration-200 border border-transparent hover:border-gray-200">
-                <div class="flex items-start justify-between gap-2">
-                    <span class="font-semibold text-gray-900">Started "Advanced JavaScript" course</span>
-                    <span class="text-gray-500 text-xs whitespace-nowrap">3 days ago</span>
-                </div>
-            </li>
-        </ul>
-    </div>
-
-    <!-- Recommended Courses -->
-    <div class="bg-white shadow-xl rounded-2xl p-6 border border-gray-100">
-        <div class="flex justify-between items-center mb-6">
-            <h2 class="text-xl font-bold text-gray-900">Recommended Courses</h2>
-            <a href="#" class="text-blue-600 text-sm font-semibold hover:text-blue-700 transition-colors">Browse All →</a>
-        </div>
-        <div class="space-y-4">
-            <!-- Course Card 1 -->
-            <div class="group border-2 border-gray-200 rounded-xl p-5 hover:border-blue-400 hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300 cursor-pointer">
-                <h3 class="font-bold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors">Advanced CSS & Sass</h3>
-                <p class="text-gray-600 text-sm mb-3">Take your CSS skills to the next level</p>
-                <div class="flex items-center gap-4 text-sm text-gray-500">
-                    <span>12 hours</span>
-                    <span>•</span>
-                    <span>★ 4.8 (2.1k)</span>
-                </div>
-            </div>
-
-            <!-- Course Card 2 -->
-            <div class="group border-2 border-gray-200 rounded-xl p-5 hover:border-purple-400 hover:shadow-lg hover:shadow-purple-500/10 transition-all duration-300 cursor-pointer">
-                <h3 class="font-bold text-gray-900 mb-1 group-hover:text-purple-600 transition-colors">React Native Mobile Development</h3>
-                <p class="text-gray-600 text-sm mb-3">Build cross-platform mobile apps</p>
-                <div class="flex items-center gap-4 text-sm text-gray-500">
-                    <span>18 hours</span>
-                    <span>•</span>
-                    <span>★ 4.9 (3.5k)</span>
-                </div>
+                <p class="text-xs font-black text-slate-400 uppercase tracking-widest mb-1">Community Power</p>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white leading-tight">Open Source Spirit</h3>
             </div>
         </div>
     </div>
