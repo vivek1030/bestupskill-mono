@@ -116,8 +116,6 @@
 
 /* Code blocks - Clean dark theme */
 .doc-readable pre {
-    background: #0f172a;
-    color: #f8fafc;
     padding: 1.5rem;
     border-radius: 1rem;
     overflow-x: auto;
