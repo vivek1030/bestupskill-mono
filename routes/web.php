@@ -79,4 +79,14 @@ Route::prefix('admin')->middleware(['admin'])->group(function () {
         Route::put('/{id}', [ProgrammingLanguageController::class, 'update'])->name('admin.languages.update');
         Route::delete('/{id}', [ProgrammingLanguageController::class, 'destroy'])->name('admin.languages.delete');
     });
+
+    Route::prefix('posts')->group(function () {
+        Route::get('/', [\App\Http\Controllers\AdminPostController::class, 'index'])->name('admin.posts.index');
+        Route::get('/create', [\App\Http\Controllers\AdminPostController::class, 'create'])->name('admin.posts.create');
+        Route::post('/', [\App\Http\Controllers\AdminPostController::class, 'store'])->name('admin.posts.store');
+        Route::get('/{id}/edit', [\App\Http\Controllers\AdminPostController::class, 'edit'])->name('admin.posts.edit');
+        Route::put('/{id}', [\App\Http\Controllers\AdminPostController::class, 'update'])->name('admin.posts.update');
+        Route::patch('/{id}/toggle', [\App\Http\Controllers\AdminPostController::class, 'toggleStatus'])->name('admin.posts.toggle');
+        Route::delete('/{id}', [\App\Http\Controllers\AdminPostController::class, 'destroy'])->name('admin.posts.delete');
+    });
 });
