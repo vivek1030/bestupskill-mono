@@ -66,17 +66,6 @@
                 We may update this Privacy Policy periodically. Any changes will be posted on this page with an updated revision date.
             </p>
         </div>
-
-        <div>
-            <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">8. Contact Us</h2>
-            <p>
-                If you have any questions or concerns about this Privacy Policy, please contact us at:
-                <br>
-                <a href="mailto:support@bestupskill.com" class="text-teal-600 dark:text-teal-400 hover:underline">
-                    support@bestupskill.com
-                </a>
-            </p>
-        </div>
     </div>
 </section>
 @endsection

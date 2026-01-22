@@ -1,11 +1,15 @@
 <?php
 
-use App\Http\Controllers\AdminCourseController;
-use App\Http\Controllers\AdminSmartCourseController;
+use App\Http\Controllers\Admin\AdminCourseController;
+use App\Http\Controllers\Admin\AdminPostController;
+use App\Http\Controllers\Admin\AdminSmartCourseController;
+use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\ProgrammingLanguageController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CodeController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +34,11 @@ Route::middleware('guest')->prefix('auth')->group(function () {
 Route::get('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+Route::post('/newsletter/subscribe', [NewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
+
+Route::get('/blog', [App\Http\Controllers\BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [App\Http\Controllers\BlogController::class, 'show'])->name('blog.show');
 
 Route::prefix('tutorials')->group(function () {
     Route::get('/', [CourseController::class, 'index'])->name('courses');
@@ -65,6 +74,28 @@ Route::prefix('admin')->middleware(['admin'])->group(function () {
 
         Route::get('/smart/{id}', [AdminSmartCourseController::class, 'smartCourseDetails'])->name('admin.courses.smart');
         Route::put('/smart/{id}', [AdminSmartCourseController::class, 'createSmartTopics'])->name('admin.courses.smarttopic');
+    });
 
+    Route::prefix('languages')->group(function () {
+        Route::get('/', [ProgrammingLanguageController::class, 'index'])->name('admin.languages.index');
+        Route::post('/', [ProgrammingLanguageController::class, 'store'])->name('admin.languages.store');
+        Route::put('/{id}', [ProgrammingLanguageController::class, 'update'])->name('admin.languages.update');
+        Route::delete('/{id}', [ProgrammingLanguageController::class, 'destroy'])->name('admin.languages.delete');
+    });
+
+    Route::prefix('posts')->group(function () {
+        Route::get('/', [AdminPostController::class, 'index'])->name('admin.posts.index');
+        Route::get('/create', [AdminPostController::class, 'create'])->name('admin.posts.create');
+        Route::post('/', [AdminPostController::class, 'store'])->name('admin.posts.store');
+        Route::get('/{id}/edit', [AdminPostController::class, 'edit'])->name('admin.posts.edit');
+        Route::put('/{id}', [AdminPostController::class, 'update'])->name('admin.posts.update');
+        Route::patch('/{id}/toggle', [AdminPostController::class, 'toggleStatus'])->name('admin.posts.toggle');
+        Route::delete('/{id}', [AdminPostController::class, 'destroy'])->name('admin.posts.delete');
+    });
+
+    Route::prefix('users')->group(function () {
+        Route::get('/', [AdminUserController::class, 'index'])->name('admin.users.index');
+        Route::patch('/{id}/role', [AdminUserController::class, 'updateRole'])->name('admin.users.role');
+        Route::patch('/{id}/toggle', [AdminUserController::class, 'toggleStatus'])->name('admin.users.toggle');
     });
 });

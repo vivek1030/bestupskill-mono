@@ -52,17 +52,6 @@
                 We may update these terms from time to time. Continued use of the platform after such updates constitutes your acceptance of the revised terms.
             </p>
         </div>
-
-        <div>
-            <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">6. Contact Us</h2>
-            <p>
-                If you have any questions about these Terms and Conditions, you can contact us at:
-                <br>
-                <a href="mailto:support@bestupskill.com" class="text-teal-600 dark:text-teal-400 hover:underline">
-                    support@bestupskill.com
-                </a>
-            </p>
-        </div>
     </div>
 </section>
 @endsection

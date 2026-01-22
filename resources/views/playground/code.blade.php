@@ -6,187 +6,131 @@
 
 @section('content')
 
-<div class="container mx-auto max-w-7xl py-8">
-    <!-- Header -->
-    <div class="bg-white border border-gray-200 rounded-3xl shadow-lg px-4 sm:px-6 py-4 sm:py-5 mb-6">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <!-- Logo & Title -->
-            <div class="flex items-center gap-3">
-                <div class="bg-gradient-to-br from-blue-500 to-indigo-600 p-3 rounded-2xl">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                    </svg>
-                </div>
-                <div>
-                    <h1 class="text-xl sm:text-2xl font-bold text-gray-900">
-                        {{ $current_language['name'] }} Playground
-                    </h1>
-                    <p class="text-gray-600 text-xs sm:text-sm">Write, run and test {{ $current_language['name'] }} code instantly</p>
-                </div>
+<div class="bg-gray-50 dark:bg-gray-950 min-h-[calc(100vh-4rem)] flex flex-col">
+    <!-- Toolbar (Sticky on Mobile) -->
+    <div class="sticky top-16 z-30 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 px-4 py-3 sm:px-6">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            
+            <!-- Left: Language & Title -->
+            <div class="flex items-center gap-3 min-w-0">
+                <button id="openLanguageModal" class="flex items-center gap-2 px-3 py-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-xl transition-colors group">
+                    <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center text-white shadow-sm">
+                        <span class="text-xs font-bold uppercase">{{ substr($current_language['name'], 0, 1) }}</span>
+                    </div>
+                    <span class="font-bold text-sm text-gray-700 dark:text-gray-200 truncate hidden sm:inline">{{ $current_language['name'] }}</span>
+                    <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
             </div>
 
-            <!-- Controls -->
-            <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
-                <!-- Language Selector -->
-                <button id="openLanguageModal" class="bg-white border border-gray-300 hover:border-blue-400 px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all duration-300 hover:shadow-md w-full sm:w-auto flex items-center gap-2.5">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
-                    </svg>
-                    <span id="currentLanguageName" class="font-bold"></span>
-                </button>
-
-                <!-- Theme Selector -->
-                <div class="relative w-full sm:w-auto">
-                    <select id="theme" class="appearance-none bg-white border border-gray-300 hover:border-purple-400 px-4 py-2.5 pr-10 rounded-2xl text-sm font-semibold text-gray-700 transition-all duration-300 cursor-pointer w-full focus:outline-none focus:ring-2 focus:ring-purple-500">
-                        <option value="textmate">Light Theme</option>
-                        <option value="github">GitHub</option>
+            <!-- Right: Actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                
+                <!-- Theme Selector (Desktop only for space, or icon on mobile) -->
+                <div class="relative hidden sm:block">
+                    <select id="theme" class="appearance-none bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 pl-3 pr-8 py-2 rounded-lg text-xs font-semibold cursor-pointer focus:outline-none focus:ring-2 focus:ring-teal-500 transition-colors">
+                        <option value="textmate">Light</option>
                         <option value="monokai">Dark</option>
+                        <option value="github">GitHub</option>
                         <option value="dracula">Dracula</option>
                     </select>
-                    <div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </div>
+                    <svg class="w-3 h-3 text-gray-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                 </div>
+
+                <!-- Run Button -->
+                <button id="runBtn" class="flex items-center gap-2 px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-sm font-bold shadow-lg shadow-teal-500/20 transition-all active:scale-95">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                    <span>Run</span>
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- Editor & Output Container -->
-    <div class="bg-white border border-gray-200 rounded-3xl shadow-lg overflow-hidden">
-        <!-- Tab Bar -->
-        <div class="bg-gray-50 px-4 py-3 border-b border-gray-200 flex items-center justify-between">
-            <div class="flex items-center gap-4">
-                <div class="flex items-center gap-2">
-                    <div class="flex gap-2">
-                        <div class="w-3 h-3 rounded-full bg-red-400"></div>
-                        <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
-                        <div class="w-3 h-3 rounded-full bg-green-400"></div>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button class="tab-btn active flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200" data-tab="editor">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                        </svg>
-                        <span id="fileName" class="font-mono text-xs">code</span>
-                    </button>
-                    <button class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200" data-tab="output">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                        Output
-                    </button>
+    <!-- Main Workspace -->
+    <div class="flex-1 max-w-7xl mx-auto w-full p-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row gap-4 lg:gap-6 min-h-0">
+        
+        <!-- Mobile Tabs -->
+        <div class="lg:hidden flex bg-gray-200 dark:bg-gray-800 p-1 rounded-xl mb-2">
+            <button class="tab-btn active flex-1 py-1.5 text-xs font-bold rounded-lg transition-all" data-target="editor">Code</button>
+            <button class="tab-btn flex-1 py-1.5 text-xs font-bold rounded-lg transition-all text-gray-500 dark:text-gray-400" data-target="output">Output</button>
+        </div>
+
+        <!-- Editor Pane -->
+        <div id="editorPane" class="flex-1 flex flex-col bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl shadow-sm overflow-hidden h-[60vh] lg:h-auto">
+            <div class="flex items-center justify-between px-4 py-2 bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+                <span class="text-xs font-mono text-gray-500 dark:text-gray-400">main.{{ strtolower(substr($current_language['name'], 0, 3)) }}</span>
+                <div class="flex gap-1.5">
+                    <div class="w-2.5 h-2.5 rounded-full bg-red-400/80"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-yellow-400/80"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-green-400/80"></div>
                 </div>
             </div>
+            <div id="editor" class="flex-1 w-full text-sm"></div>
+        </div>
 
-            <div class="flex items-center gap-2">
-                <button id="clearBtn" class="flex items-center gap-2 bg-white hover:bg-red-50 border border-gray-300 hover:border-red-300 text-gray-600 hover:text-red-600 px-3 py-2 rounded-xl text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow-md">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                    </svg>
-                    <span class="hidden sm:inline">Clear</span>
-                </button>
-
-                <button id="runBtn" class="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-xl font-bold transition-all duration-300 text-sm shadow hover:shadow-md hover:scale-105 active:scale-95 flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
-                    </svg>
-                    <span>Run Code</span>
-                </button>
+        <!-- Output Pane (Hidden on mobile initially via class toggling) -->
+        <div id="outputPane" class="lg:w-[40%] flex flex-col bg-gray-900 rounded-2xl shadow-sm overflow-hidden border border-gray-800 h-[60vh] lg:h-auto hidden lg:flex">
+            <div class="flex items-center justify-between px-4 py-2 bg-gray-800 border-b border-gray-700">
+                <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Terminal</span>
+                <button id="clearBtn" class="text-xs text-gray-500 hover:text-white transition-colors px-2 py-1 rounded hover:bg-gray-700">Clear</button>
+            </div>
+            
+            <div class="relative flex-1 bg-[#1e1e1e] p-4 overflow-auto custom-scrollbar">
+                <div id="loading" class="hidden absolute inset-0 bg-gray-900/80 z-10 flex items-center justify-center">
+                    <div class="flex flex-col items-center">
+                        <div class="w-8 h-8 border-2 border-teal-500 border-t-transparent rounded-full animate-spin"></div>
+                        <span class="text-teal-500 text-xs mt-2 font-mono">Running...</span>
+                    </div>
+                </div>
+                <pre id="output" class="font-mono text-sm text-gray-300 whitespace-pre-wrap font-ligatures"></pre>
+                <div id="placeholder" class="text-gray-600 text-xs font-mono mt-2">
+                    > Ready to compile...<br>
+                    > Click "Run" to see output
+                </div>
             </div>
         </div>
 
-        <!-- Content Area -->
-        <div class="relative">
-            <!-- Editor -->
-            <div id="editorTab" class="tab-content">
-                <div id="editor" class="h-[500px] sm:h-[550px] lg:h-[600px]"></div>
-            </div>
-
-            <!-- Output -->
-            <div id="outputTab" class="tab-content hidden">
-                <div id="loading" class="hidden p-8 text-center h-[500px] sm:h-[550px] lg:h-[600px] flex items-center justify-center bg-gray-50">
-                    <div class="text-center">
-                        <div class="inline-block animate-spin rounded-full h-14 w-14 border-4 border-blue-200 border-t-blue-600"></div>
-                        <p class="text-gray-700 mt-5 text-sm font-semibold">Running your code...</p>
-                    </div>
-                </div>
-                <pre id="output" class="p-4 text-gray-800 font-mono text-xs sm:text-sm overflow-auto h-[500px] sm:h-[550px] lg:h-[600px] bg-gray-50"></pre>
-            </div>
-        </div>
     </div>
 
     <!-- Language Modal -->
-    <div id="languageModal" class="hidden fixed inset-0 z-50 overflow-y-auto">
-        <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:p-0">
-            <!-- Backdrop -->
-            <div id="modalBackdrop" class="fixed inset-0 bg-gray-900/80"></div>
+    <div id="languageModal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="flex items-end sm:items-center justify-center min-h-screen px-4 pb-20 text-center sm:p-0">
+            <div id="modalBackdrop" class="fixed inset-0 bg-gray-900/80 backdrop-blur-sm transition-opacity" aria-hidden="true"></div>
 
-            <!-- Modal Content -->
-            <div class="relative inline-block align-bottom bg-white rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-3xl sm:w-full">
-                <!-- Header -->
-                <div class="bg-gradient-to-br from-blue-500 to-indigo-600 px-6 py-6">
-                    <div class="relative flex items-center justify-between">
-                        <div>
-                            <h3 class="text-2xl font-bold text-white">Select Language</h3>
-                            <p class="text-blue-100 text-sm mt-1">Choose your programming language</p>
-                        </div>
-                        <button id="closeModal" class="bg-white/20 hover:bg-white/30 text-white rounded-xl p-2 transition-colors">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                            </svg>
-                        </button>
-                    </div>
+            <div class="relative inline-block align-bottom bg-white dark:bg-gray-900 rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border border-gray-200 dark:border-gray-800 w-full">
+                <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between bg-gray-50 dark:bg-gray-800/50">
+                    <h3 class="text-base font-bold text-gray-900 dark:text-white">Select Language</h3>
+                    <button id="closeModal" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
                 </div>
-
-                <!-- Search Bar -->
-                <div class="p-5 border-b border-gray-200 bg-gray-50">
-                    <div class="relative">
-                        <input
-                            type="text"
-                            id="languageSearch"
-                            placeholder="Search languages..."
-                            class="w-full px-4 py-3.5 pl-12 pr-4 rounded-2xl border border-gray-300 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm bg-white">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                        </svg>
-                    </div>
-                </div>
-
-                <!-- Language List -->
-                <div class="p-6 max-h-96 overflow-y-auto">
-                    <div id="noResults" class="hidden text-center py-12">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-gray-300 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        <p class="text-gray-600 font-bold text-lg">No languages found</p>
-                        <p class="text-gray-400 text-sm mt-2">Try a different search term</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5" id="languageGrid"></div>
+                <div class="p-4">
+                    <input type="text" id="languageSearch" placeholder="Search..." class="w-full px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-teal-500 dark:text-white text-sm mb-4">
+                    <div id="languageGrid" class="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto pr-1 custom-scrollbar"></div>
                 </div>
             </div>
         </div>
     </div>
+
 </div>
 
 <style>
-    .tab-btn {
-        color: #6b7280;
-        background: transparent;
-    }
+    /* Custom Scrollbar for Terminal */
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 3px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #6b7280; }
 
+    /* Mobile Tab Styles */
     .tab-btn.active {
-        background: white;
-        color: #1f2937;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        background-color: white;
+        color: #0f172a;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.1);
     }
-
-    .tab-btn:hover:not(.active) {
-        background: rgba(0, 0, 0, 0.05);
-        color: #374151;
+    @media (prefers-color-scheme: dark) {
+        .tab-btn.active {
+            background-color: #1f2937;
+            color: white;
+        }
     }
 </style>
 
@@ -196,15 +140,9 @@
   "@@type": "WebApplication",
   "name": "Online {{ $current_language['name'] }} Compiler",
   "url": "{{ url()->current() }}",
-  "description": "Free online {{ $current_language['name'] }} compiler and playground. Write, run, and test code instantly.",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
-  "offers": {
-    "@@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "featureList": "Code compilation, Syntax highlighting, Multiple themes, Instant execution"
+  "offers": { "@@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
 </script>
 
@@ -213,200 +151,168 @@
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.36.2/src-min-noconflict/ace.js"></script>
 <script>
-    // Cache DOM elements
-    const DOM = {
-        editor: null,
-        theme: document.getElementById('theme'),
-        currentLanguageName: document.getElementById('currentLanguageName'),
-        languageModal: document.getElementById('languageModal'),
-        languageSearch: document.getElementById('languageSearch'),
-        languageGrid: document.getElementById('languageGrid'),
-        noResults: document.getElementById('noResults'),
-        openLanguageModal: document.getElementById('openLanguageModal'),
-        closeModal: document.getElementById('closeModal'),
-        modalBackdrop: document.getElementById('modalBackdrop'),
-        runBtn: document.getElementById('runBtn'),
-        clearBtn: document.getElementById('clearBtn'),
-        output: document.getElementById('output'),
-        loading: document.getElementById('loading'),
-        editorTab: document.getElementById('editorTab'),
-        outputTab: document.getElementById('outputTab')
+    // Config
+    const CONFIG = {
+        languages: {!! $languages !!},
+        currentLang: {!! json_encode($current_language['language']) !!},
+        currentVersion: {!! json_encode($current_language['version'] ?? '') !!},
+        csrf: '{{ csrf_token() }}',
+        baseUrl: '{{ url('/') }}'
     };
 
-    let currentLanguage = '<?= $current_language['language']; ?>';
-    const languageString = '<?= $languages; ?>';
-    const languagesList = JSON.parse(languageString);
+    // DOM Elements
+    const els = {
+        editor: document.getElementById('editor'),
+        output: document.getElementById('output'),
+        placeholder: document.getElementById('placeholder'),
+        loading: document.getElementById('loading'),
+        runBtn: document.getElementById('runBtn'),
+        clearBtn: document.getElementById('clearBtn'),
+        themeSelect: document.getElementById('theme'),
+        modal: document.getElementById('languageModal'),
+        openModalBtn: document.getElementById('openLanguageModal'),
+        closeModalBtn: document.getElementById('closeModal'),
+        backdrop: document.getElementById('modalBackdrop'),
+        search: document.getElementById('languageSearch'),
+        grid: document.getElementById('languageGrid'),
+        
+        // Mobile Tabs
+        tabs: document.querySelectorAll('.tab-btn'),
+        editorPane: document.getElementById('editorPane'),
+        outputPane: document.getElementById('outputPane')
+    };
 
-    // Initialize editor
-    DOM.editor = ace.edit("editor");
-    DOM.editor.setTheme("ace/theme/textmate");
-    DOM.editor.session.setMode("ace/mode/javascript");
-    DOM.editor.setOptions({
+    // Init Ace Editor
+    const editor = ace.edit("editor");
+    editor.setTheme("ace/theme/textmate"); // Start light, match OS pref later if needed
+    editor.session.setMode("ace/mode/javascript");
+    editor.setOptions({
         fontSize: 14,
-        wrap: true,
+        fontFamily: "'JetBrains Mono', 'Fira Code', monospace",
         showPrintMargin: false,
-        showLineNumbers: true,
         showGutter: true,
-        useWorker: true // Enable syntax checking worker
+        highlightActiveLine: true,
+        wrap: true,
+        displayIndentGuides: false,
+    });
+    
+    // Set content & mode
+    const initialCode = {!! json_encode($current_language['sample_code'] ?? '') !!};
+    editor.setValue(initialCode, -1);
+    
+    const modeMap = {
+        'python': 'python', 'javascript': 'javascript', 'java': 'java', 
+        'cpp': 'c_cpp', 'c': 'c_cpp', 'go': 'golang', 'php': 'php',
+        'rust': 'rust', 'ruby': 'ruby', 'swift': 'swift', 'kotlin': 'swift' // fallback
+    };
+    const aceMode = modeMap[CONFIG.currentLang.toLowerCase()] || 'text';
+    editor.session.setMode(`ace/mode/${aceMode}`);
+
+    // --- Mobile Tabs Logic ---
+    function switchTab(target) {
+        els.tabs.forEach(t => {
+            t.classList.toggle('active', t.dataset.target === target);
+            t.classList.toggle('text-gray-500', t.dataset.target !== target);
+        });
+
+        if (window.innerWidth < 1024) { // Only on mobile/tablet
+            if (target === 'editor') {
+                els.editorPane.classList.remove('hidden');
+                els.outputPane.classList.add('hidden');
+            } else {
+                els.editorPane.classList.add('hidden');
+                els.outputPane.classList.remove('hidden');
+                els.outputPane.classList.add('flex'); // Ensure flex display
+            }
+        }
+    }
+
+    els.tabs.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.target)));
+
+    // Handle resize to reset visibility on desktop
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024) {
+            els.editorPane.classList.remove('hidden');
+            els.outputPane.classList.remove('hidden');
+            els.outputPane.classList.add('flex');
+        } else {
+            // Re-apply current tab state
+            const activeTab = document.querySelector('.tab-btn.active').dataset.target;
+            switchTab(activeTab);
+        }
     });
 
-    // Set initial value based on language
-    DOM.editor.setValue("<?= $current_language['sample_code']; ?>", -1);
+    // --- Execution Logic ---
+    els.runBtn.addEventListener('click', async () => {
+        const code = editor.getValue();
+        if (!code.trim()) return;
 
-    // Initialize language name
-    DOM.currentLanguageName.textContent = currentLanguage;
+        // Auto-switch to output on mobile
+        if (window.innerWidth < 1024) switchTab('output');
 
-    // Event Listeners
-    function initEventListeners() {
-        // Tab switching
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const tab = btn.dataset.tab;
-                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                DOM.editorTab.classList.toggle('hidden', tab !== 'editor');
-                DOM.outputTab.classList.toggle('hidden', tab !== 'output');
-            });
-        });
-
-        // Theme change
-        DOM.theme.addEventListener('change', (e) => {
-            DOM.editor.setTheme('ace/theme/' + e.target.value);
-        });
-
-        // Modal controls
-        DOM.openLanguageModal.addEventListener('click', openModal);
-        DOM.closeModal.addEventListener('click', closeModal);
-        DOM.modalBackdrop.addEventListener('click', closeModal);
-
-        // Language search
-        DOM.languageSearch.addEventListener('input', debounce((e) => {
-            populateLanguages(e.target.value);
-        }, 300));
-
-        // Run code
-        DOM.runBtn.addEventListener('click', runCode);
-
-        // Clear output
-        DOM.clearBtn.addEventListener('click', () => {
-            DOM.output.textContent = '';
-        });
-
-        // Escape key to close modal
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !DOM.languageModal.classList.contains('hidden')) {
-                closeModal();
-            }
-        });
-
-        // Window resize for editor
-        window.addEventListener('resize', debounce(() => {
-            DOM.editor.setFontSize(window.innerWidth < 640 ? 12 : 14);
-        }, 250));
-    }
-
-    // Language functions
-    function populateLanguages(filter = '') {
-        const filtered = languagesList.filter(lang =>
-            lang.name.toLowerCase().includes(filter.toLowerCase())
-        );
-
-        if (filtered.length === 0) {
-            DOM.languageGrid.innerHTML = '';
-            DOM.noResults.classList.remove('hidden');
-            return;
-        }
-
-        DOM.noResults.classList.add('hidden');
-        DOM.languageGrid.innerHTML = filtered.map(lang => `
-            <button 
-                class="language-card text-left p-3.5 rounded-xl border border-gray-300 hover:border-blue-400 hover:bg-blue-50 transition-all duration-200"
-                data-lang="${lang.name}"
-            >
-                <div class="font-bold text-gray-800 hover:text-blue-600 mb-1">${lang.name}</div>
-                <div class="text-xs text-gray-500">${lang.version}</div>
-            </button>
-        `).join('');
-
-        // Add event listeners to language cards
-        document.querySelectorAll('.language-card').forEach(card => {
-            card.addEventListener('click', () => {
-                const lang = card.dataset.lang;
-                currentLanguage = lang;
-                DOM.currentLanguageName.textContent = lang;
-                // Redirect to language-specific playground
-                window.location.href = "<?= url('/'); ?>" + "/playground/" + encodeURIComponent(lang);
-            });
-        });
-    }
-
-    // Modal functions
-    function openModal() {
-        DOM.languageModal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-        setTimeout(() => DOM.languageSearch.focus(), 100);
-        populateLanguages(); // Reset to show all languages
-    }
-
-    function closeModal() {
-        DOM.languageModal.classList.add('hidden');
-        document.body.style.overflow = 'auto';
-        DOM.languageSearch.value = '';
-    }
-
-    // Run code function
-    async function runCode() {
-        const code = DOM.editor.getValue();
-
-        // Switch to output tab
-        document.querySelector('.tab-btn[data-tab="output"]').click();
-
-        DOM.loading.classList.remove('hidden');
-        DOM.output.classList.add('hidden');
+        els.loading.classList.remove('hidden');
+        els.placeholder.classList.add('hidden');
+        els.output.textContent = '';
 
         try {
-            const response = await fetch('/api/code/execute', {
+            const res = await fetch('/api/code/execute', {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': '<?= csrf_token() ?>'
-                },
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': CONFIG.csrf },
                 body: JSON.stringify({
-                    content: code,
-                    version: "<?= $current_language['version']; ?>",
-                    language: currentLanguage
+                    language: CONFIG.currentLang,
+                    version: CONFIG.currentVersion,
+                    content: code
                 })
             });
 
-            const result = await response.json();
-            DOM.output.textContent = result.output || result.error || 'No output';
-        } catch (error) {
-            DOM.output.textContent = 'Error: Failed to execute code';
-            console.error('Execution error:', error);
+            const data = await res.json();
+            els.output.textContent = data.output || data.error || 'No output returned.';
+            els.output.className = `font-mono text-sm whitespace-pre-wrap ${data.error ? 'text-red-400' : 'text-green-400'}`;
+
+        } catch (e) {
+            els.output.textContent = "Error: Execution failed.";
+            els.output.className = "font-mono text-sm text-red-400";
         } finally {
-            DOM.loading.classList.add('hidden');
-            DOM.output.classList.remove('hidden');
+            els.loading.classList.add('hidden');
         }
-    }
-
-    // Utility function
-    function debounce(func, wait) {
-        let timeout;
-        return function executedFunction(...args) {
-            const later = () => {
-                clearTimeout(timeout);
-                func(...args);
-            };
-            clearTimeout(timeout);
-            timeout = setTimeout(later, wait);
-        };
-    }
-
-    // Initialize everything when DOM is loaded
-    document.addEventListener('DOMContentLoaded', () => {
-        initEventListeners();
-        populateLanguages(); // Initial population of languages
     });
+
+    // --- UI Helpers ---
+    els.themeSelect.addEventListener('change', (e) => editor.setTheme(`ace/theme/${e.target.value}`));
+    els.clearBtn.addEventListener('click', () => {
+        els.output.textContent = '';
+        els.placeholder.classList.remove('hidden');
+    });
+
+    // --- Modal Logic ---
+    const toggleModal = (show) => {
+        els.modal.classList.toggle('hidden', !show);
+        if (show) {
+            renderLanguages();
+            setTimeout(() => els.search.focus(), 100);
+        }
+    };
+
+    els.openModalBtn.addEventListener('click', () => toggleModal(true));
+    els.closeModalBtn.addEventListener('click', () => toggleModal(false));
+    els.backdrop.addEventListener('click', () => toggleModal(false));
+
+    els.search.addEventListener('input', (e) => renderLanguages(e.target.value));
+
+    function renderLanguages(query = '') {
+        const q = query.toLowerCase();
+        const filtered = CONFIG.languages.filter(l => l.name.toLowerCase().includes(q));
+        
+        els.grid.innerHTML = filtered.length ? filtered.map(lang => `
+            <a href="${CONFIG.baseUrl}/playground/${lang.language}" 
+               class="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors group">
+                <div class="w-8 h-8 rounded bg-gray-200 dark:bg-gray-800 flex items-center justify-center text-xs font-bold text-gray-500 uppercase">
+                    ${lang.name.substr(0, 1)}
+                </div>
+                <span class="text-sm font-medium text-gray-700 dark:text-gray-200 group-hover:text-teal-600">${lang.name}</span>
+            </a>
+        `).join('') : '<p class="col-span-2 text-center text-gray-400 text-sm py-4">No languages found</p>';
+    }
+
 </script>
 @endpush
