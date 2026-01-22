@@ -15,8 +15,16 @@ class AdminUserController extends Controller
         $query = User::latest();
 
         if ($request->has('search') && ! empty($request->search)) {
-            $query->where(User::EMAIL, 'LIKE', '%'.$request->search.'%')
-                ->orWhere(User::USERNAME, 'LIKE', '%'.$request->search.'%');
+
+            $searchTerm = '%'.strtolower(trim($request->search)).'%';
+
+            $query->where(function ($q) use ($searchTerm) {
+
+                $q->whereRaw('LOWER(email) LIKE ?', [$searchTerm])
+                    ->orWhereRaw('LOWER(username) LIKE ?', [$searchTerm]);
+
+            });
+
         }
 
         $users = $query->paginate(20);

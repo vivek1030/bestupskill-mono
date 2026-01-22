@@ -92,10 +92,12 @@ class PostRepository
      */
     public function search(string $term, int $limit = 20, int $page = 1)
     {
+        $searchTerm = '%'.strtolower(trim($term)).'%';
+
         return $this->post
-            ->where(function ($query) use ($term) {
-                $query->where(Post::TITLE, 'LIKE', '%'.$term.'%')
-                    ->orWhere(Post::SLUG, 'LIKE', '%'.$term.'%');
+            ->where(function ($query) use ($searchTerm) {
+                $query->whereRaw('LOWER(title) LIKE ?', [$searchTerm])
+                    ->orWhereRaw('LOWER(slug) LIKE ?', [$searchTerm]);
             })
             ->where(Post::IS_ACTIVE, true)
             ->latest()

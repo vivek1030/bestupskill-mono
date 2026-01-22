@@ -92,9 +92,10 @@ class CourseRepository
     public function searchByTitle(string $title, int $limit = 100, int $page = 1)
     {
         $offset = ($page - 1) * $limit;
+        $searchTerm = '%'.strtolower(trim($title)).'%';
 
         return $this->course
-            ->where(Course::TITLE, 'LIKE', '%'.$title.'%')
+            ->whereRaw('LOWER(title) LIKE ?', [$searchTerm])
             ->active()
             ->latest()
             ->offset($offset)

@@ -22,8 +22,16 @@ class AdminPostController extends Controller
         $query = Post::latest();
 
         if ($request->has('search')) {
-            $query->where(Post::TITLE, 'LIKE', '%'.$request->search.'%')
-                ->orWhere(Post::CATEGORY, 'LIKE', '%'.$request->search.'%');
+
+            $searchTerm = '%'.strtolower(trim($request->search)).'%';
+
+            $query->where(function ($q) use ($searchTerm) {
+
+                $q->whereRaw('LOWER(title) LIKE ?', [$searchTerm])
+                    ->orWhereRaw('LOWER(category) LIKE ?', [$searchTerm]);
+
+            });
+
         }
 
         $posts = $query->paginate(15);
