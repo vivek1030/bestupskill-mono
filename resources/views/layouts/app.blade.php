@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" x-data="{ sidebarOpen: false }">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
     <meta charset="UTF-8">
@@ -30,7 +30,7 @@
 </head>
 
 <body class="scroll-smooth antialiased text-gray-800 bg-gray-50">
-    <div x-data="{ navOpen: false, showSignup: false }" class="min-h-screen flex flex-col">
+    <div x-data="{ navOpen: false, showSignup: false, sidebarOpen: false }" class="min-h-screen flex flex-col">
 
         @include('layouts.header')
 

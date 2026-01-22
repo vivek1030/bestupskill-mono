@@ -6,154 +6,138 @@
 
 @section('content')
 
-<!-- Hero Section -->
-<section class="relative bg-gradient-to-br from-teal-600 via-teal-700 to-cyan-700 text-white text-center py-20 md:py-28 overflow-hidden">
-  <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMzRjMC0yLjIxLTEuNzktNC00LTRzLTQgMS43OS00IDQgMS43OSA0IDQgNCA0LTEuNzkgNC00em0wLTIwYzAtMi4yMS0xLjc5LTQtNC00cy00IDEuNzktNCA0IDEuNzkgNCA0IDQgNC0xLjc5IDQtNHoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-10"></div>
+<!-- 🟢 Hero Section -->
+<section class="relative pt-32 pb-20 overflow-hidden bg-gray-900 text-white">
+    <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-teal-900"></div>
+    <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150 mix-blend-overlay"></div>
+    
+    <!-- Decorative Blobs -->
+    <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-teal-500/20 rounded-full blur-3xl filter animate-pulse"></div>
+    <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl filter animate-pulse animation-delay-2000"></div>
 
-  <div class="relative max-w-4xl mx-auto px-4">
-    <div class="inline-block px-4 py-1.5 mb-4 bg-white/20 backdrop-blur-sm rounded-full border border-white/30">
-      <span class="text-sm font-semibold">Free Learning Platform</span>
+    <div class="max-w-4xl mx-auto px-6 relative z-10 text-center">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight leading-tight">
+            Explore {{ $activeTab }} Courses
+        </h1>
+        <p class="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
+            Free, project-based tutorials to help you master modern tech stacks.
+        </p>
     </div>
-
-    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 drop-shadow-2xl leading-tight">
-      Explore {{ $activeTab }} Courses
-    </h1>
-    <p class="text-lg md:text-xl font-light text-white/90 max-w-2xl mx-auto">
-      Learn, grow, and level up with expert-led online training.
-    </p>
-  </div>
 </section>
 
-<!-- Sticky Filter Navigation -->
-<nav class="sticky top-16 bg-white/95 backdrop-blur-xl border-b border-gray-200/60 py-4 z-40 shadow-sm">
-  <div class="max-w-7xl mx-auto px-4">
-    <div class="flex items-center justify-between mb-4">
-      <h2 class="text-sm font-semibold text-gray-700">Filter by Category</h2>
-      <span class="text-xs text-gray-500">{{ $courses->count() }} courses</span>
-    </div>
+<!-- 🔍 Filter & Search -->
+<div class="sticky top-16 z-40 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            
+            <!-- Category Tabs -->
+            <div class="flex overflow-x-auto pb-2 md:pb-0 gap-2 no-scrollbar">
+                <a href="{{ route('courses') }}"
+                   class="px-4 py-2 text-sm font-medium rounded-full transition-all border whitespace-nowrap
+                   {{ ($activeTab ?? '') == 'All'
+                       ? 'bg-teal-600 text-white border-teal-600' 
+                       : 'bg-white text-gray-600 border-gray-200 hover:border-teal-500 hover:text-teal-600 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700' }}">
+                    All
+                </a>
+                @foreach ($categories as $cat)
+                <a href="{{ route('courses') . '?type=' . $cat }}"
+                   class="px-4 py-2 text-sm font-medium rounded-full transition-all border whitespace-nowrap
+                   {{ ($activeTab ?? '') == $cat
+                       ? 'bg-teal-600 text-white border-teal-600'
+                       : 'bg-white text-gray-600 border-gray-200 hover:border-teal-500 hover:text-teal-600 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700' }}">
+                    {{ $cat }}
+                </a>
+                @endforeach
+            </div>
 
-    <ul class="flex flex-wrap gap-2">
-      <li>
-        <a href="{{ route('courses') }}"
-          class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-medium border transition-all duration-200
-                      {{ ($activeTab ?? '') == 'All'
-                        ? 'bg-teal-600 text-white border-teal-600 shadow-lg shadow-teal-200/50'
-                        : 'bg-gray-50 text-gray-700 border-gray-200 hover:bg-teal-50 hover:text-teal-700 hover:border-teal-300' }}">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-            <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
-          </svg>
-          All
-        </a>
-      </li>
-
-      @foreach ($categories as $cat)
-      <li>
-        <a href="{{ route('courses') . '?type=' . $cat }}"
-          class="inline-block px-5 py-2.5 rounded-xl text-sm font-medium border transition-all duration-200
-                      {{ ($activeTab ?? '') == $cat
-                        ? 'bg-teal-600 text-white border-teal-600 shadow-lg shadow-teal-200/50'
-                        : 'bg-gray-50 text-gray-700 border-gray-200 hover:bg-teal-50 hover:text-teal-700 hover:border-teal-300' }}">
-          {{ $cat }}
-        </a>
-      </li>
-      @endforeach
-    </ul>
-  </div>
-</nav>
-
-<!-- Search Section -->
-<div class="max-w-4xl mx-auto px-6 py-12">
-  <form action="{{ route('courses') }}" method="GET" class="relative">
-    <div class="flex flex-col sm:flex-row gap-3">
-      <div class="relative flex-grow">
-        <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
-          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
+            <!-- Search -->
+            <form action="{{ route('courses') }}" method="GET" class="relative w-full md:w-64">
+                <input type="text" 
+                       name="search" 
+                       placeholder="Search courses..." 
+                       value="{{ request('search') }}"
+                       class="w-full pl-10 pr-4 py-2 bg-gray-100 dark:bg-gray-800 border-none rounded-xl text-sm focus:ring-2 focus:ring-teal-500 dark:text-white placeholder-gray-500">
+                <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </form>
         </div>
-        <input type="text"
-          name="search"
-          required
-          autocomplete="off"
-          placeholder="Search for courses..."
-          class="w-full pl-12 pr-4 py-3.5 rounded-xl bg-white border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 text-sm transition-all duration-200" />
-      </div>
-      <button type="submit"
-        class="px-8 py-3.5 bg-gradient-to-r from-teal-600 to-teal-700 text-white text-sm font-semibold rounded-xl shadow-lg hover:shadow-xl hover:from-teal-700 hover:to-teal-800 transition-all duration-200 whitespace-nowrap">
-        Search
-      </button>
     </div>
-  </form>
 </div>
 
-<!-- Courses Grid -->
-<section class="max-w-7xl mx-auto px-6 pb-20">
-  @if($courses->isNotEmpty())
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-    @foreach ($courses as $course)
-    <article class="group bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-xl hover:border-teal-200 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
-      <!-- Card Header with Icon -->
-      <div class="p-6 pb-4">
-        <div class="flex items-start justify-between mb-4">
-          <div class="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center group-hover:bg-teal-200 transition-colors duration-300">
-            <svg class="w-6 h-6 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-            </svg>
-          </div>
+<!-- 📚 Courses Grid -->
+<section class="py-12 bg-gray-50 dark:bg-gray-950 min-h-screen">
+    <div class="max-w-7xl mx-auto px-6">
+        @if($courses->isNotEmpty())
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            @foreach ($courses as $course)
+            <article class="flex flex-col h-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden hover:shadow-2xl hover:border-teal-500/30 transition-all duration-300 group">
+                <!-- Card Header / Abstract Pattern since no images -->
+                <div class="h-32 bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-grid-pattern opacity-10"></div>
+                    <div class="absolute top-4 left-4">
+                        <span class="px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-white bg-black/50 backdrop-blur-md rounded-md">
+                            {{ $course->category }}
+                        </span>
+                    </div>
+                </div>
 
-          <span class="px-3 py-1 bg-teal-100 text-teal-700 text-xs font-semibold rounded-full">
-            {{ $course->category }}
-          </span>
+                <div class="flex-1 p-6 flex flex-col">
+                    <div class="flex items-center justify-between mb-3">
+                         <div class="flex items-center gap-2">
+                            <span class="text-xs font-semibold {{ $course->is_paid == 0 ? 'text-green-600 bg-green-50 dark:bg-green-900/20 dark:text-green-400' : 'text-purple-600 bg-purple-50 dark:bg-purple-900/20 dark:text-purple-400' }} px-2 py-1 rounded">
+                                {{ $course->is_paid == 0 ? 'Free' : 'Premium' }}
+                            </span>
+                            <span class="text-xs font-medium text-gray-500 dark:text-gray-400 px-2 py-1 rounded border border-gray-100 dark:border-gray-800">
+                                {{ $course->getDifficultyLevel() }}
+                            </span>
+                         </div>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 line-clamp-2 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+                        {{ $course->title }}
+                    </h3>
+                    
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-6 line-clamp-3 flex-1">
+                        {{ Str::limit($course->description, 120) }}
+                    </p>
+
+                    <div class="pt-6 border-t border-gray-100 dark:border-gray-800 mt-auto">
+                        <a href="{{ route('courses').'/'.$course->getTitleSlug() }}"
+                            class="inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-gray-900 dark:bg-white dark:text-gray-900 rounded-xl hover:bg-teal-600 dark:hover:bg-teal-400 dark:hover:text-gray-900 transition-all duration-200">
+                            Start Learning
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </article>
+            @endforeach
         </div>
-
-        <h3 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-teal-700 transition-colors duration-300">
-          {{ $course->title }}
-        </h3>
-
-        <p class="text-sm text-gray-600 leading-relaxed mb-4">
-          {{ Str::limit($course->description, 100) }}
-        </p>
-      </div>
-
-      <!-- Card Footer -->
-      <div class="mt-auto p-6 pt-4 border-t border-gray-100 bg-gray-50/50">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-2">
-            <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-white border border-gray-200 text-gray-700 text-xs font-medium rounded-lg">
-              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M2 5a2 2 0 012-2h8a2 2 0 012 2v10a2 2 0 002 2H4a2 2 0 01-2-2V5zm3 1h6v4H5V6zm6 6H5v2h6v-2z" clip-rule="evenodd" />
-                <path d="M15 7h1a2 2 0 012 2v5.5a1.5 1.5 0 01-3 0V7z" />
-              </svg>
-              {{ ucfirst($course->getDifficultyLevel()) }}
-            </span>
-          </div>
+        
+        <!-- Pagination if available -->
+        @if($courses instanceof \Illuminate\Pagination\LengthAwarePaginator)
+        <div class="mt-12">
+            {{ $courses->links() }}
         </div>
+        @endif
 
-        <a href="{{ route('courses') . '/' . $course->getTitleSlug() }}"
-          class="group/link flex items-center justify-between px-4 py-2.5 bg-white hover:bg-teal-50 border border-gray-200 hover:border-teal-300 rounded-xl text-sm font-semibold text-teal-600 transition-all duration-200">
-          <span>View Course</span>
-          <svg class="w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
-        </a>
-      </div>
-
-      <!-- Hover gradient overlay -->
-      <div class="absolute inset-0 bg-gradient-to-br from-teal-500/5 to-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-    </article>
-    @endforeach
-  </div>
-  @else
-  <div class="text-center py-16">
-    <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-      <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
+        @else
+        <div class="text-center py-20">
+            <div class="w-20 h-20 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">No courses found</h3>
+            <p class="text-gray-500 dark:text-gray-400">Try adjusting your search or filter to find what you're looking for.</p>
+            <a href="{{ route('courses') }}" class="inline-block mt-6 px-6 py-2.5 bg-teal-600 text-white font-medium rounded-xl hover:bg-teal-700 transition-colors">
+                Clear Filters
+            </a>
+        </div>
+        @endif
     </div>
-    <p class="text-gray-500 text-lg font-medium">No courses available</p>
-    <p class="text-gray-400 text-sm mt-1">Try adjusting your filters or search terms</p>
-  </div>
-  @endif
 </section>
 
 @endsection
