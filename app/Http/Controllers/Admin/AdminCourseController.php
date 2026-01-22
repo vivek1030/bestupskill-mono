@@ -5,7 +5,10 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Course;
 use App\Models\Lesson;
+use App\Models\NewsletterSubscription;
+use App\Models\Post;
 use App\Models\Topic;
+use App\Models\User;
 use App\Repositories\CourseRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -38,7 +41,51 @@ class AdminCourseController extends Controller
      */
     public function dashboard()
     {
-        return view('admin.dashboard');
+        $stats = [
+            'total_users' => User::count(),
+            'total_courses' => Course::count(),
+            'total_posts' => Post::count(),
+            'total_newsletter' => NewsletterSubscription::count(),
+        ];
+
+        // Fetch recent activities
+        $recentUsers = User::latest()->take(3)->get()->map(function ($user) {
+            return [
+                'type' => 'user',
+                'title' => 'New user registration',
+                'description' => ($user->username ?? 'A new user').' just signed up',
+                'date' => $user->created_at,
+                'color' => 'teal',
+            ];
+        });
+
+        $recentCourses = Course::latest()->take(3)->get()->map(function ($course) {
+            return [
+                'type' => 'course',
+                'title' => 'New course added',
+                'description' => '"'.$course->title.'" has been published',
+                'date' => $course->created_at,
+                'color' => 'indigo',
+            ];
+        });
+
+        $recentPosts = Post::latest()->take(3)->get()->map(function ($post) {
+            return [
+                'type' => 'post',
+                'title' => 'New article published',
+                'description' => '"'.$post->title.'" is now live',
+                'date' => $post->created_at,
+                'color' => 'blue',
+            ];
+        });
+
+        $activities = $recentUsers->concat($recentCourses)->concat($recentPosts)
+            ->sortByDesc('date')
+            ->take(6);
+
+        $topCourses = Course::latest()->take(3)->get();
+
+        return view('admin.dashboard', compact('stats', 'activities', 'topCourses'));
     }
 
     /**
