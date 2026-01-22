@@ -44,6 +44,7 @@
                 <ul class="space-y-3">
                     <li><a href="{{ route('courses') }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Browse Courses</a></li>
                     <li><a href="{{ route('page.playground') }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Online Editor</a></li>
+                    <li><a href="{{ route('blog.index') }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Articles</a></li>
                     <li><a href="#" class="text-sm text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Learning Paths</a></li>
                 </ul>
             </div>

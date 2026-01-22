@@ -56,7 +56,7 @@
                        name="search" 
                        placeholder="Search courses..." 
                        value="{{ request('search') }}"
-                       class="w-full pl-10 pr-4 py-2 bg-gray-100 dark:bg-gray-800 border-none rounded-xl text-sm focus:ring-2 focus:ring-teal-500 dark:text-white placeholder-gray-500">
+                       class="w-full pl-10 pr-4 py-2 bg-gray-100 dark:bg-gray-800 border-none rounded-xl text-sm focus:ring-2 focus:ring-teal-500 dark:text-white placeholder-gray-500 transition-all">
                 <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
@@ -71,42 +71,46 @@
         @if($courses->isNotEmpty())
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             @foreach ($courses as $course)
-            <article class="flex flex-col h-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden hover:shadow-2xl hover:border-teal-500/30 transition-all duration-300 group">
-                <!-- Card Header / Abstract Pattern since no images -->
-                <div class="h-32 bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
-                    <div class="absolute inset-0 bg-grid-pattern opacity-10"></div>
-                    <div class="absolute top-4 left-4">
-                        <span class="px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-white bg-black/50 backdrop-blur-md rounded-md">
-                            {{ $course->category }}
+            <article class="flex flex-col h-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 hover:border-teal-500/50 hover:shadow-xl transition-all duration-300 group">
+                
+                <div class="p-6 flex-1 flex flex-col">
+                    <!-- Header -->
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-teal-50 dark:bg-teal-900/20 rounded-xl flex items-center justify-center group-hover:bg-teal-100 dark:group-hover:bg-teal-900/40 transition-colors">
+                            <span class="text-lg font-bold text-teal-600 dark:text-teal-400">
+                                {{ substr($course->topic->name ?? 'C', 0, 1) }}
+                            </span>
+                        </div>
+                        <span class="px-2.5 py-1 text-xs font-semibold text-teal-700 bg-teal-50 dark:text-teal-300 dark:bg-teal-900/30 rounded-full border border-teal-100 dark:border-teal-800">
+                            {{ $course->category ?? 'General' }}
                         </span>
                     </div>
-                </div>
 
-                <div class="flex-1 p-6 flex flex-col">
-                    <div class="flex items-center justify-between mb-3">
-                         <div class="flex items-center gap-2">
-                            <span class="text-xs font-semibold {{ $course->is_paid == 0 ? 'text-green-600 bg-green-50 dark:bg-green-900/20 dark:text-green-400' : 'text-purple-600 bg-purple-50 dark:bg-purple-900/20 dark:text-purple-400' }} px-2 py-1 rounded">
-                                {{ $course->is_paid == 0 ? 'Free' : 'Premium' }}
-                            </span>
-                            <span class="text-xs font-medium text-gray-500 dark:text-gray-400 px-2 py-1 rounded border border-gray-100 dark:border-gray-800">
-                                {{ $course->getDifficultyLevel() }}
-                            </span>
-                         </div>
-                    </div>
-                    
+                    <!-- Body -->
                     <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 line-clamp-2 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
-                        {{ $course->title }}
+                        {{ $course['title'] }}
                     </h3>
-                    
-                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-6 line-clamp-3 flex-1">
-                        {{ Str::limit($course->description, 120) }}
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-6 line-clamp-3 leading-relaxed flex-1">
+                        {{ Str::limit($course['description'], 120) }}
                     </p>
 
-                    <div class="pt-6 border-t border-gray-100 dark:border-gray-800 mt-auto">
+                    <!-- Footer -->
+                    <div class="pt-5 border-t border-gray-100 dark:border-gray-800 mt-auto flex items-center justify-between">
+                        <div class="flex items-center gap-3 text-xs font-medium text-gray-500 dark:text-gray-400">
+                            <span class="flex items-center gap-1">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                {{ $course->getDifficultyLevel() }}
+                            </span>
+                            <span class="w-1 h-1 rounded-full bg-gray-300 dark:bg-gray-700"></span>
+                            <span class="{{ $course->is_paid == 0 ? 'text-green-600 dark:text-green-400' : 'text-purple-600 dark:text-purple-400' }}">
+                                {{ $course->is_paid == 0 ? 'Free' : 'Premium' }}
+                            </span>
+                        </div>
+                        
                         <a href="{{ route('courses').'/'.$course->getTitleSlug() }}"
-                            class="inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-gray-900 dark:bg-white dark:text-gray-900 rounded-xl hover:bg-teal-600 dark:hover:bg-teal-400 dark:hover:text-gray-900 transition-all duration-200">
-                            Start Learning
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="inline-flex items-center gap-1 text-sm font-bold text-teal-600 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300 transition-colors">
+                            Start
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
                             </svg>
                         </a>

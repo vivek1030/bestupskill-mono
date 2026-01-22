@@ -31,6 +31,9 @@ Route::get('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
+Route::get('/blog', [App\Http\Controllers\BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [App\Http\Controllers\BlogController::class, 'show'])->name('blog.show');
+
 Route::prefix('tutorials')->group(function () {
     Route::get('/', [CourseController::class, 'index'])->name('courses');
     Route::get('/{slug}', [CourseController::class, 'showDetails'])->name('courses.show');

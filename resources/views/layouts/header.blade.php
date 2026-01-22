@@ -32,7 +32,14 @@
                 <a href="{{ route('courses') }}"
                    class="relative px-4 py-2 text-sm font-medium transition-colors duration-200 group"
                    :class="scrolled ? 'text-gray-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400' : 'text-gray-800 dark:text-white hover:text-teal-600 dark:hover:text-teal-400'">
-                    <span>Explore</span>
+                    <span>Tutorials</span>
+                    <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-teal-500 rounded-full transition-all duration-300 group-hover:w-1/2"></span>
+                </a>
+
+                <a href="{{ route('blog.index') }}"
+                   class="relative px-4 py-2 text-sm font-medium transition-colors duration-200 group"
+                   :class="scrolled ? 'text-gray-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400' : 'text-gray-800 dark:text-white hover:text-teal-600 dark:hover:text-teal-400'">
+                    <span>Articles</span>
                     <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-teal-500 rounded-full transition-all duration-300 group-hover:w-1/2"></span>
                 </a>
 
@@ -175,7 +182,16 @@
                 <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
-                Explore
+                Tutorials
+            </a>
+
+            <a href="{{ route('blog.index') }}"
+                @click="navOpen = false"
+                class="flex items-center gap-3 px-4 py-3 font-medium text-gray-700 dark:text-gray-200 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
+                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+                </svg>
+                Articles
             </a>
 
             <a href="{{ route('page.playground')}}"
