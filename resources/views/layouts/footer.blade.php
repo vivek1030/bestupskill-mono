@@ -8,11 +8,22 @@
                 <p class="text-teal-50 text-opacity-90 leading-relaxed">
                     Get the latest project-based tutorials and industry insights delivered straight to your inbox.
                 </p>
+                @if(session('newsletter_success'))
+                    <p class="mt-2 text-white font-bold bg-white/20 px-4 py-2 rounded-xl backdrop-blur-sm inline-block">
+                        {{ session('newsletter_success') }}
+                    </p>
+                @endif
+                @if(session('newsletter_error'))
+                    <p class="mt-2 text-red-200 font-bold bg-red-500/20 px-4 py-2 rounded-xl backdrop-blur-sm inline-block border border-red-500/30">
+                        {{ session('newsletter_error') }}
+                    </p>
+                @endif
             </div>
-            <form class="w-full lg:max-w-md flex flex-col sm:flex-row gap-3">
-                <input type="email" placeholder="Enter your email" 
+            <form action="{{ route('newsletter.subscribe') }}" method="POST" class="w-full lg:max-w-md flex flex-col sm:flex-row gap-3">
+                @csrf
+                <input type="email" name="email" required placeholder="Enter your email" 
                     class="flex-1 px-5 py-3.5 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-teal-100 focus:outline-none focus:ring-2 focus:ring-white/30 backdrop-blur-sm transition-all">
-                <button type="button" class="px-8 py-3.5 bg-white text-teal-700 font-bold rounded-2xl shadow-lg hover:bg-teal-50 transition-colors whitespace-nowrap">
+                <button type="submit" class="px-8 py-3.5 bg-white text-teal-700 font-bold rounded-2xl shadow-lg hover:bg-teal-50 transition-colors whitespace-nowrap">
                     Join Now
                 </button>
             </form>
