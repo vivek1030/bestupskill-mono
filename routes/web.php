@@ -89,4 +89,10 @@ Route::prefix('admin')->middleware(['admin'])->group(function () {
         Route::patch('/{id}/toggle', [\App\Http\Controllers\AdminPostController::class, 'toggleStatus'])->name('admin.posts.toggle');
         Route::delete('/{id}', [\App\Http\Controllers\AdminPostController::class, 'destroy'])->name('admin.posts.delete');
     });
+
+    Route::prefix('users')->group(function () {
+        Route::get('/', [\App\Http\Controllers\AdminUserController::class, 'index'])->name('admin.users.index');
+        Route::patch('/{id}/role', [\App\Http\Controllers\AdminUserController::class, 'updateRole'])->name('admin.users.role');
+        Route::patch('/{id}/toggle', [\App\Http\Controllers\AdminUserController::class, 'toggleStatus'])->name('admin.users.toggle');
+    });
 });
