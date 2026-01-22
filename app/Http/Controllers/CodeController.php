@@ -41,6 +41,7 @@ class CodeController extends Controller
         }
 
         $currentLanguage = $filtered[0];
+
         $langName = $currentLanguage['name']; // Assuming 'name' holds the display name like "Java", "Python"
 
         $pageTitle = "Online {$langName} Compiler - Run {$langName} Code Online | BestUpSkill";

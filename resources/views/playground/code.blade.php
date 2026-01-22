@@ -153,11 +153,11 @@
 <script>
     // Config
     const CONFIG = {
-        languages: JSON.parse('<?= $languages; ?>'),
-        currentLang: '<?= $current_language['language']; ?>',
-        currentVersion: '<?= $current_language['version']; ?>',
-        csrf: '<?= csrf_token() ?>',
-        baseUrl: '<?= url('/') ?>'
+        languages: {!! $languages !!},
+        currentLang: {!! json_encode($current_language['language']) !!},
+        currentVersion: {!! json_encode($current_language['version'] ?? '') !!},
+        csrf: '{{ csrf_token() }}',
+        baseUrl: '{{ url('/') }}'
     };
 
     // DOM Elements
@@ -197,7 +197,8 @@
     });
     
     // Set content & mode
-    editor.setValue(`<?= $current_language['sample_code']; ?>`, -1);
+    const initialCode = {!! json_encode($current_language['sample_code'] ?? '') !!};
+    editor.setValue(initialCode, -1);
     
     const modeMap = {
         'python': 'python', 'javascript': 'javascript', 'java': 'java', 

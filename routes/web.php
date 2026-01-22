@@ -7,6 +7,7 @@ use App\Http\Controllers\CodeController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProgrammingLanguageController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -70,6 +71,12 @@ Route::prefix('admin')->middleware(['admin'])->group(function () {
 
         Route::get('/smart/{id}', [AdminSmartCourseController::class, 'smartCourseDetails'])->name('admin.courses.smart');
         Route::put('/smart/{id}', [AdminSmartCourseController::class, 'createSmartTopics'])->name('admin.courses.smarttopic');
+    });
 
+    Route::prefix('languages')->group(function () {
+        Route::get('/', [ProgrammingLanguageController::class, 'index'])->name('admin.languages.index');
+        Route::post('/', [ProgrammingLanguageController::class, 'store'])->name('admin.languages.store');
+        Route::put('/{id}', [ProgrammingLanguageController::class, 'update'])->name('admin.languages.update');
+        Route::delete('/{id}', [ProgrammingLanguageController::class, 'destroy'])->name('admin.languages.delete');
     });
 });
