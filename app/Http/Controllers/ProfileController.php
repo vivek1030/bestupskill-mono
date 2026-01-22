@@ -84,23 +84,30 @@ class ProfileController extends Controller
 
         $userId = Auth::user()->id;
 
-        $this->profileRepo->updateOrCreateProfile($userId, $request->only([
-            'first_name',
-            'last_name',
-            'bio',
-            'phone_number',
-            'date_of_birth',
-            'gender',
-        ]), $request->only([
-            'street_address',
-            'city',
-            'state',
-            'postal_code',
-            'country',
-        ]));
+        try {
+            $this->profileRepo->updateOrCreateProfile($userId, $request->only([
+                'first_name',
+                'last_name',
+                'bio',
+                'phone_number',
+                'date_of_birth',
+                'gender',
+            ]), $request->only([
+                'street_address',
+                'city',
+                'state',
+                'postal_code',
+                'country',
+            ]));
 
-        return redirect()
-            ->back()
-            ->with('success', 'Profile updated successfully!');
+            return redirect()
+                ->back()
+                ->with('success', 'Profile updated successfully!');
+        } catch (\Exception $e) {
+            return redirect()
+                ->back()
+                ->withInput()
+                ->with('error', 'Failed to update profile: '.$e->getMessage());
+        }
     }
 }

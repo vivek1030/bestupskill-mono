@@ -25,6 +25,13 @@
     </div>
     @endif
 
+    @if (session('error'))
+    <div class="mb-8 p-4 bg-rose-50 dark:bg-rose-900/20 border border-rose-100 dark:border-rose-800 text-rose-700 dark:text-rose-400 rounded-2xl font-bold flex items-center gap-3 animate-fade-in shadow-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="text-sm">{{ session('error') }}</span>
+    </div>
+    @endif
+
     @if ($errors->any())
     <div class="mb-8 p-4 bg-rose-50 dark:bg-rose-900/20 border border-rose-100 dark:border-rose-800 text-rose-700 dark:text-rose-400 rounded-2xl font-bold animate-fade-in shadow-sm">
         <div class="flex items-center gap-3 mb-2">
