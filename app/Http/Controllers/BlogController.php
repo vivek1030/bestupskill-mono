@@ -5,15 +5,32 @@ namespace App\Http\Controllers;
 use App\Repositories\PostRepository;
 use Illuminate\Http\Request;
 
+/**
+ * BlogController
+ */
 class BlogController extends Controller
 {
     protected $postRepository;
-
+    
+    /**
+     * Method __construct
+     *
+     * @param PostRepository $postRepository [explicite description]
+     *
+     * @return void
+     */
     public function __construct(PostRepository $postRepository)
     {
         $this->postRepository = $postRepository;
     }
-
+    
+    /**
+     * Method index
+     *
+     * @param Request $request [explicite description]
+     *
+     * @return void
+     */
     public function index(Request $request)
     {
         $currentCategory = $request->query('category');
@@ -43,7 +60,14 @@ class BlogController extends Controller
             'currentCategory' => $currentCategory,
         ]);
     }
-
+    
+    /**
+     * Method show
+     *
+     * @param $slug $slug [explicite description]
+     *
+     * @return void
+     */
     public function show($slug)
     {
         $post = $this->postRepository->getPostBySlug($slug);
