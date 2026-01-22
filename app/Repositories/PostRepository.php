@@ -17,18 +17,16 @@ class PostRepository
     }
 
     /**
-     * Get posts with optional pagination and conditions
+     * Method getPosts
      *
-     * @param  int  $limit  Number of posts per page
-     * @param  int  $page  Page number (for offset calculation)
-     * @param  array  $conditions  Optional where conditions ['column' => 'value']
-     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
+     * @param  int  $limit  [explicite description]
+     * @param  int  $page  [explicite description]
+     * @param  array  $conditions  [explicite description]
+     * @param  bool  $onlyActive  [explicite description]
+     * @return void
      */
     public function getPosts(int $limit = 20, int $page = 1, array $conditions = [], bool $onlyActive = true)
     {
-        // Note: When using paginate(), the $page argument is automatically handled by Laravel's paginator
-        // via the request query string '?page=X'. However, since we are accepting $page here,
-        // we can force the current page.
 
         $query = $this->post->latest();
 
@@ -48,19 +46,11 @@ class PostRepository
     }
 
     /**
-     * Get a single post by its ID
+     * Method getPostBySlug
      *
-     * @return Post|null
-     */
-    public function getPostById(int $id)
-    {
-        return $this->post->find($id);
-    }
-
-    /**
-     * Get a single post by its slug
-     *
-     * @return Post|null
+     * @param  string  $slug  [explicite description]
+     * @param  bool  $onlyActive  [explicite description]
+     * @return void
      */
     public function getPostBySlug(string $slug, bool $onlyActive = true)
     {
@@ -74,10 +64,10 @@ class PostRepository
     }
 
     /**
-     * Get all unique categories
+     * Method getAllCategories
      *
-     * @param  int|null  $limit
-     * @return \Illuminate\Support\Collection
+     * @param  $limit  $limit [explicite description]
+     * @return void
      */
     public function getAllCategories($limit = null)
     {
@@ -93,9 +83,12 @@ class PostRepository
     }
 
     /**
-     * Search posts by title or content
+     * Method search
      *
-     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
+     * @param  string  $term  [explicite description]
+     * @param  int  $limit  [explicite description]
+     * @param  int  $page  [explicite description]
+     * @return void
      */
     public function search(string $term, int $limit = 20, int $page = 1)
     {
