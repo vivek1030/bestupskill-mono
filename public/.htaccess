@@ -5,6 +5,10 @@
 
     RewriteEngine On
 
+    # ✅ Redirect WWW to NON-WWW
+    RewriteCond %{HTTP_HOST} ^www\.bestupskill\.com$ [NC]
+    RewriteRule ^(.*)$ https://bestupskill.com/$1 [L,R=301]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
