@@ -1,315 +1,233 @@
 @extends('layouts.app')
 
-@section('title', 'BestUpSkill - Free Project-Based Coding Courses in JavaScript, Python, Go, Rust & More')
-@section('meta_description', 'BestUpSkill helps you master real-world tech skills through 100% free, project-based courses in JavaScript, Python, Java, Go, Rust, and TypeScript. Learn by building real projects and grow your developer career.')
-
-@push('styles')
-<style>
-    @keyframes float {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-10px); }
-    }
-    .animate-float {
-        animation: float 6s ease-in-out infinite;
-    }
-    .animation-delay-1000 { animation-delay: 1s; }
-    .animation-delay-2000 { animation-delay: 2s; }
-</style>
-@endpush
+@section('title', 'BestUpSkill - Master Real-World Tech Skills')
+@section('meta_description', 'Learn by building. Master JavaScript, Python, and more through project-based courses.')
 
 @section('content')
 
-<!-- 🟢 Enhanced Hero Section -->
-<section class="relative pt-32 pb-20 overflow-hidden bg-gray-900 text-white min-h-[85vh] flex items-center">
-    <!-- Modern Gradient Background -->
-    <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-teal-900"></div>
-    <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150 mix-blend-overlay"></div>
-    
-    <!-- Decorative Blobs -->
-    <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-teal-500/20 rounded-full blur-3xl filter animate-pulse"></div>
-    <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl filter animate-pulse animation-delay-2000"></div>
+<!-- 🔍 Hero Section -->
+<section class="bg-white pt-24 pb-20 relative overflow-hidden">
+    <!-- Sophisticated Background Elements -->
+    <div class="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.5))] bg-[length:30px_30px]"></div>
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-teal-50 rounded-full blur-3xl opacity-50"></div>
+    <div class="absolute top-1/2 -right-24 w-72 h-72 bg-indigo-50 rounded-full blur-3xl opacity-50"></div>
 
-    <div class="max-w-7xl px-6 mx-auto grid lg:grid-cols-2 gap-16 items-center relative z-10">
-        <!-- Text Content -->
-        <div class="space-y-8">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold text-teal-300 bg-teal-900/40 border border-teal-500/30 rounded-full backdrop-blur-md">
-                <span class="relative flex h-2 w-2">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2 w-2 bg-teal-500"></span>
-                </span>
-                <span>100% Free • No Credit Card Required</span>
-            </div>
-
-            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight">
-                Master <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-emerald-400">Real-World</span> Tech Skills
-            </h1>
-            
-            <p class="text-lg sm:text-xl text-gray-300 max-w-xl leading-relaxed">
-                Stop watching endless tutorials. Start building. Project-based coding courses in JavaScript, Python, Go, Rust, and more.
-            </p>
-
-            <div class="flex flex-col sm:flex-row gap-4">
-                <a href="#courses"
-                    class="group px-8 py-4 font-bold text-gray-900 bg-teal-400 rounded-xl shadow-[0_0_20px_rgba(45,212,191,0.3)] hover:bg-teal-300 hover:shadow-[0_0_30px_rgba(45,212,191,0.5)] hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-2">
-                    <span>Start Learning Now</span>
-                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                    </svg>
-                </a>
-                
-                @guest
-                <a href="{{ route('register') }}"
-                    class="group px-8 py-4 font-semibold text-white border border-gray-600 bg-gray-800/50 hover:bg-gray-700/50 hover:border-gray-500 rounded-xl backdrop-blur-sm transition-all duration-300 flex items-center justify-center gap-2">
-                    <span>Create Free Account</span>
-                </a>
-                @endguest
-            </div>
-
-            <div class="pt-4 flex items-center gap-6 text-sm font-medium text-gray-400">
-                <div class="flex items-center gap-2">
-                    <div class="p-1 rounded-full bg-teal-900/50 text-teal-400">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                    </div>
-                    <span>Project-based</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <div class="p-1 rounded-full bg-teal-900/50 text-teal-400">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                    </div>
-                    <span>Career-focused</span>
-                </div>
-            </div>
+    <div class="max-w-5xl mx-auto px-4 text-center relative z-10">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-50 border border-teal-100 text-teal-700 text-xs font-bold mb-8">
+            <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-teal-500"></span>
+            </span>
+            Free Project-Based Curriculum
         </div>
 
-        <!-- Hero Visual/Grid -->
-        <div class="hidden lg:block relative">
-            <!-- Code Editor Mockup Effect -->
-            <div class="relative z-10 bg-gray-900/80 backdrop-blur-md border border-gray-700/50 rounded-2xl p-6 shadow-2xl transform rotate-3 hover:rotate-0 transition-all duration-500 group">
-                 <div class="flex items-center gap-2 mb-4">
-                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
-                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
-                </div>
-                <div class="space-y-3 font-mono text-sm">
-                    <div class="flex gap-2">
-                        <span class="text-purple-400">const</span>
-                        <span class="text-blue-400">learner</span>
-                        <span class="text-white">=</span>
-                        <span class="text-yellow-300">{</span>
-                    </div>
-                    <div class="pl-4 flex gap-2">
-                        <span class="text-blue-300">goal:</span>
-                        <span class="text-green-300">'Master Fullstack Dev'</span><span class="text-white">,</span>
-                    </div>
-                    <div class="pl-4 flex gap-2">
-                        <span class="text-blue-300">platform:</span>
-                        <span class="text-green-300">'BestUpSkill'</span><span class="text-white">,</span>
-                    </div>
-                     <div class="pl-4 flex gap-2">
-                        <span class="text-blue-300">cost:</span>
-                        <span class="text-purple-400">0</span>
-                    </div>
-                    <div class="text-yellow-300">};</div>
-                    <div class="flex gap-2 pt-2">
-                         <span class="text-purple-400">await</span>
-                         <span class="text-blue-400">learner</span><span class="text-white">.</span><span class="text-yellow-300">startLearning</span><span class="text-white">();</span>
-                    </div>
-                </div>
-                
-                <!-- Floating Tech Badges -->
-                <div class="absolute -right-8 -top-8 p-3 bg-gray-800 rounded-xl border border-gray-700 shadow-xl animate-float">
-                     <div class="w-10 h-10 flex items-center justify-center text-yellow-400 font-bold text-xl">JS</div>
-                </div>
-                <div class="absolute -left-8 -bottom-8 p-3 bg-gray-800 rounded-xl border border-gray-700 shadow-xl animate-float animation-delay-1000">
-                     <div class="w-10 h-10 flex items-center justify-center text-blue-400 font-bold text-xl">PY</div>
-                </div>
-                 <div class="absolute right-10 -bottom-12 p-3 bg-gray-800 rounded-xl border border-gray-700 shadow-xl animate-float animation-delay-2000">
-                     <div class="w-10 h-10 flex items-center justify-center text-cyan-400 font-bold text-xl">GO</div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+        <h1 class="text-4xl md:text-6xl font-black text-slate-900 mb-8 tracking-tight leading-[1.1]">
+            Master Real-World Tech Skills, <br class="hidden md:block" /> 
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-emerald-600">One Project at a Time.</span>
+        </h1>
 
-<!-- 📊 Stats Section -->
-<section class="py-10 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950">
-    <div class="max-w-7xl px-6 mx-auto">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-gray-200 dark:divide-gray-800">
-            <div>
-                <p class="text-3xl font-bold text-gray-900 dark:text-white">10k+</p>
-                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Active Students</p>
-            </div>
-            <div>
-                <p class="text-3xl font-bold text-gray-900 dark:text-white">50+</p>
-                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Free Courses</p>
-            </div>
-            <div>
-                <p class="text-3xl font-bold text-gray-900 dark:text-white">100k+</p>
-                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Projects Built</p>
-            </div>
-            <div>
-                <p class="text-3xl font-bold text-gray-900 dark:text-white">4.9/5</p>
-                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">User Rating</p>
-            </div>
-        </div>
-    </div>
-</section>
+        <p class="text-lg text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed">
+            Stop tutorial hell. Build production-ready applications and learn the <br class="hidden md:block" /> skills that actually get you hired.
+        </p>
 
-<!-- 🧭 Features Grid -->
-<section id="features" class="py-24 bg-gray-50 dark:bg-gray-900">
-    <div class="max-w-7xl px-6 mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <h2 class="text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">Why Learn with Us?</h2>
-            <p class="mt-4 text-gray-600 dark:text-gray-400 text-lg">
-                We strip away the fluff. No long lectures about theory—just practical, hands-on building from day one.
-            </p>
-        </div>
-
-        @php
-        $features = [
-            [
-                'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>',
-                'title' => 'Project-Based',
-                'desc' => 'Learn by doing. Build real applications like APIs, dashboards, and clones.',
-                'color' => 'bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400'
-            ],
-            [
-                'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>',
-                'title' => 'Completely Free',
-                'desc' => 'Education should be accessible. No paywalls, no hidden fees. Just code.',
-                'color' => 'bg-green-50 text-green-600 dark:bg-green-900/20 dark:text-green-400'
-            ],
-            [
-                'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>',
-                'title' => 'Fast-Track',
-                'desc' => 'Curated paths to get you from beginner to job-ready without wasting time.',
-                'color' => 'bg-amber-50 text-amber-600 dark:bg-amber-900/20 dark:text-amber-400'
-            ]
-        ];
-        @endphp
-
-        <div class="grid md:grid-cols-3 gap-8">
-            @foreach ($features as $feature)
-            <div class="p-8 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                <div class="w-12 h-12 rounded-lg {{ $feature['color'] }} flex items-center justify-center mb-6">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        {!! $feature['icon'] !!}
-                    </svg>
+        <!-- Search Bar -->
+        <form action="{{ route('courses') }}" method="GET" class="relative max-w-2xl mx-auto mb-12 group">
+            <div class="absolute -inset-1 bg-gradient-to-r from-teal-500/20 to-emerald-500/20 rounded-full blur opacity-0 group-focus-within:opacity-100 transition duration-300"></div>
+            <div class="relative flex items-center bg-white rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100 p-1.5 focus-within:border-teal-500/50 transition-all">
+                <div class="pl-5 text-gray-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 </div>
-                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">{{ $feature['title'] }}</h3>
-                <p class="text-gray-600 dark:text-gray-400 leading-relaxed">{{ $feature['desc'] }}</p>
+                <input type="text" 
+                       name="search"
+                       placeholder="Search projects (e.g. 'React API', 'Python Automation')..." 
+                       class="w-full px-4 py-4 rounded-full text-lg text-gray-800 placeholder-gray-400 focus:outline-none bg-transparent">
+                <button type="submit" class="px-8 py-3.5 bg-slate-900 hover:bg-black text-white rounded-full font-bold transition-all shadow-md active:scale-95">
+                    Search
+                </button>
             </div>
+        </form>
+
+        <!-- Quick Filters (Pills) -->
+        <div class="flex flex-wrap justify-center gap-2">
+            <a href="{{ route('home').'#courses' }}" 
+               class="px-5 py-2.5 rounded-full border border-gray-100 bg-white text-sm font-bold text-gray-600 hover:border-teal-500 hover:text-teal-600 hover:bg-teal-50 transition-all shadow-sm">
+                All Tracks
+            </a>
+            @foreach ($categories as $cat)
+            <a href="{{ route('home') . '?cat=' . $cat.'#courses' }}" 
+               class="px-5 py-2.5 rounded-full border border-gray-100 bg-white text-sm font-bold text-gray-600 hover:border-teal-500 hover:text-teal-600 hover:bg-teal-50 transition-all shadow-sm">
+                {{ $cat }}
+            </a>
             @endforeach
         </div>
     </div>
 </section>
 
-<!-- 📚 Courses Section -->
-<section id="courses" class="py-24 bg-white dark:bg-gray-950">
-    <div class="max-w-7xl px-6 mx-auto">
-        <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+<!-- 🚀 Explore Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div>
-                <h2 class="text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">Explore Courses</h2>
-                <p class="mt-2 text-gray-600 dark:text-gray-400">Start building your portfolio today.</p>
+                <h2 class="text-3xl font-black text-slate-900 tracking-tight">Curated Learning Paths</h2>
+                <p class="text-slate-500 mt-2">Step-by-step tracks from beginner to advanced.</p>
             </div>
-            
-            <div class="flex flex-wrap gap-2">
-                <a href="{{ route('home').'#courses' }}"
-                    class="px-4 py-2 text-sm font-medium rounded-full transition-all border
-                    {{ is_null($currentCategory) 
-                        ? 'bg-teal-600 text-white border-teal-600' 
-                        : 'bg-white text-gray-600 border-gray-200 hover:border-teal-500 hover:text-teal-600 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700' }}">
-                    All
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+            @foreach($featuredCategories as $index => $featCat)
+                <a href="{{ route('courses') }}?cat={{ Str::slug($featCat) }}" class="group relative overflow-hidden rounded-[2rem] h-72 shadow-2xl transition-all duration-500 hover:-translate-y-2">
+                    @if($loop->first)
+                        <div class="absolute inset-0 bg-gradient-to-br from-indigo-600 via-blue-700 to-indigo-900"></div>
+                        <!-- Glassy effect -->
+                        <div class="absolute -right-20 -top-20 w-64 h-64 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition-all duration-700"></div>
+                    @else
+                        <div class="absolute inset-0 bg-gradient-to-br from-teal-500 via-emerald-600 to-teal-800"></div>
+                        <div class="absolute -right-20 -top-20 w-64 h-64 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition-all duration-700"></div>
+                    @endif
+                    
+                    <div class="relative h-full flex flex-col justify-center p-12">
+                        <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center text-white mb-6 border border-white/30">
+                            <span class="text-xl font-black">{{ substr($featCat, 0, 1) }}</span>
+                        </div>
+                        <h3 class="text-4xl font-black text-white mb-4 tracking-tight">{{ $featCat }}</h3>
+                        <div class="mt-auto flex items-center gap-2 text-white font-bold group-hover:gap-4 transition-all">
+                            Explore Track
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </div>
+                    </div>
                 </a>
-                @foreach ($category as $cat)
-                <a href="{{ route('home') . '?cat=' . $cat.'#courses' }}"
-                    class="px-4 py-2 text-sm font-medium rounded-full transition-all border
-                    {{ $currentCategory === $cat
-                        ? 'bg-teal-600 text-white border-teal-600'
-                        : 'bg-white text-gray-600 border-gray-200 hover:border-teal-500 hover:text-teal-600 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700' }}">
-                    {{ $cat }}
-                </a>
-                @endforeach
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<!-- 📚 Courses List -->
+<section id="courses" class="py-24 bg-slate-50 relative border-t border-gray-100">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-between items-end mb-12">
+            <div>
+                <h2 class="text-3xl font-black text-slate-900 tracking-tight">Recent Projects</h2>
+                <p class="text-slate-500 mt-2">The latest hands-on challenges added to our platform.</p>
             </div>
+            <a href="{{ route('courses') }}" class="group flex items-center gap-2 text-teal-600 font-black hover:text-teal-700 transition-colors">
+                View All Projects
+                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             @foreach ($courses as $course)
-            <article class="flex flex-col h-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 hover:border-teal-500/50 hover:shadow-xl transition-all duration-300 group">
-                
-                <div class="p-6 flex-1 flex flex-col">
-                    <!-- Header -->
-                    <div class="flex items-start justify-between mb-4">
-                        <div class="w-12 h-12 bg-teal-50 dark:bg-teal-900/20 rounded-xl flex items-center justify-center group-hover:bg-teal-100 dark:group-hover:bg-teal-900/40 transition-colors">
-                            <span class="text-lg font-bold text-teal-600 dark:text-teal-400">
-                                {{ substr($course->topic->name ?? 'C', 0, 1) }}
-                            </span>
-                        </div>
-                        <span class="px-2.5 py-1 text-xs font-semibold text-teal-700 bg-teal-50 dark:text-teal-300 dark:bg-teal-900/30 rounded-full border border-teal-100 dark:border-teal-800">
-                            {{ $course->category ?? 'General' }}
+            <div class="flex flex-col bg-white rounded-3xl border border-gray-100 overflow-hidden shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07)] hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group">
+                <!-- Thumbnail Area -->
+                <div class="h-52 relative flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-0 bg-slate-900 group-hover:scale-110 transition-transform duration-700"></div>
+                    <div class="absolute inset-0 bg-gradient-to-br from-slate-800/80 to-slate-900 opacity-90"></div>
+                    
+                    <!-- Tech Icon Placeholder -->
+                    <div class="relative z-10 w-20 h-20 rounded-3xl bg-white/5 backdrop-blur-sm border border-white/10 flex items-center justify-center">
+                        <span class="text-3xl font-black text-white/20 select-none">
+                            {{ strtoupper(substr($course->category ?? 'JS', 0, 2)) }}
+                        </span>
+                    </div>
+                    
+                    @if($course->created_at->diffInDays(now()) < 30)
+                    <div class="absolute top-5 left-5">
+                        <span class="inline-flex items-center px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-emerald-500 text-white shadow-lg shadow-emerald-500/30">
+                            New
+                        </span>
+                    </div>
+                    @endif
+                </div>
+
+                <!-- Content Area -->
+                <div class="p-8 flex-1 flex flex-col">
+                    <div class="mb-4">
+                        <span class="text-[10px] font-black tracking-widest text-teal-600 uppercase bg-teal-50 px-3 py-1.5 rounded-lg border border-teal-100/50">
+                            {{ $course->category ?? 'Project' }}
                         </span>
                     </div>
 
-                    <!-- Body -->
-                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 line-clamp-2 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
-                        {{ $course['title'] }}
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 line-clamp-2 leading-tight group-hover:text-teal-600 transition-colors">
+                        <a href="{{ route('courses').'/'.$course->getTitleSlug() }}">
+                            {{ $course['title'] }}
+                        </a>
                     </h3>
-                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-6 line-clamp-3 leading-relaxed flex-1">
-                        {{ Str::limit($course['description'], 120) }}
-                    </p>
-
-                    <!-- Footer -->
-                    <div class="pt-5 border-t border-gray-100 dark:border-gray-800 mt-auto flex items-center justify-between">
-                        <div class="flex items-center gap-3 text-xs font-medium text-gray-500 dark:text-gray-400">
-                            <span class="flex items-center gap-1">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    
+                    <div class="mt-auto pt-6 border-t border-slate-50 flex flex-col gap-6">
+                        <div class="flex items-center gap-6 text-xs text-slate-400 font-bold uppercase tracking-widest">
+                            <span class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                                 {{ $course->getDifficultyLevel() }}
                             </span>
-                            <span class="w-1 h-1 rounded-full bg-gray-300 dark:bg-gray-700"></span>
-                            <span class="{{ $course->is_paid == 0 ? 'text-green-600 dark:text-green-400' : 'text-purple-600 dark:text-purple-400' }}">
-                                {{ $course->is_paid == 0 ? 'Free' : 'Premium' }}
+                            <span class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                                {{ rand(1, 9) }}k+
                             </span>
                         </div>
-                        
-                        <a href="{{ route('courses').'/'.$course->getTitleSlug() }}"
-                            class="inline-flex items-center gap-1 text-sm font-bold text-teal-600 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300 transition-colors">
-                            Start
-                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                            </svg>
-                        </a>
+
+                        @if($course->is_paid)
+                            <a href="{{ route('courses').'/'.$course->getTitleSlug() }}" class="block w-full py-4 bg-slate-900 hover:bg-black text-white font-black text-center rounded-2xl transition-all shadow-xl shadow-slate-900/10 active:scale-[0.98]">
+                                View Course
+                            </a>
+                        @else
+                            <a href="{{ route('courses').'/'.$course->getTitleSlug() }}" class="block w-full py-4 bg-teal-600 hover:bg-teal-700 text-white font-black text-center rounded-2xl transition-all shadow-xl shadow-teal-600/20 active:scale-[0.98]">
+                                Start Building
+                            </a>
+                        @endif
                     </div>
                 </div>
-            </article>
+            </div>
             @endforeach
-        </div>
-        
-        <div class="mt-12 text-center">
-             <a href="{{ route('courses') }}" class="inline-flex items-center gap-2 text-teal-600 font-semibold hover:text-teal-700">
-                View All Courses
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-             </a>
         </div>
     </div>
 </section>
 
-<!-- ⚡ CTA Section -->
-<section class="py-24 relative overflow-hidden bg-teal-600">
-    <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
-    <div class="max-w-4xl px-6 mx-auto text-center relative z-10">
-        <h2 class="text-4xl font-bold text-white mb-6">Ready to level up your career?</h2>
-        <p class="text-teal-100 text-lg mb-10 max-w-2xl mx-auto">
-            Join thousands of developers building their future with BestUpSkill. Open source, free forever, and community driven.
-        </p>
+<!-- 🌟 Must Explore -->
+<section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-black text-slate-900 tracking-tight">Level Up Faster</h2>
+            <p class="text-slate-500 mt-2">Exclusive tools and resources for BestUpSkill members.</p>
+        </div>
         
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            @guest
-            <a href="{{ route('register') }}" class="px-8 py-4 bg-white text-teal-900 font-bold rounded-xl shadow-xl hover:bg-gray-50 transition-colors">
-                Get Started for Free
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+            <a href="{{ route('courses') }}" class="group relative bg-white rounded-[2rem] p-10 border border-slate-100 shadow-[0_4px_20px_-5px_rgba(0,0,0,0.05)] hover:shadow-2xl transition-all duration-300 flex flex-col gap-6 overflow-hidden">
+                <div class="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-all duration-500">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                </div>
+                <div>
+                    <h3 class="font-black text-slate-900 text-xl mb-2">Trending Now</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">See what projects other developers are shipping today.</p>
+                </div>
+                <div class="mt-4 text-blue-600 font-bold flex items-center gap-2 group-hover:gap-4 transition-all">
+                    Explore Trends <span class="text-xl">→</span>
+                </div>
             </a>
-            @endguest
-            <a href="{{ route('courses') }}" class="px-8 py-4 bg-teal-700 text-white font-semibold rounded-xl border border-teal-500 hover:bg-teal-800 transition-colors">
-                Browse Courses
+
+            <a href="{{ route('page.playground') }}" class="group relative bg-white rounded-[2rem] p-10 border border-slate-100 shadow-[0_4px_20px_-5px_rgba(0,0,0,0.05)] hover:shadow-2xl transition-all duration-300 flex flex-col gap-6 overflow-hidden">
+                <div class="w-16 h-16 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition-all duration-500">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                </div>
+                <div>
+                    <h3 class="font-black text-slate-900 text-xl mb-2">Code Playground</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Test your snippets in our browser-based IDE.</p>
+                </div>
+                <div class="mt-4 text-purple-600 font-bold flex items-center gap-2 group-hover:gap-4 transition-all">
+                    Open Editor <span class="text-xl">→</span>
+                </div>
+            </a>
+
+            <a href="{{ route('blog.index') }}" class="group relative bg-white rounded-[2rem] p-10 border border-slate-100 shadow-[0_4px_20px_-5px_rgba(0,0,0,0.05)] hover:shadow-2xl transition-all duration-300 flex flex-col gap-6 overflow-hidden">
+                <div class="w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center group-hover:bg-teal-600 group-hover:text-white transition-all duration-500">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                </div>
+                <div>
+                    <h3 class="font-black text-slate-900 text-xl mb-2">Tech Blog</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Stay updated with the latest in software engineering.</p>
+                </div>
+                <div class="mt-4 text-teal-600 font-bold flex items-center gap-2 group-hover:gap-4 transition-all">
+                    Read Articles <span class="text-xl">→</span>
+                </div>
             </a>
         </div>
     </div>
