@@ -11,6 +11,7 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ToolsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -51,6 +52,16 @@ Route::prefix('profile')->middleware('auth')->group(function () {
     Route::get('/', [ProfileController::class, 'dashboard'])->name('user.dashboard');
     Route::get('/edit', [ProfileController::class, 'editProfile'])->name('user.profile');
     Route::post('/edit', [ProfileController::class, 'updateProfile'])->name('user.update');
+});
+
+Route::prefix('tools')->group(function () {
+    Route::get('/', [ToolsController::class, 'index'])->name('tools.index');
+    Route::get('/html-tools', [ToolsController::class, 'htmlTools'])->name('tools.html-tools');
+    Route::get('/markdown-to-html', [ToolsController::class, 'markdownToHtml'])->name('tools.markdown-to-html');
+    Route::get('/json-formatter', [ToolsController::class, 'jsonFormatter'])->name('tools.json-formatter');
+    Route::get('/xml-to-json', [ToolsController::class, 'xmlToJson'])->name('tools.xml-to-json');
+    Route::get('/csv-to-json', [ToolsController::class, 'csvToJson'])->name('tools.csv-to-json');
+    Route::get('/css-tools', [ToolsController::class, 'cssTools'])->name('tools.css-tools');
 });
 
 Route::prefix('admin')->middleware(['admin'])->group(function () {

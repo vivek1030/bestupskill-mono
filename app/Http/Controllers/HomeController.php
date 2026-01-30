@@ -32,7 +32,14 @@ class HomeController extends Controller
      */
     public function index(Request $request)
     {
-        $category = $this->courseRepo->getAllCategories(2);
+        // Get all unique categories for the filter pills
+        $categories = $this->courseRepo->getAllCategories();
+
+        // Get 2 specific categories for the large Explore cards
+        // In a real app, you might have a 'is_featured' flag on a Category model.
+        // For now, we'll take the first 2 unique categories.
+        $featuredCategories = $categories->take(2);
+
         $categorySlug = $request->query('cat', null);
         $filters = [];
 
@@ -44,7 +51,8 @@ class HomeController extends Controller
 
         return view('home', [
             'courses' => $courses,
-            'category' => $category,
+            'categories' => $categories, // Renamed from 'category' to 'categories' for clarity
+            'featuredCategories' => $featuredCategories,
             'currentCategory' => $categorySlug,
         ]);
     }

@@ -52,11 +52,32 @@ class GenerateSitemap extends Command
             'page.privacy',
             'courses',
             'page.playground',
+            'blog.index',
+            'tools.index',
+            'tools.html-tools',
+            'tools.markdown-to-html',
+            'tools.json-formatter',
+            'tools.xml-to-json',
+            'tools.csv-to-json',
+            'tools.css-tools',
         ];
 
         foreach ($staticRoutes as $route) {
             $sitemap .= '    <url>'.PHP_EOL;
             $sitemap .= '        <loc>'.htmlspecialchars(route($route)).'</loc>'.PHP_EOL;
+            $sitemap .= '        <changefreq>weekly</changefreq>'.PHP_EOL;
+            $sitemap .= '        <priority>0.8</priority>'.PHP_EOL;
+            $sitemap .= '    </url>'.PHP_EOL;
+        }
+
+        // Blog Posts
+        $posts = \App\Models\Post::where('is_active', true)->get();
+
+        foreach ($posts as $post) {
+            $postUrl = route('blog.show', $post->slug);
+            $sitemap .= '    <url>'.PHP_EOL;
+            $sitemap .= '        <loc>'.htmlspecialchars($postUrl).'</loc>'.PHP_EOL;
+            $sitemap .= '        <lastmod>'.$post->updated_at->toIso8601String().'</lastmod>'.PHP_EOL;
             $sitemap .= '        <changefreq>weekly</changefreq>'.PHP_EOL;
             $sitemap .= '        <priority>0.8</priority>'.PHP_EOL;
             $sitemap .= '    </url>'.PHP_EOL;
@@ -69,6 +90,7 @@ class GenerateSitemap extends Command
             $courseUrl = route('courses.show', $course->getTitleSlug());
             $sitemap .= '    <url>'.PHP_EOL;
             $sitemap .= '        <loc>'.htmlspecialchars($courseUrl).'</loc>'.PHP_EOL;
+            $sitemap .= '        <lastmod>'.$course->updated_at->toIso8601String().'</lastmod>'.PHP_EOL;
             $sitemap .= '        <changefreq>weekly</changefreq>'.PHP_EOL;
             $sitemap .= '        <priority>0.9</priority>'.PHP_EOL;
             $sitemap .= '    </url>'.PHP_EOL;
@@ -84,6 +106,7 @@ class GenerateSitemap extends Command
 
                 $sitemap .= '    <url>'.PHP_EOL;
                 $sitemap .= '        <loc>'.htmlspecialchars($lessonUrl).'</loc>'.PHP_EOL;
+                $sitemap .= '        <lastmod>'.$lesson->updated_at->toIso8601String().'</lastmod>'.PHP_EOL;
                 $sitemap .= '        <changefreq>monthly</changefreq>'.PHP_EOL;
                 $sitemap .= '        <priority>0.7</priority>'.PHP_EOL;
                 $sitemap .= '    </url>'.PHP_EOL;
