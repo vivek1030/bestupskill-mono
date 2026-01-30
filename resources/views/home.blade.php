@@ -117,22 +117,31 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             @foreach ($courses as $course)
-            <div class="flex flex-col bg-white rounded-3xl border border-gray-100 overflow-hidden shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07)] hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group">
-                <!-- Thumbnail Area -->
-                <div class="h-52 relative flex items-center justify-center overflow-hidden">
-                    <div class="absolute inset-0 bg-slate-900 group-hover:scale-110 transition-transform duration-700"></div>
-                    <div class="absolute inset-0 bg-gradient-to-br from-slate-800/80 to-slate-900 opacity-90"></div>
-                    
-                    <!-- Tech Icon Placeholder -->
-                    <div class="relative z-10 w-20 h-20 rounded-3xl bg-white/5 backdrop-blur-sm border border-white/10 flex items-center justify-center">
-                        <span class="text-3xl font-black text-white/20 select-none">
-                            {{ strtoupper(substr($course->category ?? 'JS', 0, 2)) }}
+            <div class="group flex flex-col bg-white rounded-[2rem] border border-slate-100 overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
+                <!-- Thumbnail -->
+                <div class="h-48 relative overflow-hidden bg-slate-900">
+                     @php
+                        $gradients = [
+                            'from-indigo-600 to-blue-700',
+                            'from-emerald-500 to-teal-600',
+                            'from-rose-500 to-orange-600',
+                            'from-purple-600 to-indigo-700',
+                            'from-cyan-500 to-blue-600',
+                        ];
+                        $gradient = $gradients[$course->id % count($gradients)];
+                     @endphp
+                    <div class="absolute inset-0 bg-gradient-to-br {{ $gradient }} opacity-90 group-hover:scale-110 transition-transform duration-700"></div>
+                    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
+
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-white">
+                        <span class="text-4xl font-black opacity-30 select-none transform group-hover:scale-125 transition-transform duration-500">
+                             {{ strtoupper(substr($course->category ?? 'JS', 0, 2)) }}
                         </span>
                     </div>
                     
                     @if($course->created_at->diffInDays(now()) < 30)
                     <div class="absolute top-5 left-5">
-                        <span class="inline-flex items-center px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-emerald-500 text-white shadow-lg shadow-emerald-500/30">
+                        <span class="px-2.5 py-1 rounded-xl text-[10px] font-black uppercase tracking-widest bg-white/95 backdrop-blur-sm text-slate-900 shadow-xl">
                             New
                         </span>
                     </div>
@@ -141,10 +150,14 @@
 
                 <!-- Content Area -->
                 <div class="p-8 flex-1 flex flex-col">
-                    <div class="mb-4">
-                        <span class="text-[10px] font-black tracking-widest text-teal-600 uppercase bg-teal-50 px-3 py-1.5 rounded-lg border border-teal-100/50">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest bg-teal-50 text-teal-600 border border-teal-100/50">
                             {{ $course->category ?? 'Project' }}
                         </span>
+                        <div class="flex items-center gap-1.5">
+                            <div class="w-1.5 h-1.5 rounded-full {{ $course->difficulty_level == 3 ? 'bg-red-500' : ($course->difficulty_level == 2 ? 'bg-orange-500' : 'bg-emerald-500') }}"></div>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{{ $course->getDifficultyLevel() }}</span>
+                        </div>
                     </div>
 
                     <h3 class="text-xl font-bold text-slate-900 mb-4 line-clamp-2 leading-tight group-hover:text-teal-600 transition-colors">
@@ -153,23 +166,14 @@
                         </a>
                     </h3>
                     
-                    <div class="mt-auto pt-6 border-t border-slate-50 flex flex-col gap-6">
-                        <div class="flex items-center gap-6 text-xs text-slate-400 font-bold uppercase tracking-widest">
-                            <span class="flex items-center gap-2">
-                                <svg class="w-4 h-4 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                                {{ $course->getDifficultyLevel() }}
-                            </span>
-                        </div>
-
-                        @if($course->is_paid)
-                            <a href="{{ route('courses').'/'.$course->getTitleSlug() }}" class="block w-full py-4 bg-slate-900 hover:bg-black text-white font-black text-center rounded-2xl transition-all shadow-xl shadow-slate-900/10 active:scale-[0.98]">
-                                View Course
-                            </a>
-                        @else
-                            <a href="{{ route('courses').'/'.$course->getTitleSlug() }}" class="block w-full py-4 bg-teal-600 hover:bg-teal-700 text-white font-black text-center rounded-2xl transition-all shadow-xl shadow-teal-600/20 active:scale-[0.98]">
-                                Start Building
-                            </a>
-                        @endif
+                    <p class="text-sm text-slate-500 line-clamp-2 mb-8 leading-relaxed opacity-80">
+                        {{ Str::limit(strip_tags($course->description), 100) }}
+                    </p>
+                    
+                    <div class="mt-auto pt-6 border-t border-slate-50">
+                        <a href="{{ route('courses').'/'.$course->getTitleSlug() }}" class="flex items-center justify-center w-full py-4 bg-slate-900 hover:bg-black text-white text-sm font-black uppercase tracking-widest rounded-2xl transition-all shadow-lg shadow-slate-900/10 active:scale-[0.98]">
+                            View Tutorial
+                        </a>
                     </div>
                 </div>
             </div>
