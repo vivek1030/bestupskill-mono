@@ -182,9 +182,24 @@
     window.convertXmlToJson = function() {
         if(!validateXml(false)) return;
         const input = inputArea.value;
+        
+        let converter = null;
+        if (typeof xml2json === 'function') {
+            converter = xml2json;
+        } else if (typeof window.xml2json === 'function') {
+            converter = window.xml2json;
+        } else if (typeof window.xmljs !== 'undefined' && typeof window.xmljs.xml2json === 'function') {
+            converter = window.xmljs.xml2json;
+        }
+
+        if (!converter) {
+            outputArea.value = "Error: XML conversion library not loaded. Please refresh the page.";
+            console.error("xml2json not found. Available globals:", Object.keys(window).filter(k => k.toLowerCase().includes('xml')));
+            return;
+        }
+
         try {
-            // xmljs library exports xml2json globally
-            const result = xml2json(input, {compact: true, spaces: 4});
+            const result = converter(input, {compact: true, spaces: 4});
             outputArea.value = result;
         } catch (e) {
             outputArea.value = "Conversion Error: " + e.message;
