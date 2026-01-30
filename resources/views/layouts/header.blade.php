@@ -36,6 +36,10 @@
                         <svg class="w-4 h-4 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
                         Playground
                     </a>
+                    <a href="{{ route('tools.index') }}" 
+                       class="px-4 py-2 text-sm font-semibold transition-all rounded-xl {{ request()->routeIs('tools*') ? 'text-teal-600 bg-teal-50/50 dark:bg-teal-900/20' : 'text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-gray-800' }}">
+                        Tools
+                    </a>
                 </nav>
 
                 <div class="h-6 w-px bg-slate-200 dark:bg-gray-800 hidden md:block"></div>
@@ -116,6 +120,9 @@
             </a>
             <a href="{{ route('page.playground') }}" @click="navOpen = false" class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-gray-900 text-slate-900 dark:text-white font-bold transition-all hover:bg-teal-50 dark:hover:bg-teal-900/20 hover:text-teal-600">
                 Code Playground <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+            <a href="{{ route('tools.index') }}" @click="navOpen = false" class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-gray-900 text-slate-900 dark:text-white font-bold transition-all hover:bg-teal-50 dark:hover:bg-teal-900/20 hover:text-teal-600">
+                Tools <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </a>
             
             @guest

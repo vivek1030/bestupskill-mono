@@ -23,11 +23,11 @@
 
         <h1 class="text-4xl md:text-6xl font-black text-slate-900 mb-8 tracking-tight leading-[1.1]">
             Master Real-World Tech Skills, <br class="hidden md:block" /> 
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-emerald-600">One Project at a Time.</span>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-emerald-600">Practical Tech. Clear Tutorials.</span>
         </h1>
 
         <p class="text-lg text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed">
-            Stop tutorial hell. Build production-ready applications and learn the <br class="hidden md:block" /> skills that actually get you hired.
+           No more endless tutorials—learn with purpose and <br class="hidden md:block" /> build real-world skills.
         </p>
 
         <!-- Search Bar -->
@@ -106,11 +106,11 @@
     <div class="max-w-7xl mx-auto px-4">
         <div class="flex justify-between items-end mb-12">
             <div>
-                <h2 class="text-3xl font-black text-slate-900 tracking-tight">Recent Projects</h2>
+                <h2 class="text-3xl font-black text-slate-900 tracking-tight">Recent Tutorials</h2>
                 <p class="text-slate-500 mt-2">The latest hands-on challenges added to our platform.</p>
             </div>
             <a href="{{ route('courses') }}" class="group flex items-center gap-2 text-teal-600 font-black hover:text-teal-700 transition-colors">
-                View All Projects
+                View All Tutorials
                 <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
             </a>
         </div>
@@ -158,10 +158,6 @@
                             <span class="flex items-center gap-2">
                                 <svg class="w-4 h-4 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                                 {{ $course->getDifficultyLevel() }}
-                            </span>
-                            <span class="flex items-center gap-2">
-                                <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                                {{ rand(1, 9) }}k+
                             </span>
                         </div>
 
