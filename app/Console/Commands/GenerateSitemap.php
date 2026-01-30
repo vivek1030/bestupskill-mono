@@ -57,7 +57,6 @@ class GenerateSitemap extends Command
             'tools.html-tools',
             'tools.markdown-to-html',
             'tools.json-formatter',
-            'tools.xml-to-json',
             'tools.csv-to-json',
             'tools.css-tools',
         ];
