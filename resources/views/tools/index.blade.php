@@ -78,26 +78,6 @@
                 </div>
             </a>
 
-            <!-- XML to JSON -->
-            <a href="{{ route('tools.xml-to-json') }}" class="group relative bg-white dark:bg-gray-800 p-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-teal-500 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-200 border border-gray-100 dark:border-gray-700">
-                <div>
-                    <span class="rounded-lg inline-flex p-3 bg-orange-50 dark:bg-orange-900/50 text-orange-600 dark:text-orange-400 ring-4 ring-white dark:ring-gray-800">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                    </span>
-                </div>
-                <div class="mt-8">
-                    <h3 class="text-lg font-medium">
-                        <span class="absolute inset-0" aria-hidden="true"></span>
-                        XML Tools
-                    </h3>
-                    <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                        Convert XML to JSON and beautify XML.
-                    </p>
-                </div>
-            </a>
-            
              <!-- CSV to JSON -->
             <a href="{{ route('tools.csv-to-json') }}" class="group relative bg-white dark:bg-gray-800 p-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-teal-500 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-200 border border-gray-100 dark:border-gray-700">
                 <div>

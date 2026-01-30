@@ -59,7 +59,6 @@ Route::prefix('tools')->group(function () {
     Route::get('/html-tools', [ToolsController::class, 'htmlTools'])->name('tools.html-tools');
     Route::get('/markdown-to-html', [ToolsController::class, 'markdownToHtml'])->name('tools.markdown-to-html');
     Route::get('/json-formatter', [ToolsController::class, 'jsonFormatter'])->name('tools.json-formatter');
-    Route::get('/xml-to-json', [ToolsController::class, 'xmlToJson'])->name('tools.xml-to-json');
     Route::get('/csv-to-json', [ToolsController::class, 'csvToJson'])->name('tools.csv-to-json');
     Route::get('/css-tools', [ToolsController::class, 'cssTools'])->name('tools.css-tools');
 });

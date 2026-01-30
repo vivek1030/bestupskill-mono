@@ -48,16 +48,6 @@ class ToolsController extends Controller
     }
 
     /**
-     * Method xmlToJson
-     *
-     * @return void
-     */
-    public function xmlToJson()
-    {
-        return view('tools.xml_to_json');
-    }
-
-    /**
      * Method csvToJson
      *
      * @return void
